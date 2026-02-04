@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин - 100 к 1</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(59,130,246,1), transparent 60%),
+        radial-gradient(1000px 900px at 90% 35%, rgba(168,85,247,1), transparent 65%),
+        radial-gradient(900px 900px at 50% 90%, rgba(217,70,239,0.95), transparent 70%),
+        linear-gradient(180deg,#0b102a,#0b102a);
+      min-height: 100vh;
+    }
+    
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .card {
+      background: rgba(17,26,46,.92);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid #1f2a44;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    
+    h1, h2, h3 {
+      margin-top: 0;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .nav a, .nav button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #475569;
+      color: white;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .nav a:hover, .nav button:hover {
+      background: #6d28d9;
+    }
+    
+    .balance-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    
+    .balance-amount {
+      font-size: 32px;
+      font-weight: bold;
+    }
+    
+    .category-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .category-tab {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #475569;
+      border: none;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .category-tab:hover {
+      background: #6d28d9;
+    }
+    
+    .category-tab.active {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+    }
+    
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .shop-item {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #1f2a44;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .shop-item:hover {
+      transform: translateY(-5px);
+      border-color: #8b5cf6;
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+    }
+    
+    .item-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    
+    .item-icon {
+      font-size: 40px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid;
+    }
+    
+    .item-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    
+    .item-description {
+      opacity: 0.8;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    
+    .item-price {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fbbf24;
+      margin-bottom: 15px;
+    }
+    
+    .item-actions {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: none;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.2s;
+    }
+    
+    .btn-buy {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+    
+    .btn-buy:hover:not(:disabled) {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      transform: translateY(-2px);
+    }
+    
+    .btn-equip {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+    
+    .btn-equip:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-2px);
+    }
+    
+    .btn-owned {
+      background: #475569;
+      cursor: default;
+    }
+    
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .rarity-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    
+    .rarity-common {
+      background: #94a3b8;
+      color: #1e293b;
+    }
+    
+    .rarity-rare {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .rarity-epic {
+      background: #8b5cf6;
+      color: white;
+    }
+    
+    .rarity-legendary {
+      background: linear-gradient(135deg, #f59e0b, #dc2626);
+      color: white;
+    }
+    
+    .inventory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .inventory-item {
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      padding: 15px;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    
+    .inventory-item:hover {
+      background: rgba(255,255,255,0.08);
+    }
+    
+    .inventory-item.equipped {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.1);
+    }
+    
+    .error-message {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      display: none;
+    }
+    
+    .success-message {
+      background: rgba(34, 197, 94, 0.1);
+      color: #86efac;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      display: none;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px;
+      opacity: 0.7;
+    }
+    
+    @media (max-width: 768px) {
+      .shop-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="index.html">← На главную</a>
+      <a href="profile.html">👤 Профиль</a>
+      <button onclick="showTab('shop')">🛒 Магазин</button>
+      <button onclick="showTab('inventory')">🎒 Инвентарь</button>
+      <button onclick="logout()">🚪 Выйти</button>
+    </div>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <div class="card balance-card">
+      <div>
+        <div style="opacity: 0.9;">Ваш баланс</div>
+        <div class="balance-amount">🪙 <span id="balance">0</span></div>
+      </div>
+      <div style="text-align: right;">
+        <div style="opacity: 0.9;">Игрок</div>
+        <div style="font-size: 20px; font-weight: bold;" id="username">Загрузка...</div>
+      </div>
+    </div>
+    
+    <!-- Вкладка магазина -->
+    <div id="shopTab" class="shop-tab">
+      <div class="category-tabs">
+        <button class="category-tab active" onclick="filterCategory('all')">Все товары</button>
+        <button class="category-tab" onclick="filterCategory('avatar')">👤 Аватары</button>
+        <button class="category-tab" onclick="filterCategory('border')">🎨 Рамки</button>
+        <button class="category-tab" onclick="filterCategory('title')">🏆 Титулы</button>
+        <button class="category-tab" onclick="filterCategory('background')">🌄 Фоны</button>
+      </div>
+      
+      <div id="shopItems" class="shop-grid">
+        <!-- Товары будут загружаться сюда -->
+        <div class="loading">Загрузка товаров...</div>
+      </div>
+    </div>
+    
+    <!-- Вкладка инвентаря -->
+    <div id="inventoryTab" class="inventory-tab" style="display: none;">
+      <h2>🎒 Ваш инвентарь</h2>
+      <div id="inventoryItems" class="inventory-grid">
+        <!-- Купленные товары будут здесь -->
+        <div class="loading">Загрузка инвентаря...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let userData = null;
+    let shopItems = [];
+    let currentCategory = 'all';
+    
+    // Проверяем авторизацию
+    async function checkAuth() {
+      const token = localStorage.getItem('token');
+      
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      try {
+        // Получаем профиль
+        const profileRes = await fetch('/api/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (!profileRes.ok) throw new Error('Ошибка авторизации');
+        
+        const profileData = await profileRes.json();
+        
+        if (profileData.success) {
+          userData = profileData.user;
+          document.getElementById('username').textContent = userData.username;
+          document.getElementById('balance').textContent = userData.coins;
+          
+          // Загружаем товары магазина
+          loadShopItems();
+        }
+      } catch (error) {
+        showError('Ошибка загрузки. Пожалуйста, войдите снова.');
+        console.error(error);
+      }
+    }
+    
+    // Загружаем товары магазина
+    async function loadShopItems() {
+      const token = localStorage.getItem('token');
+      
+      try {
+        const response = await fetch('/api/shop/items', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          shopItems = data.items;
+          renderShopItems();
+        }
+      } catch (error) {
+        showError('Ошибка загрузки товаров');
+        console.error(error);
+      }
+    }
+    
+    // Показываем товары
+    function renderShopItems() {
+      const container = document.getElementById('shopItems');
+      const filteredItems = currentCategory === 'all' 
+        ? shopItems 
+        : shopItems.filter(item => item.type === currentCategory);
+      
+      if (filteredItems.length === 0) {
+        container.innerHTML = '<div class="loading">Товары не найдены</div>';
+        return;
+      }
+      
+      container.innerHTML = filteredItems.map(item => `
+        <div class="shop-item">
+          <div class="rarity-tag rarity-${item.rarity}">${item.rarity}</div>
+          
+          <div class="item-header">
+            <div class="item-icon" style="border-color: ${getTypeColor(item.type)}; background: ${getTypeBg(item.type)}">
+              ${renderItemIcon(item)}
+            </div>
+            <div>
+              <div class="item-name">${item.name}</div>
+              <div style="font-size: 12px; opacity: 0.7; text-transform: uppercase;">${getTypeName(item.type)}</div>
+            </div>
+          </div>
+          
+          <div class="item-description">${item.description}</div>
+          
+          <div class="item-price">
+            🪙 ${item.price}
+          </div>
+          
+          <div class="item-actions">
+            ${item.owned 
+              ? `<button class="btn btn-owned" disabled>✅ Куплено</button>
+                 ${item.equipped 
+                   ? `<button class="btn btn-equip" disabled>✓ Надето</button>`
+                   : `<button class="btn btn-equip" onclick="equipItem(${item.id})">Надеть</button>`}`
+              : `<button class="btn btn-buy" 
+                         onclick="buyItem(${item.id}, ${item.price})" 
+                         ${userData.coins < item.price ? 'disabled' : ''}>
+                   Купить
+                 </button>`}
+          </div>
+        </div>
+      `).join('');
+    }
+    
+    // Покупка товара
+    async function buyItem(itemId, price) {
+      if (userData.coins < price) {
+        showError('Недостаточно монет');
+        return;
+      }
+      
+      const token = localStorage.getItem('token');
+      
+      try {
+        const response = await fetch('/api/shop/buy', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ itemId })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          showSuccess(data.message);
+          userData.coins = data.newBalance;
+          document.getElementById('balance').textContent = data.newBalance;
+          
+          // Обновляем список товаров
+          loadShopItems();
+          loadInventory();
+          
+          // Если товар был экипирован, обновляем профиль
+          if (data.equipped) {
+            // Можно обновить данные профиля
+          }
+        } else {
+          showError(data.error || 'Ошибка покупки');
+        }
+      } catch (error) {
+        showError('Ошибка соединения');
+        console.error(error);
+      }
+    }
+    
+    // Экипировка предмета
+    async function equipItem(itemId) {
+      const token = localStorage.getItem('token');
+      
+      try {
+        // Сначала получаем ID предмета в инвентаре
+        const invResponse = await fetch('/api/shop/inventory', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        const invData = await invResponse.json();
+        
+        if (invData.success) {
+          const inventoryItem = invData.items.find(item => item.item_id === itemId);
+          
+          if (inventoryItem) {
+            const response = await fetch('/api/shop/equip', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ inventoryId: inventoryItem.id })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+              showSuccess(data.message);
+              loadShopItems();
+              loadInventory();
+            } else {
+              showError(data.error || 'Ошибка экипировки');
+            }
+          }
+        }
+      } catch (error) {
+        showError('Ошибка соединения');
+        console.error(error);
+      }
+    }
+    
+    // Загрузка инвентаря
+    async function loadInventory() {
+      const token = localStorage.getItem('token');
+      
+      try {
+        const response = await fetch('/api/shop/inventory', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          renderInventory(data.items);
+        }
+      } catch (error) {
+        console.error('Ошибка загрузки инвентаря:', error);
+      }
+    }
+    
+    // Показываем инвентарь
+    function renderInventory(items) {
+      const container = document.getElementById('inventoryItems');
+      
+      if (items.length === 0) {
+        container.innerHTML = '<div class="loading">Ваш инвентарь пуст</div>';
+        return;
+      }
+      
+      container.innerHTML = items.map(item => `
+        <div class="inventory-item ${item.equipped ? 'equipped' : ''}" 
+             onclick="equipItem(${item.item_id})">
+          <div style="font-size: 30px; text-align: center; margin-bottom: 10px;">
+            ${renderItemIcon(item)}
+          </div>
+          <div style="font-weight: bold; margin-bottom: 5px;">${item.name}</div>
+          <div style="font-size: 12px; opacity: 0.8; margin-bottom: 10px;">${getTypeName(item.type)}</div>
+          <div style="font-size: 12px; opacity: 0.8; margin-bottom: 10px;">${item.equipped ? '✓ Надето' : 'Надеть'}</div>
+        </div>
+      `).join('');
+    }
+    
+    // Вспомогательные функции
+    function showTab(tabName) {
+      document.getElementById('shopTab').style.display = tabName === 'shop' ? 'block' : 'none';
+      document.getElementById('inventoryTab').style.display = tabName === 'inventory' ? 'block' : 'none';
+    }
+    
+    function filterCategory(category) {
+      currentCategory = category;
+      
+      // Обновляем активные кнопки
+      document.querySelectorAll('.category-tab').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      renderShopItems();
+    }
+    
+    function renderItemIcon(item) {
+      switch(item.type) {
+        case 'avatar':
+          return item.data.emoji || '👤';
+        case 'border':
+          return '🖼️';
+        case 'title':
+          return '🏷️';
+        case 'background':
+          return '🌄';
+        default:
+          return '📦';
+      }
+    }
+    
+    function getTypeName(type) {
+      const names = {
+        'avatar': 'Аватар',
+        'border': 'Рамка',
+        'title': 'Титул',
+        'background': 'Фон'
+      };
+      return names[type] || 'Предмет';
+    }
+    
+    function getTypeColor(type) {
+      const colors = {
+        'avatar': '#8b5cf6',
+        'border': '#3b82f6',
+        'title': '#f59e0b',
+        'background': '#10b981'
+      };
+      return colors[type] || '#475569';
+    }
+    
+    function getTypeBg(type) {
+      const colors = {
+        'avatar': 'rgba(139, 92, 246, 0.1)',
+        'border': 'rgba(59, 130, 246, 0.1)',
+        'title': 'rgba(245, 158, 11, 0.1)',
+        'background': 'rgba(16, 185, 129, 0.1)'
+      };
+      return colors[type] || 'rgba(255,255,255,0.05)';
+    }
+    
+    function showError(message) {
+      const div = document.getElementById('errorMessage');
+      div.textContent = message;
+      div.style.display = 'block';
+      setTimeout(() => div.style.display = 'none', 5000);
+    }
+    
+    function showSuccess(message) {
+      const div = document.getElementById('successMessage');
+      div.textContent = message;
+      div.style.display = 'block';
+      setTimeout(() => div.style.display = 'none', 5000);
+    }
+    
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+    
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuth();
+      loadInventory();
+    });
+  </script>
+</body>
+</html>

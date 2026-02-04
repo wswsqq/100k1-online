@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация - 100 к 1</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px;
+      background: rgba(17, 26, 46, 0.92);
+      border-radius: 20px;
+      border: 1px solid #1f2a44;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    
+    .auth-title {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #fff;
+      font-size: 28px;
+    }
+    
+    .auth-form input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0b1328;
+      color: #fff;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    
+    .auth-form input:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+    
+    .auth-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+    }
+    
+    .auth-links {
+      text-align: center;
+      margin-top: 20px;
+      color: #94a3b8;
+    }
+    
+    .auth-links a {
+      color: #8b5cf6;
+      text-decoration: none;
+    }
+    
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+    
+    .error-message {
+      background: #fef2f2;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #fca5a5;
+      display: none;
+    }
+    
+    .success-message {
+      background: #f0fdf4;
+      color: #16a34a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #86efac;
+      display: none;
+    }
+    
+    .logo {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="logo">🎮</div>
+    <h1 class="auth-title">Создать аккаунт</h1>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <form class="auth-form" id="registerForm">
+      <input type="text" id="username" placeholder="Имя пользователя" required minlength="3" maxlength="20">
+      <input type="email" id="email" placeholder="Email (необязательно)" maxlength="50">
+      <input type="password" id="password" placeholder="Пароль" required minlength="6">
+      <input type="password" id="confirmPassword" placeholder="Повторите пароль" required>
+      
+      <button type="submit" class="auth-btn" id="registerBtn">
+        Зарегистрироваться
+      </button>
+    </form>
+    
+    <div class="auth-links">
+      Уже есть аккаунт? <a href="login.html">Войти</a><br>
+      <a href="index.html">← Вернуться на главную</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorDiv = document.getElementById('errorMessage');
+      const successDiv = document.getElementById('successMessage');
+      const registerBtn = document.getElementById('registerBtn');
+      
+      // Сброс сообщений
+      errorDiv.style.display = 'none';
+      successDiv.style.display = 'none';
+      
+      // Валидация
+      if (password !== confirmPassword) {
+        errorDiv.textContent = 'Пароли не совпадают';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      if (password.length < 6) {
+        errorDiv.textContent = 'Пароль должен быть минимум 6 символов';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      // Блокируем кнопку
+      registerBtn.disabled = true;
+      registerBtn.textContent = 'Регистрация...';
+      
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            username,
+            email: email || undefined,
+            password
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          // Сохраняем токен и данные пользователя
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+          
+          successDiv.textContent = 'Регистрация успешна! Перенаправляем...';
+          successDiv.style.display = 'block';
+          
+          // Перенаправляем через 2 секунды
+          setTimeout(() => {
+            window.location.href = 'profile.html';
+          }, 2000);
+        } else {
+          errorDiv.textContent = data.error || 'Ошибка регистрации';
+          errorDiv.style.display = 'block';
+        }
+      } catch (error) {
+        errorDiv.textContent = 'Ошибка соединения с сервером';
+        errorDiv.style.display = 'block';
+      } finally {
+        registerBtn.disabled = false;
+        registerBtn.textContent = 'Зарегистрироваться';
+      }
+    });
+  </script>
+</body>
+</html>

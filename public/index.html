@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>100 к 1 — Главная</title>
+  <style>
+    body{
+      margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(59,130,246,1), transparent 60%),
+        radial-gradient(1000px 900px at 90% 35%, rgba(168,85,247,1), transparent 65%),
+        radial-gradient(900px 900px at 50% 90%, rgba(217,70,239,0.95), transparent 70%),
+        linear-gradient(180deg,#0b102a,#0b102a);
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .wrap{max-width:980px;width:100%;padding:20px;}
+    .card{background:rgba(17,26,46,.92);border-radius:16px;padding:18px;border:1px solid #1f2a44;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+    h1{margin:0;text-align:center;font-size:44px;letter-spacing:.5px;}
+    .sub{opacity:.85;text-align:center;margin:6px 0 18px;}
+    .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #1f2a44;border-radius:999px;background:rgba(17,26,46,.65);}
+    .presetBtn{padding:8px 12px;border-radius:999px;border:1px solid #1f2a44;background:#475569;color:#fff;font-weight:800;cursor:pointer}
+    .presetBtn.is-active{background:linear-gradient(135deg,#8b5cf6,#6d28d9);}
+    input{flex:1;min-width:220px;padding:12px 14px;border-radius:12px;border:1px solid #1f2a44;background:#0b1328;color:#fff;font-size:16px;outline:none;}
+    button{padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+    button.secondary{background:#475569;}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+    .modeCard{padding:18px;border-radius:16px;border:1px solid #1f2a44;background:rgba(17,26,46,.75);}
+    .modeCard h2{margin:6px 0 6px;font-size:26px}
+    .modeCard p{margin:0 0 14px;opacity:.85;line-height:1.4}
+    .muted{opacity:.8}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="black-hole"></div>
+    <div class="card">
+      <h1>100 к 1</h1>
+      <div class="sub">Выберите режим игры и начните за минуту.</div>
+      
+      <!-- Кнопки авторизации -->
+      <div style="text-align: center; margin: 20px 0;">
+        <div id="authButtons" style="display: none;">
+          <span id="userGreeting" style="margin-right: 15px;"></span>
+          <a href="profile.html" class="presetBtn" style="text-decoration: none;">👤 Профиль</a>
+          <button class="presetBtn" onclick="logout()">🚪 Выйти</button>
+        </div>
+        <div id="guestButtons">
+          <a href="login.html" class="presetBtn" style="text-decoration: none;">🔐 Войти</a>
+          <a href="register.html" class="presetBtn" style="text-decoration: none;">📝 Регистрация</a>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content:space-between">
+        <div class="pill">
+          <span>⏱ Время на ответ:</span>
+          <button class="presetBtn" id="t30">30с</button>
+          <button class="presetBtn is-active" id="t60">60с</button>
+          <button class="presetBtn" id="t90">90с</button>
+        </div>
+
+        <div class="pill">
+          <span>📦 Вопросов:</span>
+          <button class="presetBtn is-active" id="q10">10</button>
+          <button class="presetBtn" id="q15">15</button>
+          <button class="presetBtn" id="q20">20</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <input id="codeInput" type="text" placeholder="Код комнаты (например ABC123)" maxlength="12" />
+        <button id="joinByCode" class="secondary">Войти по коду</button>
+        <span class="muted">Если есть код/ссылка от ведущего — заходи так.</span>
+      </div>
+
+      <div class="grid">
+        <div class="modeCard">
+          <div style="font-size:28px">🎤</div>
+          <h2>С ведущим</h2>
+          <p>Один человек управляет игрой: запускает вопросы, показывает результаты, завершает игру.</p>
+          <button id="goHost">Режим ведущего</button>
+        </div>
+
+        <div class="modeCard">
+          <div style="font-size:28px">🤖</div>
+          <h2>Без ведущего</h2>
+          <p>Соло-игра. Игра создаётся автоматически и начнётся сразу после входа.</p>
+          <button id="goSolo">Играть без ведущего</button>
+        </div>
+
+        <div class="modeCard">
+          <div style="font-size:28px">👥</div>
+          <h2>Без ведущего (2+)</h2>
+          <p>Игра начнётся автоматически, когда подключатся минимум 2 игрока. Максимум без лимита.</p>
+          <button id="goAuto2">Играть 2+ игрока</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedTime = 60;
+    let selectedQ = 10;
+
+    const setActive = (btns, activeId) => {
+      btns.forEach(id => document.getElementById(id).classList.toggle("is-active", id === activeId));
+    };
+
+    document.getElementById("t30").onclick = () => { selectedTime = 30; setActive(["t30","t60","t90"], "t30"); };
+    document.getElementById("t60").onclick = () => { selectedTime = 60; setActive(["t30","t60","t90"], "t60"); };
+    document.getElementById("t90").onclick = () => { selectedTime = 90; setActive(["t30","t60","t90"], "t90"); };
+
+    document.getElementById("q10").onclick = () => { selectedQ = 10; setActive(["q10","q15","q20"], "q10"); };
+    document.getElementById("q15").onclick = () => { selectedQ = 15; setActive(["q10","q15","q20"], "q15"); };
+    document.getElementById("q20").onclick = () => { selectedQ = 20; setActive(["q10","q15","q20"], "q20"); };
+
+    document.getElementById("joinByCode").onclick = () => {
+      const code = (document.getElementById("codeInput").value || "").trim().toUpperCase();
+      if (!code) return alert("Введите код комнаты");
+      location.href = `/player.html?code=${encodeURIComponent(code)}&mode=host`;
+    };
+
+    document.getElementById("goHost").onclick = () => location.href = "/host.html";
+    document.getElementById("goSolo").onclick = () => location.href = `/player.html?mode=solo&time=${selectedTime}&q=${selectedQ}`;
+    document.getElementById("goAuto2").onclick = () => location.href = `/player.html?mode=auto2&time=${selectedTime}&q=${selectedQ}`;
+    
+    // Проверяем авторизацию при загрузке
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      
+      if (token && user) {
+        try {
+          const userData = JSON.parse(user);
+          document.getElementById('guestButtons').style.display = 'none';
+          document.getElementById('authButtons').style.display = 'block';
+          document.getElementById('userGreeting').textContent = `Привет, ${userData.username}!`;
+        } catch (e) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+        }
+      }
+    });
+    
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

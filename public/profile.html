@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+        
+        .nav-link.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .logout-btn {
+            padding: 10px 20px;
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            gap: 24px;
+        }
+        
+        .profile-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+        }
+        
+        .avatar-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            border: 4px solid #475569;
+            background: #1f2937;
+        }
+        
+        .user-title {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .username {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .balance {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .stat-item {
+            background: rgba(51, 65, 85, 0.5);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        
+        .equipment-section {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .equipment-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .equipment-slot {
+            background: rgba(51, 65, 85, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .equipment-slot.active {
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .slot-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .slot-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .frame-icon { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+        .bg-icon { background: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .title-icon { background: rgba(139, 92, 246, 0.2); color: #8b5cf6; }
+        .avatar-icon { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        
+        .slot-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        
+        .slot-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .slot-equip-btn {
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        
+        .slot-equip-btn:hover {
+            background: #2563eb;
+        }
+        
+        .slot-equip-btn.equipped {
+            background: #10b981;
+        }
+        
+        .inventory-section {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .inventory-item {
+            aspect-ratio: 1;
+            background: rgba(51, 65, 85, 0.5);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        
+        .inventory-item:hover {
+            transform: scale(1.05);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        .inventory-item.equipped {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .item-emoji {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .item-name {
+            font-size: 10px;
+            text-align: center;
+            color: #cbd5e1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 100%;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #94a3b8;
+        }
+        
+        .error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="/" class="nav-link">На главную</a>
+            <a href="/profile.html" class="nav-link active">Профиль</a>
+            <a href="/shop.html" class="nav-link">Магазин</a>
+            <a href="/inventory.html" class="nav-link">Инвентарь</a>
+        </div>
+        <button class="logout-btn" onclick="logout()">Выйти</button>
+    </nav>
+    
+    <div class="container">
+        <!-- ЛЕВАЯ КОЛОНКА - ПРОФИЛЬ -->
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="avatar-container">
+                    <div class="avatar-frame" id="avatar-frame">
+                        <!-- Аватар загрузится через JS -->
+                    </div>
+                    <div class="user-title" id="user-title">
+                        <!-- Титул загрузится через JS -->
+                    </div>
+                </div>
+                <h1 class="username" id="username">Загрузка...</h1>
+                <div class="balance">
+                    <span>🪙</span>
+                    <span class="coins-amount" id="coins-amount">0</span> монет
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-total-score">0</div>
+                    <div class="stat-label">Общий счёт</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-games-played">0</div>
+                    <div class="stat-label">Сыграно игр</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-wins">0</div>
+                    <div class="stat-label">Побед</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-rating">#1</div>
+                    <div class="stat-label">Рейтинг</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА - НАДЕТЫЕ ПРЕДМЕТЫ -->
+        <div class="equipment-section">
+            <h2 class="section-title">Надетые предметы</h2>
+            <div class="equipment-slots">
+                <!-- РАМКА -->
+                <div class="equipment-slot" id="slot-frame">
+                    <div class="slot-header">
+                        <div class="slot-icon frame-icon">🖼️</div>
+                        <div>
+                            <div class="slot-name" id="frame-name">Рамка не выбрана</div>
+                            <div class="slot-label">Рамка профиля</div>
+                        </div>
+                    </div>
+                    <div class="slot-description" id="frame-description"></div>
+                    <button class="slot-equip-btn" id="frame-btn">Выбрать рамку</button>
+                </div>
+                
+                <!-- ФОН -->
+                <div class="equipment-slot" id="slot-background">
+                    <div class="slot-header">
+                        <div class="slot-icon bg-icon">🎨</div>
+                        <div>
+                            <div class="slot-name" id="background-name">Фон не выбран</div>
+                            <div class="slot-label">Фон профиля</div>
+                        </div>
+                    </div>
+                    <div class="slot-description" id="background-description"></div>
+                    <button class="slot-equip-btn" id="background-btn">Выбрать фон</button>
+                </div>
+                
+                <!-- ТИТУЛ -->
+                <div class="equipment-slot" id="slot-title">
+                    <div class="slot-header">
+                        <div class="slot-icon title-icon">🏷️</div>
+                        <div>
+                            <div class="slot-name" id="title-name">Титул не выбран</div>
+                            <div class="slot-label">Титул игрока</div>
+                        </div>
+                    </div>
+                    <div class="slot-description" id="title-description"></div>
+                    <button class="slot-equip-btn" id="title-btn">Выбрать титул</button>
+                </div>
+                
+                <!-- АВАТАР -->
+                <div class="equipment-slot" id="slot-avatar">
+                    <div class="slot-header">
+                        <div class="slot-icon avatar-icon">👤</div>
+                        <div>
+                            <div class="slot-name" id="avatar-name">Аватар не выбран</div>
+                            <div class="slot-label">Аватарка</div>
+                        </div>
+                    </div>
+                    <div class="slot-description" id="avatar-description"></div>
+                    <button class="slot-equip-btn" id="avatar-btn">Выбрать аватар</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ПРАВАЯ КОЛОНКА - ИНВЕНТАРЬ -->
+        <div class="inventory-section">
+            <h2 class="section-title">Мой инвентарь</h2>
+            <div class="inventory-grid" id="inventory-grid">
+                <!-- Инвентарь загрузится через JS -->
+                <div class="loading">Загрузка инвентаря...</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="error-message" class="error" style="display: none; max-width: 1200px; margin: 20px auto;"></div>
+    
+    <script>
+        // Основные функции
+        function getToken() {
+            return localStorage.getItem('token');
+        }
+        
+        // Загрузка профиля
+        async function loadProfile() {
+            try {
+                const token = getToken();
+                if (!token) {
+                    showError('Вы не авторизованы. <a href="/login.html" style="color: #f87171;">Войти</a>');
+                    return;
+                }
+                
+                console.log('Загрузка профиля...');
+                
+                // Используем правильный endpoint
+                const response = await fetch('/api/profile-data', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                console.log('Статус ответа:', response.status);
+                
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        showError('Сессия истекла. <a href="/login.html" style="color: #f87171;">Войти снова</a>');
+                        return;
+                    }
+                    throw new Error(`Ошибка ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Данные профиля получены:', data);
+                
+                if (data.success) {
+                    updateProfileUI(data);
+                } else {
+                    showError(data.error || 'Ошибка загрузки профиля');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка загрузки профиля:', error);
+                showError('Не удалось загрузить профиль. Проверьте соединение.');
+            }
+        }
+        
+        // Обновление интерфейса
+        function updateProfileUI(data) {
+            const { user, equippedItems, inventory } = data;
+            
+            console.log('Обновление UI с данными:', { user, equippedItems, inventory });
+            
+            // Основная информация
+            document.getElementById('username').textContent = user.username || 'Пользователь';
+            document.getElementById('coins-amount').textContent = user.coins?.toLocaleString('ru-RU') || '0';
+            
+            // Аватар и титул
+            updateAvatarAndTitle(user);
+            
+            // Статистика
+            updateStats(user);
+            
+            // Надетые предметы
+            updateEquippedItems(equippedItems);
+            
+            // Инвентарь
+            updateInventory(inventory);
+        }
+        
+        // Обновление аватара и титула
+        function updateAvatarAndTitle(user) {
+            const avatarElement = document.getElementById('avatar-frame');
+            const titleElement = document.getElementById('user-title');
+            
+            if (avatarElement) {
+                avatarElement.textContent = user.avatar || '👤';
+                
+                // Устанавливаем стили для рамки
+                if (user.border_color) {
+                    avatarElement.style.border = `4px solid ${user.border_color}`;
+                    if (user.border_color.includes('gradient')) {
+                        avatarElement.style.borderImage = user.border_color;
+                        avatarElement.style.borderImageSlice = 1;
+                    }
+                } else {
+                    avatarElement.style.border = '4px solid #475569';
+                }
+                
+                // Устанавливаем фон
+                if (user.background_color) {
+                    avatarElement.style.background = user.background_color;
+                } else {
+                    avatarElement.style.backgroundColor = '#1f2937';
+                }
+            }
+            
+            if (titleElement) {
+                titleElement.textContent = user.title || 'Новичок';
+            }
+        }
+        
+        // Обновление статистики
+        function updateStats(user) {
+            document.getElementById('stat-total-score').textContent = user.total_score || 0;
+            document.getElementById('stat-games-played').textContent = user.games_played || 0;
+            document.getElementById('stat-wins').textContent = user.wins || 0;
+            document.getElementById('stat-rating').textContent = user.rating ? `#${user.rating}` : '#1';
+        }
+        
+        // Обновление надетых предметов
+        function updateEquippedItems(items) {
+            console.log('Обновление надетых предметов:', items);
+            
+            const slots = {
+                'border': {
+                    slotId: 'slot-frame',
+                    nameId: 'frame-name',
+                    descId: 'frame-description',
+                    btnId: 'frame-btn'
+                },
+                'background': {
+                    slotId: 'slot-background',
+                    nameId: 'background-name',
+                    descId: 'background-description',
+                    btnId: 'background-btn'
+                },
+                'title': {
+                    slotId: 'slot-title',
+                    nameId: 'title-name',
+                    descId: 'title-description',
+                    btnId: 'title-btn'
+                },
+                'avatar': {
+                    slotId: 'slot-avatar',
+                    nameId: 'avatar-name',
+                    descId: 'avatar-description',
+                    btnId: 'avatar-btn'
+                }
+            };
+            
+            Object.entries(slots).forEach(([type, { slotId, nameId, descId, btnId }]) => {
+                const slot = document.getElementById(slotId);
+                const item = items[type];
+                
+                if (slot) {
+                    if (item) {
+                        console.log(`Предмет ${type} найден:`, item);
+                        
+                        // Обновляем название
+                        const nameElement = document.getElementById(nameId);
+                        if (nameElement) {
+                            nameElement.textContent = item.name;
+                        }
+                        
+                        // Обновляем описание
+                        const descElement = document.getElementById(descId);
+                        if (descElement) {
+                            descElement.textContent = item.description || '';
+                        }
+                        
+                        // Обновляем кнопку
+                        const btnElement = document.getElementById(btnId);
+                        if (btnElement) {
+                            btnElement.textContent = 'Снять';
+                            btnElement.classList.add('equipped');
+                            btnElement.onclick = () => unequipItem(item.id);
+                        }
+                        
+                        slot.classList.add('active');
+                    } else {
+                        console.log(`Предмет ${type} не найден`);
+                        slot.classList.remove('active');
+                        
+                        const btnElement = document.getElementById(btnId);
+                        if (btnElement) {
+                            btnElement.textContent = getDefaultButtonText(type);
+                            btnElement.classList.remove('equipped');
+                            btnElement.onclick = () => openShopForType(type);
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Получить текст кнопки по умолчанию
+        function getDefaultButtonText(type) {
+            const texts = {
+                'border': 'Выбрать рамку',
+                'background': 'Выбрать фон',
+                'title': 'Выбрать титул',
+                'avatar': 'Выбрать аватар'
+            };
+            return texts[type] || 'Выбрать';
+        }
+        
+        // Открыть магазин для типа предмета
+        function openShopForType(type) {
+            window.location.href = `/shop.html?category=${type}`;
+        }
+        
+        // Обновление инвентаря
+        function updateInventory(items) {
+            const container = document.getElementById('inventory-grid');
+            if (!container) {
+                console.error('Контейнер инвентаря не найден');
+                return;
+            }
+            
+            console.log('Обновление инвентаря, количество предметов:', items?.length || 0);
+            
+            container.innerHTML = '';
+            
+            if (!items || items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-inventory" style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #94a3b8;">
+                        <div style="font-size: 48px;">📦</div>
+                        <h3 style="margin: 20px 0 10px; color: #e2e8f0;">Инвентарь пуст</h3>
+                        <p style="margin-bottom: 20px;">Посетите магазин, чтобы приобрести предметы!</p>
+                        <button onclick="window.location.href='/shop.html'" style="padding: 10px 20px; background: #3b82f6; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                            Перейти в магазин
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = `inventory-item ${item.equipped ? 'equipped' : ''}`;
+                
+                // Получаем эмодзи для предмета
+                const emoji = getItemEmoji(item);
+                
+                itemElement.innerHTML = `
+                    <div class="item-emoji">${emoji}</div>
+                    <div class="item-name">${item.name}</div>
+                `;
+                
+                itemElement.title = `${item.name}\n${item.description || ''}\nТип: ${item.type}`;
+                itemElement.onclick = () => equipItem(item.id);
+                
+                container.appendChild(itemElement);
+            });
+        }
+        
+        // Получение эмодзи для предмета
+        function getItemEmoji(item) {
+            switch(item.type) {
+                case 'avatar':
+                    return item.data?.emoji || '👤';
+                case 'border': return '🖼️';
+                case 'background': return '🎨';
+                case 'title': return '🏷️';
+                default: return '📦';
+            }
+        }
+        
+        // Надеть предмет
+        async function equipItem(itemId) {
+            try {
+                console.log('Надевание предмета:', itemId);
+                const token = getToken();
+                
+                const response = await fetch('/api/equip-item', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ itemId })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showMessage('Предмет надет!', 'success');
+                    setTimeout(() => {
+                        loadProfile();
+                    }, 1000);
+                } else {
+                    showMessage(result.error || 'Ошибка при надевании предмета', 'error');
+                    console.error('Ошибка от сервера:', result);
+                }
+            } catch (error) {
+                console.error('Ошибка при надевании предмета:', error);
+                showMessage('Ошибка соединения с сервером', 'error');
+            }
+        }
+        
+        // Снять предмет
+        async function unequipItem(itemId) {
+            try {
+                console.log('Снятие предмета:', itemId);
+                const token = getToken();
+                
+                if (!confirm('Снять этот предмет?')) {
+                    return;
+                }
+                
+                const response = await fetch('/api/unequip-item', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ itemId })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showMessage('Предмет снят!', 'success');
+                    setTimeout(() => {
+                        loadProfile();
+                    }, 1000);
+                } else {
+                    showMessage(result.error || 'Ошибка при снятии предмета', 'error');
+                    console.error('Ошибка от сервера:', result);
+                }
+            } catch (error) {
+                console.error('Ошибка при снятии предмета:', error);
+                showMessage('Ошибка соединения с сервером', 'error');
+            }
+        }
+        
+        // Вспомогательные функции
+        function showMessage(text, type = 'info') {
+            // Удаляем старые сообщения
+            document.querySelectorAll('.message').forEach(msg => msg.remove());
+            
+            const message = document.createElement('div');
+            message.className = `message ${type}`;
+            message.textContent = text;
+            
+            message.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                border-radius: 10px;
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                font-weight: 500;
+            `;
+            
+            document.body.appendChild(message);
+            
+            setTimeout(() => {
+                message.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => message.remove(), 300);
+            }, 3000);
+        }
+        
+        function showError(text) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.innerHTML = text;
+            errorDiv.style.display = 'block';
+        }
+        
+        function logout() {
+            if (!confirm('Вы уверены, что хотите выйти?')) {
+                return;
+            }
+            
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+        
+        // Загрузка при старте
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Страница профиля загружена');
+            loadProfile();
+            
+            // Добавляем стили для анимаций
+            if (!document.querySelector('style[data-animations]')) {
+                const style = document.createElement('style');
+                style.setAttribute('data-animations', 'true');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                        to {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                    }
+                    
+                    @keyframes slideOut {
+                        from {
+                            transform: translateX(0);
+                            opacity: 1;
+                        }
+                        to {
+                            transform: translateX(100%);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+</html>
