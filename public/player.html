@@ -1,10 +1,10 @@
+<!-- public/host.html -->
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>100 к 1 — Игрок</title>
-
+  <title>100 к 1 — Ведущий</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { background-color: #050507; color-scheme: dark; }
@@ -23,15 +23,14 @@
       min-height: 100vh;
     }
 
-    .wrap { max-width: 780px; margin: 0 auto; padding: 20px; }
-    .titleRow { display: flex; align-items: center; justify-content: center; margin: 0 0 16px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
 
     h1 {
-      margin: 0;
+      margin: 0 0 16px;
       text-align: center;
       font-size: 36px;
       font-weight: 900;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: #f8f9fb;
       text-shadow: 0 2px 20px rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.9);
     }
@@ -65,86 +64,6 @@
       color: #eceef2;
       font-weight: 600;
       font-size: 14px;
-      word-break: break-all;
-    }
-
-    button {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      color: #0b0b0e;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
-    }
-
-    button:active:not(:disabled) { transform: translateY(0); }
-
-    button.secondary {
-      background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
-      color: #f0f2f5;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    button.secondary:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: linear-gradient(180deg, rgba(64, 67, 74, 0.92), rgba(28, 29, 34, 0.96));
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    button.violet {
-      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      color: #0b0b0e;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-
-    button:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-      transform: none;
-      filter: grayscale(0.4);
-      box-shadow: none;
-    }
-
-    input[type="text"] {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(8, 8, 10, 0.86);
-      color: #ffffff;
-      font-size: 16px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input[type="text"]::placeholder { color: rgba(200, 205, 214, 0.5); }
-
-    input[type="text"]:focus {
-      border-color: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
-    }
-
-    input[type="text"]:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    #questionText {
-      font-size: 21px;
-      line-height: 1.4;
-      font-weight: 700;
-      color: #f8f9fb;
     }
 
     table { width: 100%; border-collapse: collapse; }
@@ -165,6 +84,82 @@
 
     .hidden { display: none; }
 
+    button {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f4f5f7;
+      background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      line-height: 1;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    button:active:not(:disabled) { transform: translateY(0); }
+
+    button.primary {
+      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
+      color: #0b0b0e;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    button.primary:hover:not(:disabled) {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    button.secondary {
+      background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
+      color: #f0f2f5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    button.secondary:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.6);
+      background: linear-gradient(180deg, rgba(64, 67, 74, 0.92), rgba(28, 29, 34, 0.96));
+    }
+
+    button.danger {
+      background: linear-gradient(135deg, #43434a 0%, #16161a 55%, #2c2c33 100%);
+      color: #ffffff;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    button.danger:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      filter: grayscale(0.4) !important;
+      box-shadow: none !important;
+    }
+
+    .presetRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .presetBtn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    button.presetBtn.is-active {
+      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
+      color: #0b0b0e;
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .presetRow.is-locked { opacity: 1; filter: none; }
+    .presetRow.is-locked .presetBtn { cursor: not-allowed; }
+
     .timeBar {
       width: 280px;
       max-width: 100%;
@@ -175,7 +170,6 @@
       overflow: hidden;
       box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
     }
-
     .timeBarFill {
       height: 100%;
       width: 100%;
@@ -197,6 +191,40 @@
       min-width: 54px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
+
+    #roomInfo { word-break: break-word; }
+    #roomInfo b { color: #ffffff; letter-spacing: 0.06em; }
+    .room-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-line + .room-line { margin-top: 6px; }
+    button.copy-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button.copy-btn.is-copied {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(135deg, #ffffff 0%, #cfd5de 55%, #9da4ae 100%);
+      color: #0b0b0e;
+    }
+
+    #qInfo {
+      font-size: 22px;
+      line-height: 1.38;
+      font-weight: 700;
+      margin-top: 8px;
+      color: #f8f9fb;
+    }
+    #gameScreen .card:first-of-type { padding: 26px 22px; border-radius: 18px; }
+    #gameScreen .card:first-of-type h2 { font-size: 28px; margin: 0; letter-spacing: 0.02em; }
 
     .winner-hero { text-align: center; padding: 18px 12px; }
     .cup {
@@ -238,8 +266,7 @@
     @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    #confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: none; }
-
+    /* volume stable */
     #volumeBox {
       position: fixed;
       top: 16px;
@@ -316,9 +343,6 @@
       box-shadow: none;
     }
 
-    .copyLink { cursor: pointer; user-select: none; font-size: 18px; opacity: 0.9; transition: transform 0.12s ease, opacity 0.12s ease; }
-    .copyLink:hover { opacity: 1; transform: scale(1.1); }
-
     .topNav {
       display: flex;
       align-items: center;
@@ -327,7 +351,59 @@
       margin-bottom: 10px;
     }
 
-    @media (max-width: 1460px) {
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    .score-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    select.ref-select {
+      max-width: 220px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(8, 8, 10, 0.9);
+      color: #f4f5f7;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    select.ref-select:focus {
+      border-color: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
+    }
+
+    button.mini-btn {
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e4e6eb;
+      vertical-align: middle;
+    }
+    .tag.manual {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(160, 165, 175, 0.18));
+      color: #ffffff;
+    }
+
+    @media (max-width: 1560px) {
       .wrap { padding-top: 78px; }
     }
 
@@ -336,6 +412,7 @@
       #volumeBox { top: 10px; right: 10px; padding: 7px 10px; gap: 8px; }
       #volumeBox input[type="range"] { width: 100px; }
       .timeBar { width: 180px; }
+      select.ref-select { max-width: 170px; }
     }
 
     ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -346,8 +423,6 @@
 </head>
 
 <body>
-  <canvas id="confetti"></canvas>
-
   <div id="volumeBox">
     <span class="vol-icon" id="volIcon">🔊</span>
     <input id="vol" type="range" min="0" max="100" value="80">
@@ -360,53 +435,60 @@
       <button id="homeBtn" class="secondary" type="button">← На главную</button>
     </div>
 
-    <div class="titleRow"><h1 id="playerTitle">Игрок</h1></div>
+    <h1>Ведущий</h1>
 
-    <div class="card" id="joinCard">
-      <div class="muted" id="joinHint" style="margin-bottom:10px;">Введите имя и войдите в игру</div>
-      <input id="name" type="text" placeholder="Ваше имя" maxlength="24" />
-
-      <div class="row" style="margin-top:10px;">
-        <button id="joinBtn">Войти в игру</button>
-        <span class="badge" id="roomBadge">Комната: —</span>
-        <span class="badge" id="statusBadge">Не в игре</span>
+    <div class="card">
+      <div class="row">
+        <button id="createRoom" class="primary">Создать комнату</button>
+        <button id="nextBtn" class="primary" disabled>Начать опрос</button>
+        <button id="resultsBtn" class="secondary" disabled>Показать результаты</button>
+        <button id="finishBtn" class="danger hidden">Завершить игру</button>
+        <span class="badge" id="countInfo">0/0 ответили</span>
       </div>
 
-      <div class="row" id="autoRoomRow" style="margin-top:10px;display:none;">
-        <span class="badge" id="autoRoomCode">Комната: —</span>
-        <span class="badge" id="autoRoomLink">Ссылка: —</span>
-        <span class="copyLink" id="copyBtn" title="Скопировать ссылку">📋</span>
+      <div class="presetRow" id="presetRowTime">
+        <span class="muted" style="font-weight:800;">⏱ Время:</span>
+        <button id="preset30" class="presetBtn secondary" type="button">30с</button>
+        <button id="preset60" class="presetBtn secondary" type="button">60с</button>
+        <button id="preset90" class="presetBtn secondary" type="button">90с</button>
+        <div class="timeBar"><div id="timeBarFill" class="timeBarFill"></div></div>
+        <span id="roundPill" class="round-pill">60с</span>
       </div>
 
-      <div class="muted" id="autoWaitHint" style="margin-top:10px;display:none;">—</div>
+      <div class="presetRow" id="presetRowCount">
+        <span class="muted" style="font-weight:800;">📦 Вопросов:</span>
+        <button id="q10" class="presetBtn secondary" type="button">10</button>
+        <button id="q15" class="presetBtn secondary" type="button">15</button>
+        <button id="q20" class="presetBtn secondary" type="button">20</button>
+        <span id="countPill" class="round-pill">10</span>
+      </div>
+
+      <div id="roomInfo" class="muted" style="margin-top:10px">—</div>
     </div>
 
-    <div id="gameScreen" class="hidden">
+    <div id="gameScreen">
       <div class="card">
-        <div class="row">
-          <span class="badge" id="qBadge">Вопрос: —</span>
-          <!-- ✅ Добавили бейдж комнаты в игровом экране (показываем только в mode=auto2) -->
-          <span class="badge hidden" id="roomBadgeInGame">Комната: —</span>
-          <div class="timeBar"><div id="timeBarFill" class="timeBarFill"></div></div>
-          <span id="roundPill" class="round-pill">—</span>
-        </div>
-        <h2 style="margin-top:10px;">Вопрос</h2>
-        <div id="questionText">—</div>
+        <h2>Вопрос</h2>
+        <div id="qInfo">—</div>
       </div>
 
       <div class="card">
-        <h2>Ваш ответ</h2>
-        <input id="answer" type="text" placeholder="Напишите ответ и нажмите Отправить" maxlength="60" />
-        <div class="row" style="margin-top:10px;">
-          <button id="sendBtn" class="violet">Отправить</button>
-          <button id="clearBtn" class="secondary" type="button">Очистить</button>
-          <span class="muted" id="sendHint">—</span>
-        </div>
+        <h2>Эталон (5 правильных ответов)</h2>
+        <table><thead><tr><th>Баллы</th><th>Ответ</th></tr></thead><tbody id="key"></tbody></table>
+        <div class="muted" id="keyHint" style="margin-top:8px">Эталон появится, когда начнется вопрос.</div>
       </div>
 
       <div class="card">
-        <h2>Таблица</h2>
-        <table><thead><tr><th>Игрок</th><th>Очки</th></tr></thead><tbody id="players"></tbody></table>
+        <h2>Результаты вопроса</h2>
+        <div class="table-wrap">
+          <table><thead><tr><th>Игрок</th><th>Ответ</th><th>Баллы</th><th>Ручной зачёт</th></tr></thead><tbody id="subs"></tbody></table>
+        </div>
+        <div class="muted" id="subsHint" style="margin-top:8px">Результаты появятся после «Показать результаты» или когда выйдет время.</div>
+      </div>
+
+      <div class="card">
+        <h2>Общий счёт</h2>
+        <table><thead><tr><th>Имя</th><th>Очки</th></tr></thead><tbody id="players"></tbody></table>
       </div>
     </div>
 
@@ -421,8 +503,12 @@
 
         <div class="podium" id="podium"></div>
 
+        <div class="row" style="margin-top:12px;">
+          <button id="newGameBtn" class="primary">🔄 Новая игра</button>
+        </div>
+
         <div class="muted" style="margin-top:10px;">
-          Если хотите сыграть ещё раз — вернитесь на главную и запустите новый режим.
+          Новая игра сбросит очки и вернёт к началу. Игроки останутся подключены.
         </div>
       </div>
 
@@ -437,66 +523,28 @@
   <script>
     const socket = io();
 
-    const joinCard = document.getElementById("joinCard");
-    const joinBtn = document.getElementById("joinBtn");
-    const nameEl = document.getElementById("name");
-    const roomBadge = document.getElementById("roomBadge");
-    const statusBadge = document.getElementById("statusBadge");
-    const playerTitle = document.getElementById("playerTitle");
-    const joinHint = document.getElementById("joinHint");
+    const roomInfo = document.getElementById("roomInfo");
+    const qInfo = document.getElementById("qInfo");
+    const playersEl = document.getElementById("players");
+    const subsEl = document.getElementById("subs");
+    const subsHint = document.getElementById("subsHint");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultsBtn = document.getElementById("resultsBtn");
+    const finishBtn = document.getElementById("finishBtn");
+    const countInfo = document.getElementById("countInfo");
 
-    const autoRoomRow = document.getElementById("autoRoomRow");
-    const autoRoomCode = document.getElementById("autoRoomCode");
-    const autoRoomLink = document.getElementById("autoRoomLink");
-    const autoWaitHint = document.getElementById("autoWaitHint");
-    const copyBtn = document.getElementById("copyBtn");
+    const keyEl = document.getElementById("key");
+    const keyHint = document.getElementById("keyHint");
 
     const gameScreen = document.getElementById("gameScreen");
     const winnerScreen = document.getElementById("winnerScreen");
-
-    const qBadge = document.getElementById("qBadge");
-    const questionText = document.getElementById("questionText");
-
-    const answerEl = document.getElementById("answer");
-    const sendBtn = document.getElementById("sendBtn");
-    const clearBtn = document.getElementById("clearBtn");
-    const sendHint = document.getElementById("sendHint");
-
-    const playersEl = document.getElementById("players");
-
-    const timeBarFill = document.getElementById("timeBarFill");
-    const roundPill = document.getElementById("roundPill");
-
     const podiumEl = document.getElementById("podium");
     const finalTableEl = document.getElementById("finalTable");
+    const newGameBtn = document.getElementById("newGameBtn");
     const winnerNameEl = document.getElementById("winnerName");
     const winnerScoreEl = document.getElementById("winnerScore");
 
-    // ✅ добавили элемент бейджа комнаты в игре
-    const roomBadgeInGame = document.getElementById("roomBadgeInGame");
-
-    const params = new URLSearchParams(location.search);
-
-    const mode = (params.get("mode") || "host").toLowerCase(); // host | solo | auto2
-    let roomCode = (params.get("code") || "").toUpperCase();
-
-    const timeSetting = Number(params.get("time") || 60);
-    const qSetting = Number(params.get("q") || 10);
-
-    function clampInt(v, min, max, def){
-      const n = Number(v);
-      if (!Number.isFinite(n)) return def;
-      return Math.max(min, Math.min(max, Math.floor(n)));
-    }
-    const chosenTime = clampInt(timeSetting, 10, 300, 60);
-    const chosenQ = clampInt(qSetting, 10, 20, 10);
-
-    roomBadge.textContent = roomCode ? `Комната: ${roomCode}` : "Комната: —";
-
-    let joined = false;
-    let answeredThisQuestion = false;
-    let finishHandledFor = null;
-
+    // sounds + volume (no click warmup so victory/drum sound never plays on room creation)
     const winAudio = new Audio("/sounds/win.mp3");
     const drumAudio = new Audio("/sounds/drum.mp3");
     winAudio.preload = "auto"; drumAudio.preload = "auto";
@@ -504,6 +552,12 @@
     let finishSeqToken = 0;
     let finishFallbackTimer = null;
     let drumEndedHandler = null;
+    let currentPhase = "lobby";
+    let leavingHome = false;
+    let lastHostKey = [];
+    let lastHostSubs = [];
+    let currentPlayerCount = 0;
+    const selectedRefBySid = new Map();
 
     function cancelFinishSequence(){
       finishSeqToken++;
@@ -513,6 +567,7 @@
         drumEndedHandler = null;
       }
     }
+
     function stopSounds(){
       cancelFinishSequence();
       try { winAudio.pause(); winAudio.currentTime = 0; } catch(e){}
@@ -525,7 +580,6 @@
     const volIcon = document.getElementById("volIcon");
     const homeBtn = document.getElementById("homeBtn");
     let muted = false;
-    let currentPhase = "lobby";
 
     function applyVolume(){
       const v = Number(volEl.value);
@@ -545,157 +599,285 @@
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
     muteBtn.addEventListener("click", () => { muted = !muted; applyVolume(); });
 
+    async function copyText(text){
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch(e){}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){
+        return false;
+      }
+    }
+
+    function makeCopyButton(value, label){
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "secondary copy-btn";
+      btn.textContent = `📋 ${label}`;
+      btn.title = `Скопировать ${label.toLowerCase()}`;
+      let timer = null;
+      btn.onclick = async () => {
+        const ok = await copyText(value);
+        if (timer) clearTimeout(timer);
+        btn.textContent = ok ? "✓ Скопировано" : "Ошибка";
+        btn.classList.toggle("is-copied", ok);
+        timer = setTimeout(() => {
+          btn.textContent = `📋 ${label}`;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      };
+      return btn;
+    }
+
+    function renderRoomInfo(code){
+      roomInfo.innerHTML = "";
+      if (!code) {
+        roomInfo.textContent = "—";
+        return;
+      }
+      const link = `${location.origin}/player.html?code=${code}`;
+
+      const codeLine = document.createElement("div");
+      codeLine.className = "room-line";
+      codeLine.append("Комната: ");
+      const b = document.createElement("b");
+      b.textContent = code;
+      codeLine.append(b, makeCopyButton(code, "Код"));
+
+      const linkLine = document.createElement("div");
+      linkLine.className = "room-line";
+      linkLine.append("Ссылка игрокам: ");
+      const span = document.createElement("span");
+      span.style.wordBreak = "break-all";
+      span.textContent = link;
+      linkLine.append(span, makeCopyButton(link, "Ссылка"));
+
+      roomInfo.append(codeLine, linkLine);
+    }
+
+    // time presets
+    const presetRowTime = document.getElementById("presetRowTime");
+    const preset30 = document.getElementById("preset30");
+    const preset60 = document.getElementById("preset60");
+    const preset90 = document.getElementById("preset90");
+    const timeBarFill = document.getElementById("timeBarFill");
+    const roundPill = document.getElementById("roundPill");
+
+    // count presets
+    const presetRowCount = document.getElementById("presetRowCount");
+    const q10 = document.getElementById("q10");
+    const q15 = document.getElementById("q15");
+    const q20 = document.getElementById("q20");
+    const countPill = document.getElementById("countPill");
+
+    let roomCode = null;
+    let startedOnce = false;
+    let fixedSeconds = 60;
+    let selectedSeconds = 60;
+    let selectedCount = 10;
+
+    let timeLocked = false;
+    let countLocked = false;
+
+    let finishHandledFor = null;
+    let winPlayedFor = null;
+
     homeBtn.onclick = () => {
+      if (leavingHome) return;
+      leavingHome = true;
       stopSounds();
-      try { socket.disconnect(); } catch(e){}
-      location.href = "/";
+      let done = false;
+      const finishNav = () => {
+        if (done) return;
+        done = true;
+        roomCode = null;
+        try { socket.disconnect(); } catch(e){}
+        location.href = "/";
+      };
+      if (socket && socket.connected && roomCode) {
+        const timer = setTimeout(finishNav, 250);
+        socket.emit("host:leave", { code: roomCode }, () => {
+          clearTimeout(timer);
+          finishNav();
+        });
+      } else {
+        finishNav();
+      }
     };
 
-    const confettiCanvas = document.getElementById("confetti");
-    const ctx = confettiCanvas.getContext("2d");
-    function resizeConfetti(){
-      confettiCanvas.width = window.innerWidth * devicePixelRatio;
-      confettiCanvas.height = window.innerHeight * devicePixelRatio;
-      confettiCanvas.style.width = window.innerWidth + "px";
-      confettiCanvas.style.height = window.innerHeight + "px";
-      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
-    }
-    window.addEventListener("resize", resizeConfetti);
-
-    function startConfetti(durationMs = 3000){
-      resizeConfetti();
-      confettiCanvas.style.display = "block";
-      const W = window.innerWidth, H = window.innerHeight;
-      const particles = [];
-      const count = 180;
-      for (let i=0;i<count;i++){
-        particles.push({x:Math.random()*W,y:-20-Math.random()*H*0.3,vx:(Math.random()*2-1)*2.2,vy:3+Math.random()*4.5,size:4+Math.random()*6,rot:Math.random()*Math.PI,vr:(Math.random()*2-1)*0.2,hue:Math.floor(Math.random()*360),life:0});
-      }
-      const t0 = performance.now();
-      function frame(t){
-        const dt = (t - t0);
-        ctx.clearRect(0,0,W,H);
-        for (const p of particles){
-          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
-          p.vy += 0.02; p.vx *= 0.995; p.life += 1;
-          const sway = Math.sin(p.life*0.1) * 0.6;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = `hsl(${p.hue} 90% 60%)`;
-          ctx.fillRect(-p.size/2 + sway, -p.size/2, p.size, p.size);
-          ctx.restore();
-          if (p.y > H + 30){
-            p.y = -20; p.x = Math.random()*W;
-            p.vy = 3 + Math.random()*4.5;
-          }
-        }
-        if (dt < durationMs) requestAnimationFrame(frame);
-        else { confettiCanvas.style.display="none"; ctx.clearRect(0,0,W,H); }
-      }
-      requestAnimationFrame(frame);
-    }
-
     function clamp01(x){ return Math.max(0, Math.min(1, x)); }
-    function updateTimeUI(timeLeft, duration){
-      const d = Math.max(1, Number(duration || 60));
-      const t = Math.max(0, Number(timeLeft || 0));
-      const ratio = clamp01(t / d);
+    function updateTimeBar(timeLeft){
+      const maxT = Math.max(1, fixedSeconds || 60);
+      const ratio = clamp01((timeLeft ?? 0) / maxT);
       timeBarFill.style.width = `${Math.round(ratio * 100)}%`;
       if (ratio > 0.66) timeBarFill.style.backgroundColor = "#22c55e";
       else if (ratio > 0.33) timeBarFill.style.backgroundColor = "#f59e0b";
       else timeBarFill.style.backgroundColor = "#ef4444";
-      roundPill.textContent = `${t}с`;
     }
 
-    function showGame(){
+    function setTimePreset(sec){
+      selectedSeconds = sec;
+      preset30.classList.toggle("is-active", sec === 30);
+      preset60.classList.toggle("is-active", sec === 60);
+      preset90.classList.toggle("is-active", sec === 90);
+      if (!startedOnce) roundPill.textContent = `${sec}с`;
+      if (roomCode) socket.emit("host:set_time", { code: roomCode, seconds: sec });
+    }
+    function lockTime(lock){
+      timeLocked = lock;
+      presetRowTime.classList.toggle("is-locked", lock);
+      preset30.disabled = lock; preset60.disabled = lock; preset90.disabled = lock;
+    }
+
+    function setCountPreset(c){
+      selectedCount = c;
+      q10.classList.toggle("is-active", c === 10);
+      q15.classList.toggle("is-active", c === 15);
+      q20.classList.toggle("is-active", c === 20);
+      countPill.textContent = String(c);
+      if (roomCode) socket.emit("host:set_qcount", { code: roomCode, count: c });
+    }
+    function lockCount(lock){
+      countLocked = lock;
+      presetRowCount.classList.toggle("is-locked", lock);
+      q10.disabled = lock; q15.disabled = lock; q20.disabled = lock;
+    }
+
+    preset30.onclick = () => { if (!timeLocked) setTimePreset(30); };
+    preset60.onclick = () => { if (!timeLocked) setTimePreset(60); };
+    preset90.onclick = () => { if (!timeLocked) setTimePreset(90); };
+
+    q10.onclick = () => { if (!countLocked) setCountPreset(10); };
+    q15.onclick = () => { if (!countLocked) setCountPreset(15); };
+    q20.onclick = () => { if (!countLocked) setCountPreset(20); };
+
+    setTimePreset(60);
+    setCountPreset(10);
+    lockTime(false);
+    lockCount(false);
+    fixedSeconds = selectedSeconds;
+    updateTimeBar(0);
+
+    // buttons (stop sounds)
+    document.getElementById("createRoom").onclick = () => {
+      currentPhase = "lobby";
+      stopSounds();
+      socket.emit("host:create");
+    };
+    nextBtn.onclick = () => {
+      if (currentPhase === "lobby" && currentPlayerCount <= 0) return;
+      socket.emit("host:next", { code: roomCode });
+    };
+    resultsBtn.onclick = () => socket.emit("host:show_results", { code: roomCode });
+    finishBtn.onclick = () => socket.emit("host:finish", { code: roomCode });
+    newGameBtn.onclick = () => {
+      currentPhase = "lobby";
+      stopSounds();
+      selectedRefBySid.clear();
+      socket.emit("host:reset", { code: roomCode });
+    };
+
+    function showGameScreen(){
       winnerScreen.classList.add("hidden");
       gameScreen.classList.remove("hidden");
     }
-    function showWinner(){
+
+    function showWinnerScreen(state){
       gameScreen.classList.add("hidden");
       winnerScreen.classList.remove("hidden");
       winnerScreen.classList.remove("pop");
       void winnerScreen.offsetWidth;
       winnerScreen.classList.add("pop");
+
+      const players = state.players || [];
+      const top = players[0];
+      winnerNameEl.textContent = top ? `🥇 ${top.name}` : "—";
+      winnerScoreEl.textContent = `Очки: ${top ? top.score : 0}`;
+
+      const top3 = players.slice(0,3);
+      const medals = ["🥇","🥈","🥉"];
+      podiumEl.innerHTML = "";
+      for (let i=0;i<3;i++){
+        const p = top3[i];
+        const name = p ? p.name : "—";
+        const score = p ? p.score : 0;
+        const div = document.createElement("div");
+        div.className = "p";
+        div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div>
+                         <div style="margin-top:6px;">Игрок: <b></b></div>
+                         <div style="margin-top:4px;">Очки: <b>${score}</b></div>`;
+        div.querySelector("b").textContent = name;
+        podiumEl.appendChild(div);
+      }
+
+      finalTableEl.innerHTML = "";
+      players.forEach((p, idx) => {
+        const tr = document.createElement("tr");
+        const tdIdx = document.createElement("td");
+        tdIdx.textContent = String(idx + 1);
+        const tdName = document.createElement("td");
+        tdName.textContent = p.name;
+        const tdScore = document.createElement("td");
+        tdScore.textContent = String(p.score);
+        tr.append(tdIdx, tdName, tdScore);
+        finalTableEl.appendChild(tr);
+      });
+
+      nextBtn.disabled = true;
+      resultsBtn.disabled = true;
+      finishBtn.classList.add("hidden");
+      finishBtn.disabled = true;
+
+      updateTimeBar(0);
+      roundPill.textContent = `${fixedSeconds}с`;
     }
-
-    function setPlayerTitle(name){
-      const safe = (name || "").trim() || "Игрок";
-      playerTitle.textContent = `Игрок: ${safe}`;
-    }
-
-    function setAnswerEnabled(on){
-      answerEl.disabled = !on;
-      clearBtn.disabled = !on;
-      sendBtn.disabled = !on || answeredThisQuestion;
-    }
-
-    clearBtn.onclick = () => { answerEl.value = ""; };
-
-    sendBtn.onclick = () => {
-      if (!joined || answeredThisQuestion) return;
-      const text = (answerEl.value || "").trim();
-      if (!text) return;
-      socket.emit("player:answer", { code: roomCode, text });
-      answeredThisQuestion = true;
-      sendBtn.disabled = true;
-      sendHint.textContent = "Ответ отправлен ✅";
-    };
-
-    answerEl.addEventListener("keydown", (e) => { if (e.key === "Enter") sendBtn.click(); });
-
-    socket.on("error:msg", (msg) => alert(msg));
 
     function runFinishSequence(state){
       if (!state || state.phase !== "finished" || !roomCode) return;
-      if (finishHandledFor === roomCode) { showWinner(); return; }
+      if (finishHandledFor === roomCode) { showWinnerScreen(state); return; }
       finishHandledFor = roomCode;
+
       const token = ++finishSeqToken;
+
       const afterDrum = () => {
         if (token !== finishSeqToken || currentPhase !== "finished") return;
-        const players = state.players || [];
-        const top = players[0];
-        winnerNameEl.textContent = top ? `🥇 ${top.name}` : "—";
-        winnerScoreEl.textContent = `Очки: ${top ? top.score : 0}`;
-        const top3 = players.slice(0,3);
-        const medals = ["🥇","🥈","🥉"];
-        podiumEl.innerHTML = "";
-        for (let i=0;i<3;i++){
-          const p = top3[i];
-          const name = p ? p.name : "—";
-          const score = p ? p.score : 0;
-          const div = document.createElement("div");
-          div.className = "p";
-          div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div><div style="margin-top:6px;">Игрок: <b></b></div><div style="margin-top:4px;">Очки: <b>${score}</b></div>`;
-          div.querySelector("b").textContent = name;
-          podiumEl.appendChild(div);
+        showWinnerScreen(state);
+
+        if (winPlayedFor !== roomCode) {
+          winPlayedFor = roomCode;
+          try {
+            applyVolume();
+            winAudio.currentTime = 0;
+            winAudio.play().catch(()=>{});
+          } catch(e){}
         }
-        finalTableEl.innerHTML = "";
-        players.forEach((p, idx) => {
-          const tr = document.createElement("tr");
-          const tdIdx = document.createElement("td");
-          tdIdx.textContent = String(idx + 1);
-          const tdName = document.createElement("td");
-          tdName.textContent = p.name;
-          const tdScore = document.createElement("td");
-          tdScore.textContent = String(p.score);
-          tr.append(tdIdx, tdName, tdScore);
-          finalTableEl.appendChild(tr);
-        });
-        showWinner();
-        try {
-          applyVolume();
-          winAudio.currentTime = 0;
-          winAudio.play().catch(()=>{});
-        } catch(e){}
-        startConfetti(3000);
       };
 
-      drumEndedHandler = () => { drumEndedHandler = null; afterDrum(); };
+      drumEndedHandler = () => {
+        drumEndedHandler = null;
+        afterDrum();
+      };
       drumAudio.addEventListener("ended", drumEndedHandler, { once:true });
 
-      const durMs = Number.isFinite(drumAudio.duration) && drumAudio.duration > 0 ? Math.ceil(drumAudio.duration * 1000) : 1400;
+      const durMs =
+        Number.isFinite(drumAudio.duration) && drumAudio.duration > 0
+          ? Math.ceil(drumAudio.duration * 1000)
+          : 1400;
+
       finishFallbackTimer = setTimeout(() => {
         finishFallbackTimer = null;
         if (drumEndedHandler){
@@ -731,98 +913,159 @@
       }
     }
 
-    function setupJoinUI(){
-      if (mode === "solo") {
-        joinHint.textContent = `Соло-режим: игра начнётся сразу после входа (время: ${chosenTime}с, вопросов: ${chosenQ}).`;
-        roomBadge.textContent = "Режим: Соло";
-        statusBadge.textContent = "Не в игре";
-      } else if (mode === "auto2") {
-        joinHint.textContent = `Режим 2+: создадим комнату и покажем код/ссылку. Игра стартует при 2+ игроках.`;
-        roomBadge.textContent = "Режим: 2+";
-        statusBadge.textContent = "Не в игре";
-      } else {
-        joinHint.textContent = "Введите имя и войдите в игру";
-        roomBadge.textContent = roomCode ? `Комната: ${roomCode}` : "Комната: —";
+    function renderSubmissions(){
+      subsEl.innerHTML = "";
+      if (currentPhase !== "results") return;
+
+      const subs = lastHostSubs || [];
+      if (!subs.length) {
+        subsHint.textContent = "Нет отправленных ответов.";
+        return;
       }
+      subsHint.textContent = "";
+
+      const refOptions = (lastHostKey || []).slice().sort((a, b) => b.points - a.points);
+
+      subs.forEach(s => {
+        const tr = document.createElement("tr");
+
+        const tdName = document.createElement("td");
+        tdName.textContent = s.name || "—";
+
+        const tdText = document.createElement("td");
+        const ansSpan = document.createElement("span");
+        ansSpan.textContent = s.text || "—";
+        tdText.appendChild(ansSpan);
+        if (s.matchedText && s.matchedText.toLowerCase() !== (s.text || "").trim().toLowerCase()) {
+          const matchTag = document.createElement("span");
+          matchTag.className = "tag";
+          matchTag.textContent = `≈ ${s.matchedText}`;
+          tdText.appendChild(matchTag);
+        }
+
+        const tdPts = document.createElement("td");
+        const ptsStrong = document.createElement("b");
+        ptsStrong.textContent = String(s.points ?? 0);
+        tdPts.appendChild(ptsStrong);
+        if (s.manual) {
+          const mTag = document.createElement("span");
+          mTag.className = "tag manual";
+          mTag.textContent = "вручную";
+          tdPts.appendChild(mTag);
+        }
+
+        const tdAct = document.createElement("td");
+        const wrap = document.createElement("div");
+        wrap.className = "score-controls";
+
+        const sel = document.createElement("select");
+        sel.className = "ref-select";
+
+        refOptions.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = String(item.index);
+          opt.textContent = `${item.points} — ${item.text}`;
+          sel.appendChild(opt);
+        });
+
+        const zeroOpt = document.createElement("option");
+        zeroOpt.value = "-1";
+        zeroOpt.textContent = "0 — Не засчитать";
+        sel.appendChild(zeroOpt);
+
+        if (s.sid && selectedRefBySid.has(s.sid)) {
+          sel.value = selectedRefBySid.get(s.sid);
+        } else if (Number.isInteger(s.matchedIndex) && s.matchedIndex >= 0) {
+          sel.value = String(s.matchedIndex);
+        } else if (refOptions.length) {
+          sel.value = String(refOptions[0].index);
+        } else {
+          sel.value = "-1";
+        }
+
+        sel.onchange = () => {
+          if (s.sid) selectedRefBySid.set(s.sid, sel.value);
+        };
+
+        const applyBtn = document.createElement("button");
+        applyBtn.type = "button";
+        applyBtn.className = "primary mini-btn";
+        applyBtn.textContent = s.manual ? "Изменить" : "Засчитать";
+        applyBtn.disabled = !roomCode || !s.sid;
+        applyBtn.onclick = () => {
+          const answerIndex = Number(sel.value);
+          selectedRefBySid.set(s.sid, sel.value);
+          socket.emit("host:manual_score", {
+            code: roomCode,
+            sid: s.sid,
+            answerIndex: Number.isInteger(answerIndex) ? answerIndex : -1,
+          });
+        };
+
+        wrap.append(sel, applyBtn);
+
+        if (s.manual) {
+          const undoBtn = document.createElement("button");
+          undoBtn.type = "button";
+          undoBtn.className = "secondary mini-btn";
+          undoBtn.textContent = "Отменить";
+          undoBtn.disabled = !roomCode || !s.sid;
+          undoBtn.onclick = () => {
+            selectedRefBySid.delete(s.sid);
+            socket.emit("host:undo_score", { code: roomCode, sid: s.sid });
+          };
+          wrap.appendChild(undoBtn);
+        }
+
+        tdAct.appendChild(wrap);
+        tr.append(tdName, tdText, tdPts, tdAct);
+        subsEl.appendChild(tr);
+      });
     }
 
-    setupJoinUI();
-
-    copyBtn.onclick = async () => {
-      const txt = autoRoomLink.dataset.value || "";
-      if (!txt) return;
-      try {
-        await navigator.clipboard.writeText(txt);
-        copyBtn.textContent = "✅";
-        setTimeout(()=>copyBtn.textContent="📋", 900);
-      } catch(e) {
-        alert("Не удалось скопировать. Скопируйте вручную: " + txt);
-      }
-    };
-
-    joinBtn.onclick = () => {
+    socket.on("host:created", ({ code }) => {
       currentPhase = "lobby";
+      currentPlayerCount = 0;
       stopSounds();
-      const name = (nameEl.value || "").trim() || "Игрок";
-      setPlayerTitle(name);
-      joinBtn.disabled = true;
-      joinBtn.textContent = "Вы в игре ✅";
-      statusBadge.textContent = "Вы в игре ✅";
-      joined = true;
-      joinCard.classList.add("hidden");
-      showGame();
+      selectedRefBySid.clear();
+      lastHostSubs = [];
 
-      // ✅ если это auto2 и код уже известен — сразу показать в игре
-      if (mode === "auto2" && roomCode) {
-        roomBadgeInGame.classList.remove("hidden");
-        roomBadgeInGame.textContent = `Комната: ${roomCode}`;
-      }
+      roomCode = code;
+      renderRoomInfo(code);
 
-      if (mode === "solo" || mode === "auto2") {
-        socket.emit("auto:create", { mode, name, seconds: chosenTime, count: chosenQ });
-        return;
-      }
-      if (!roomCode) {
-        alert("Нет кода комнаты. Вернитесь на главную и зайдите по коду.");
-        return;
-      }
-      socket.emit("player:join", { code: roomCode, name });
-    };
+      startedOnce = false;
+      finishHandledFor = null;
+      winPlayedFor = null;
 
-    socket.on("auto:created", ({ code, mode: createdMode }) => {
-      roomCode = (code || "").toUpperCase();
+      lockTime(false);
+      lockCount(false);
 
-      // ✅ сразу показать комнату в игровом экране (только auto2)
-      if (mode === "auto2") {
-        roomBadgeInGame.classList.remove("hidden");
-        roomBadgeInGame.textContent = `Комната: ${roomCode}`;
-      }
+      fixedSeconds = selectedSeconds;
+      roundPill.textContent = `${selectedSeconds}с`;
+      updateTimeBar(0);
 
-      const link = `${location.origin}/player.html?code=${roomCode}&mode=host`;
-      autoRoomRow.style.display = "flex";
-      autoRoomCode.textContent = `Комната: ${roomCode}`;
-      autoRoomLink.textContent = `Ссылка: ${link}`;
-      autoRoomLink.dataset.value = link;
+      nextBtn.disabled = true;
+      nextBtn.title = "Дождитесь подключения хотя бы одного игрока";
+      nextBtn.textContent = "Начать опрос";
+      resultsBtn.disabled = true;
 
-      autoWaitHint.style.display = "block";
-      if (createdMode === "auto2") {
-        autoWaitHint.textContent = "Ждём ещё минимум 1 игрока (2+). Отправьте другу код или ссылку.";
-      } else {
-        autoWaitHint.textContent = "Игра начнётся автоматически.";
-      }
+      finishBtn.classList.add("hidden");
+      finishBtn.disabled = true;
+
+      socket.emit("host:set_time", { code: roomCode, seconds: selectedSeconds });
+      socket.emit("host:set_qcount", { code: roomCode, count: selectedCount });
+
+      showGameScreen();
+      qInfo.textContent = "Ожидание игроков в лобби…";
     });
 
     socket.on("room:update", (state) => {
       if (!state) return;
-      if (state.code && roomCode && state.code !== roomCode) return;
+      if (roomCode && state.code && state.code !== roomCode) return;
 
       currentPhase = state.phase || "lobby";
-
-      // ✅ если это auto2 — держим бейдж комнаты видимым
-      if (mode === "auto2" && roomCode) {
-        roomBadgeInGame.classList.remove("hidden");
-        roomBadgeInGame.textContent = `Комната: ${roomCode}`;
-      }
+      currentPlayerCount = Number(state.playerCount ?? (state.players ? state.players.length : 0));
+      countInfo.textContent = `${state.answeredCount}/${currentPlayerCount} ответили`;
 
       playersEl.innerHTML = "";
       (state.players || []).forEach(p => {
@@ -835,69 +1078,115 @@
         playersEl.appendChild(tr);
       });
 
-      const dur = state.questionDuration ?? chosenTime;
+      const left = Number(state.timeLeft ?? 0);
+
+      if (state.phase === "question") {
+        if (!startedOnce) {
+          startedOnce = true;
+          fixedSeconds = selectedSeconds;
+          lockTime(true);
+          lockCount(true);
+        }
+        updateTimeBar(left);
+        roundPill.textContent = `${left}с`;
+      } else {
+        updateTimeBar(0);
+        roundPill.textContent = `${fixedSeconds}с`;
+      }
+
+      if (state.phase === "finished") {
+        runFinishSequence(state);
+        return;
+      } else {
+        showGameScreen();
+      }
 
       if (state.phase === "lobby") {
         stopSounds();
         finishHandledFor = null;
-        showGame();
-        qBadge.textContent = "Вопрос: —";
+        winPlayedFor = null;
+        lastHostSubs = [];
+        selectedRefBySid.clear();
 
-        if (state.mode === "auto2" && state.playerCount < (state.minPlayersToStart || 2)) {
-          questionText.textContent = `Ждём игроков... Нужно минимум ${state.minPlayersToStart || 2}. Сейчас: ${state.playerCount}`;
-          sendHint.textContent = "Ждите, пока подключатся игроки…";
-        } else {
-          questionText.textContent = "Ожидание начала опроса…";
-          sendHint.textContent = "Ждите начала вопроса…";
-        }
+        const hasPlayers = Boolean(roomCode) && currentPlayerCount > 0;
+        nextBtn.disabled = !hasPlayers;
+        nextBtn.title = roomCode && !hasPlayers ? "Дождитесь подключения хотя бы одного игрока" : "";
+        nextBtn.textContent = "Начать опрос";
+        resultsBtn.disabled = true;
 
-        answeredThisQuestion = false;
-        setAnswerEnabled(false);
+        finishBtn.classList.add("hidden");
+        finishBtn.disabled = true;
 
-        updateTimeUI(0, dur);
-        roundPill.textContent = `${dur}с`;
+        qInfo.textContent = hasPlayers
+          ? `Игроков в лобби: ${currentPlayerCount}. Можно начинать опрос.`
+          : "Ожидание игроков в лобби…";
+        subsEl.innerHTML = "";
+        subsHint.textContent = "Пока нет результатов.";
         return;
       }
 
+      nextBtn.title = "";
+      qInfo.textContent = `Вопрос ${state.questionNumber}/${state.totalQuestions}: ${state.question}`;
+
       if (state.phase === "question") {
-        showGame();
-        qBadge.textContent = `Вопрос ${state.questionNumber}/${state.totalQuestions}`;
-        questionText.textContent = state.question || "—";
+        nextBtn.disabled = true;
+        resultsBtn.disabled = false;
 
-        answeredThisQuestion = false;
-        sendHint.textContent = "Пишите ответ и нажимайте Отправить";
-        setAnswerEnabled(true);
+        finishBtn.classList.add("hidden");
+        finishBtn.disabled = true;
 
-        updateTimeUI(state.timeLeft ?? 0, dur);
+        lastHostSubs = [];
+        selectedRefBySid.clear();
+        subsEl.innerHTML = "";
+        subsHint.textContent = "Результаты появятся после «Показать результаты» или когда выйдет время.";
         return;
       }
 
       if (state.phase === "results") {
-        showGame();
-        qBadge.textContent = `Результаты (${state.questionNumber}/${state.totalQuestions})`;
-        questionText.textContent = "Результаты. Ждите следующий вопрос…";
+        resultsBtn.disabled = true;
 
-        sendHint.textContent = "Ждите следующий вопрос…";
-        setAnswerEnabled(false);
-        answerEl.value = "";
-
-        updateTimeUI(0, dur);
-        roundPill.textContent = `${dur}с`;
-        return;
-      }
-
-      if (state.phase === "finished") {
-        setAnswerEnabled(false);
-        runFinishSequence(state);
+        const isLast = state.questionNumber >= state.totalQuestions && state.totalQuestions > 0;
+        if (isLast) {
+          nextBtn.disabled = true;
+          finishBtn.classList.remove("hidden");
+          finishBtn.disabled = false;
+        } else {
+          nextBtn.disabled = false;
+          nextBtn.textContent = "Следующий вопрос";
+          finishBtn.classList.add("hidden");
+          finishBtn.disabled = true;
+        }
       }
     });
 
-    setAnswerEnabled(false);
+    socket.on("host:update", (state) => {
+      if (!state) return;
+      if (roomCode && state.code && state.code !== roomCode) return;
 
-    if (mode === "host" && !roomCode) {
-      statusBadge.textContent = "Нет кода комнаты";
-      joinBtn.textContent = "Нужен код комнаты";
-    }
+      lastHostKey = Array.isArray(state.key) ? state.key : [];
+      lastHostSubs = Array.isArray(state.submissions) ? state.submissions : [];
+
+      keyEl.innerHTML = "";
+      if (lastHostKey.length) {
+        keyHint.textContent = "";
+        lastHostKey.forEach(item => {
+          const tr = document.createElement("tr");
+          const tdPts = document.createElement("td");
+          tdPts.textContent = String(item.points);
+          const tdTxt = document.createElement("td");
+          tdTxt.textContent = item.text;
+          tr.append(tdPts, tdTxt);
+          keyEl.appendChild(tr);
+        });
+      } else {
+        keyHint.textContent = "Эталон появится, когда начнется вопрос.";
+      }
+
+      if (state.phase === "results") {
+        currentPhase = "results";
+        renderSubmissions();
+      }
+    });
   </script>
 </body>
 </html>
