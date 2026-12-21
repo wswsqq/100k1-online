@@ -194,6 +194,27 @@
 
     #roomInfo { word-break: break-word; }
     #roomInfo b { color: #ffffff; letter-spacing: 0.06em; }
+    .room-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-line + .room-line { margin-top: 6px; }
+    button.copy-btn {
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    button.copy-btn.is-copied {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(135deg, #ffffff 0%, #cfd5de 55%, #9da4ae 100%);
+      color: #0b0b0e;
+    }
 
     #qInfo {
       font-size: 22px;
@@ -535,6 +556,7 @@
     let leavingHome = false;
     let lastHostKey = [];
     let lastHostSubs = [];
+    let currentPlayerCount = 0;
     const selectedRefBySid = new Map();
 
     function cancelFinishSequence(){
@@ -576,6 +598,76 @@
     applyVolume();
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
     muteBtn.addEventListener("click", () => { muted = !muted; applyVolume(); });
+
+    async function copyText(text){
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch(e){}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){
+        return false;
+      }
+    }
+
+    function makeCopyButton(value, label){
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "secondary copy-btn";
+      btn.textContent = `📋 ${label}`;
+      btn.title = `Скопировать ${label.toLowerCase()}`;
+      let timer = null;
+      btn.onclick = async () => {
+        const ok = await copyText(value);
+        if (timer) clearTimeout(timer);
+        btn.textContent = ok ? "✓ Скопировано" : "Ошибка";
+        btn.classList.toggle("is-copied", ok);
+        timer = setTimeout(() => {
+          btn.textContent = `📋 ${label}`;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      };
+      return btn;
+    }
+
+    function renderRoomInfo(code){
+      roomInfo.innerHTML = "";
+      if (!code) {
+        roomInfo.textContent = "—";
+        return;
+      }
+      const link = `${location.origin}/player.html?code=${code}`;
+
+      const codeLine = document.createElement("div");
+      codeLine.className = "room-line";
+      codeLine.append("Комната: ");
+      const b = document.createElement("b");
+      b.textContent = code;
+      codeLine.append(b, makeCopyButton(code, "Код"));
+
+      const linkLine = document.createElement("div");
+      linkLine.className = "room-line";
+      linkLine.append("Ссылка игрокам: ");
+      const span = document.createElement("span");
+      span.style.wordBreak = "break-all";
+      span.textContent = link;
+      linkLine.append(span, makeCopyButton(link, "Ссылка"));
+
+      roomInfo.append(codeLine, linkLine);
+    }
 
     // time presets
     const presetRowTime = document.getElementById("presetRowTime");
@@ -686,7 +778,10 @@
       stopSounds();
       socket.emit("host:create");
     };
-    nextBtn.onclick = () => socket.emit("host:next", { code: roomCode });
+    nextBtn.onclick = () => {
+      if (currentPhase === "lobby" && currentPlayerCount <= 0) return;
+      socket.emit("host:next", { code: roomCode });
+    };
     resultsBtn.onclick = () => socket.emit("host:show_results", { code: roomCode });
     finishBtn.onclick = () => socket.emit("host:finish", { code: roomCode });
     newGameBtn.onclick = () => {
@@ -930,15 +1025,13 @@
 
     socket.on("host:created", ({ code }) => {
       currentPhase = "lobby";
+      currentPlayerCount = 0;
       stopSounds();
       selectedRefBySid.clear();
       lastHostSubs = [];
 
       roomCode = code;
-      const link = `${location.origin}/player.html?code=${code}`;
-      roomInfo.innerHTML = `<div>Комната: <b></b></div><div style="margin-top:6px;">Ссылка игрокам: <span style="word-break:break-all;"></span></div>`;
-      roomInfo.querySelector("b").textContent = code;
-      roomInfo.querySelector("span").textContent = link;
+      renderRoomInfo(code);
 
       startedOnce = false;
       finishHandledFor = null;
@@ -951,7 +1044,8 @@
       roundPill.textContent = `${selectedSeconds}с`;
       updateTimeBar(0);
 
-      nextBtn.disabled = false;
+      nextBtn.disabled = true;
+      nextBtn.title = "Дождитесь подключения хотя бы одного игрока";
       nextBtn.textContent = "Начать опрос";
       resultsBtn.disabled = true;
 
@@ -962,7 +1056,7 @@
       socket.emit("host:set_qcount", { code: roomCode, count: selectedCount });
 
       showGameScreen();
-      qInfo.textContent = "Ожидание начала опроса…";
+      qInfo.textContent = "Ожидание игроков в лобби…";
     });
 
     socket.on("room:update", (state) => {
@@ -970,7 +1064,8 @@
       if (roomCode && state.code && state.code !== roomCode) return;
 
       currentPhase = state.phase || "lobby";
-      countInfo.textContent = `${state.answeredCount}/${state.playerCount} ответили`;
+      currentPlayerCount = Number(state.playerCount ?? (state.players ? state.players.length : 0));
+      countInfo.textContent = `${state.answeredCount}/${currentPlayerCount} ответили`;
 
       playersEl.innerHTML = "";
       (state.players || []).forEach(p => {
@@ -1013,19 +1108,24 @@
         lastHostSubs = [];
         selectedRefBySid.clear();
 
-        nextBtn.disabled = !roomCode;
+        const hasPlayers = Boolean(roomCode) && currentPlayerCount > 0;
+        nextBtn.disabled = !hasPlayers;
+        nextBtn.title = roomCode && !hasPlayers ? "Дождитесь подключения хотя бы одного игрока" : "";
         nextBtn.textContent = "Начать опрос";
         resultsBtn.disabled = true;
 
         finishBtn.classList.add("hidden");
         finishBtn.disabled = true;
 
-        qInfo.textContent = "Ожидание начала опроса…";
+        qInfo.textContent = hasPlayers
+          ? `Игроков в лобби: ${currentPlayerCount}. Можно начинать опрос.`
+          : "Ожидание игроков в лобби…";
         subsEl.innerHTML = "";
         subsHint.textContent = "Пока нет результатов.";
         return;
       }
 
+      nextBtn.title = "";
       qInfo.textContent = `Вопрос ${state.questionNumber}/${state.totalQuestions}: ${state.question}`;
 
       if (state.phase === "question") {
