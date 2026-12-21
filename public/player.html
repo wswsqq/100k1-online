@@ -319,6 +319,14 @@
     .copyLink { cursor: pointer; user-select: none; font-size: 18px; opacity: 0.9; transition: transform 0.12s ease, opacity 0.12s ease; }
     .copyLink:hover { opacity: 1; transform: scale(1.1); }
 
+    .topNav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
     @media (max-width: 1460px) {
       .wrap { padding-top: 78px; }
     }
@@ -348,6 +356,10 @@
   </div>
 
   <div class="wrap">
+    <div class="topNav">
+      <button id="homeBtn" class="secondary" type="button">← На главную</button>
+    </div>
+
     <div class="titleRow"><h1 id="playerTitle">Игрок</h1></div>
 
     <div class="card" id="joinCard">
@@ -511,7 +523,9 @@
     const volLabel = document.getElementById("volLabel");
     const muteBtn = document.getElementById("muteBtn");
     const volIcon = document.getElementById("volIcon");
+    const homeBtn = document.getElementById("homeBtn");
     let muted = false;
+    let currentPhase = "lobby";
 
     function applyVolume(){
       const v = Number(volEl.value);
@@ -531,10 +545,11 @@
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
     muteBtn.addEventListener("click", () => { muted = !muted; applyVolume(); });
 
-    document.addEventListener("click", () => {
-      drumAudio.play().then(()=>{drumAudio.pause();drumAudio.currentTime=0;}).catch(()=>{});
-      winAudio.play().then(()=>{winAudio.pause();winAudio.currentTime=0;}).catch(()=>{});
-    }, { once:true });
+    homeBtn.onclick = () => {
+      stopSounds();
+      try { socket.disconnect(); } catch(e){}
+      location.href = "/";
+    };
 
     const confettiCanvas = document.getElementById("confetti");
     const ctx = confettiCanvas.getContext("2d");
@@ -633,11 +648,12 @@
     socket.on("error:msg", (msg) => alert(msg));
 
     function runFinishSequence(state){
+      if (!state || state.phase !== "finished" || !roomCode) return;
       if (finishHandledFor === roomCode) { showWinner(); return; }
       finishHandledFor = roomCode;
       const token = ++finishSeqToken;
       const afterDrum = () => {
-        if (token !== finishSeqToken) return;
+        if (token !== finishSeqToken || currentPhase !== "finished") return;
         const players = state.players || [];
         const top = players[0];
         winnerNameEl.textContent = top ? `🥇 ${top.name}` : "—";
@@ -651,17 +667,28 @@
           const score = p ? p.score : 0;
           const div = document.createElement("div");
           div.className = "p";
-          div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div><div style="margin-top:6px;">Игрок: <b>${name}</b></div><div style="margin-top:4px;">Очки: <b>${score}</b></div>`;
+          div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div><div style="margin-top:6px;">Игрок: <b></b></div><div style="margin-top:4px;">Очки: <b>${score}</b></div>`;
+          div.querySelector("b").textContent = name;
           podiumEl.appendChild(div);
         }
         finalTableEl.innerHTML = "";
         players.forEach((p, idx) => {
           const tr = document.createElement("tr");
-          tr.innerHTML = `<td>${idx+1}</td><td>${p.name}</td><td>${p.score}</td>`;
+          const tdIdx = document.createElement("td");
+          tdIdx.textContent = String(idx + 1);
+          const tdName = document.createElement("td");
+          tdName.textContent = p.name;
+          const tdScore = document.createElement("td");
+          tdScore.textContent = String(p.score);
+          tr.append(tdIdx, tdName, tdScore);
           finalTableEl.appendChild(tr);
         });
         showWinner();
-        try { winAudio.currentTime = 0; winAudio.play().catch(()=>{}); } catch(e){}
+        try {
+          applyVolume();
+          winAudio.currentTime = 0;
+          winAudio.play().catch(()=>{});
+        } catch(e){}
         startConfetti(3000);
       };
 
@@ -679,6 +706,7 @@
       }, durMs + 200);
 
       try {
+        applyVolume();
         drumAudio.currentTime = 0;
         const p = drumAudio.play();
         if (p && typeof p.then === "function") {
@@ -733,6 +761,7 @@
     };
 
     joinBtn.onclick = () => {
+      currentPhase = "lobby";
       stopSounds();
       const name = (nameEl.value || "").trim() || "Игрок";
       setPlayerTitle(name);
@@ -787,6 +816,8 @@
       if (!state) return;
       if (state.code && roomCode && state.code !== roomCode) return;
 
+      currentPhase = state.phase || "lobby";
+
       // ✅ если это auto2 — держим бейдж комнаты видимым
       if (mode === "auto2" && roomCode) {
         roomBadgeInGame.classList.remove("hidden");
@@ -796,7 +827,11 @@
       playersEl.innerHTML = "";
       (state.players || []).forEach(p => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${p.name}</td><td>${p.score}</td>`;
+        const tdName = document.createElement("td");
+        tdName.textContent = p.name;
+        const tdScore = document.createElement("td");
+        tdScore.textContent = String(p.score);
+        tr.append(tdName, tdScore);
         playersEl.appendChild(tr);
       });
 
