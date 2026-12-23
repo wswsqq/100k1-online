@@ -33,6 +33,7 @@ if (QUESTIONS.length < 10) {
 }
 
 const rooms = new Map();
+const DISCONNECT_GRACE_MS = 25000;
 
 const HOMOGLYPH_TO_CYR = {
   a: "а", b: "в", c: "с", e: "е", h: "н", k: "к",
@@ -123,13 +124,11 @@ function tokenTypoOk(a, b) {
   if (a === b) return true;
   const maxLen = Math.max(a.length, b.length);
   const minLen = Math.min(a.length, b.length);
-  // Short words (1-4 chars): forbid typos to avoid false matches (сок/сон, дом/дым, вода/еда)
   if (maxLen <= 4 || minLen <= 3) return false;
   if (Math.abs(a.length - b.length) > (maxLen >= 9 ? 2 : 1)) return false;
 
   const dist = damerauLevenshtein(a, b);
   if (maxLen <= 5) {
-    // Require matching first letter on 5-letter words (avoid паста/каста, ручка/тучка)
     return dist === 1 && a[0] === b[0];
   }
   if (maxLen <= 8) {
@@ -255,12 +254,6 @@ function buildDeck(limit) {
   return shuffle(QUESTIONS).slice(0, lim);
 }
 
-/*
-  mode:
-    - host   (есть ведущий, вручную next/results/finish)
-    - solo   (без ведущего, 1 игрок, авто-переходы)
-    - auto2  (без ведущего, 2+ игроков, старт при >=2, авто-переходы)
-*/
 function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, questionDuration = 65 } = {}) {
   const m = ["host", "solo", "auto2"].includes(mode) ? mode : "host";
   const qc = clampInt(questionCount, 10, 20, 10);
@@ -277,12 +270,14 @@ function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, qu
     phase: "lobby", // lobby | question | results | finished
     currentIndex: -1,
 
-    players: new Map(),      // socketId -> {name, score}
-    submissions: new Map(),  // socketId -> {text, points}
+    players: new Map(),      // playerId -> { id, name, score, socketId, connected, disconnectTimer }
+    submissions: new Map(),  // playerId -> { text, points, autoPoints, matchedIndex, matchedText, matchedBy, manual }
 
     timer: null,
+    paused: false,
     timeLeft: 0,
     questionDuration: dur,
+    questionCount: qc,
 
     deck: buildDeck(qc),
 
@@ -294,9 +289,26 @@ function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, qu
   };
 }
 
+function findPlayerBySocket(room, socketId) {
+  for (const p of room.players.values()) {
+    if (p.socketId === socketId) return p;
+  }
+  return null;
+}
+
+function clearPlayerDisconnectTimers(room) {
+  for (const p of room.players.values()) {
+    if (p.disconnectTimer) {
+      clearTimeout(p.disconnectTimer);
+      p.disconnectTimer = null;
+    }
+  }
+}
+
 function stopTimer(room) {
   if (room.timer) clearInterval(room.timer);
   room.timer = null;
+  room.paused = false;
 }
 
 function stopAuto(room) {
@@ -305,11 +317,13 @@ function stopAuto(room) {
   room.autoTimer = null;
 }
 
-function startTimer(room) {
+function startTimer(room, initialSeconds = null) {
   stopTimer(room);
-  room.timeLeft = room.questionDuration;
+  room.timeLeft = initialSeconds !== null ? initialSeconds : room.questionDuration;
+  room.paused = false;
 
   room.timer = setInterval(() => {
+    if (room.paused) return;
     room.timeLeft--;
     if (room.timeLeft <= 0) {
       stopTimer(room);
@@ -332,20 +346,36 @@ function getQuestion(room) {
   return room.deck[room.currentIndex];
 }
 
+function getConnectedPlayerCount(room) {
+  let n = 0;
+  for (const p of room.players.values()) {
+    if (p.connected) n++;
+  }
+  return n;
+}
+
 function allAnswered(room) {
-  const playerCount = room.players.size;
-  if (playerCount === 0) return false;
-  return room.submissions.size >= playerCount;
+  const active = Array.from(room.players.values()).filter((p) => p.connected);
+  if (active.length === 0) return false;
+  return active.every((p) => room.submissions.has(p.id));
+}
+
+function getAnswerKey(qObj) {
+  if (!qObj || !Array.isArray(qObj.a)) return [];
+  return qObj.a
+    .map((item, idx) => ({ text: item.text, points: item.points, index: idx }))
+    .sort((a, b) => b.points - a.points);
 }
 
 function getPublicState(room) {
   const qObj = getQuestion(room);
 
   const submissions = [];
-  for (const [sid, sub] of room.submissions.entries()) {
-    const p = room.players.get(sid);
+  for (const [pid, sub] of room.submissions.entries()) {
+    const p = room.players.get(pid);
     if (!p) continue;
     submissions.push({
+      pid,
       name: p.name,
       text: sub.text,
       points: sub.points,
@@ -355,23 +385,34 @@ function getPublicState(room) {
   }
   submissions.sort((a, b) => (b.points - a.points) || a.name.localeCompare(b.name, "ru"));
 
-  const players = Array.from(room.players.values()).sort(
-    (a, b) => (b.score - a.score) || a.name.localeCompare(b.name, "ru")
-  );
+  const players = Array.from(room.players.values())
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      score: p.score,
+      connected: p.connected,
+      answered: room.submissions.has(p.id),
+    }))
+    .sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name, "ru"));
+
+  const showAnswerKey = room.phase === "results" || room.phase === "finished";
 
   return {
     code: room.code,
     mode: room.mode,
     phase: room.phase,
+    paused: room.paused,
     questionNumber: room.currentIndex + 1,
     totalQuestions: room.deck.length,
     question: qObj ? qObj.q : "—",
+    answerKey: showAnswerKey ? getAnswerKey(qObj) : [],
 
     players,
     submissions,
 
     answeredCount: room.submissions.size,
     playerCount: room.players.size,
+    connectedCount: getConnectedPlayerCount(room),
 
     timeLeft: room.timeLeft,
     questionDuration: room.questionDuration,
@@ -389,11 +430,11 @@ function getHostState(room) {
     : [];
 
   const submissions = [];
-  for (const [sid, sub] of room.submissions.entries()) {
-    const p = room.players.get(sid);
+  for (const [pid, sub] of room.submissions.entries()) {
+    const p = room.players.get(pid);
     if (!p) continue;
     submissions.push({
-      sid,
+      sid: pid,
       name: p.name,
       text: sub.text,
       points: sub.points,
@@ -437,12 +478,12 @@ function startNextQuestion(room) {
 function maybeStartAutoGame(room) {
   if (!room.autoAdvance) return;
   if (room.phase !== "lobby") return;
-  if (room.players.size < room.minPlayersToStart) return;
+  if (getConnectedPlayerCount(room) < room.minPlayersToStart) return;
 
   startNextQuestion(room);
 }
 
-const AUTO_RESULTS_DELAY_MS = 3000;
+const AUTO_RESULTS_DELAY_MS = 4500;
 
 function maybeScheduleAutoNext(room) {
   if (!room.autoAdvance) return;
@@ -463,6 +504,35 @@ function maybeScheduleAutoNext(room) {
   }, AUTO_RESULTS_DELAY_MS);
 }
 
+function upsertPlayer(room, socket, { name, playerId }) {
+  const safeName = (name || "Игрок").trim().slice(0, 24) || "Игрок";
+  const pid = (typeof playerId === "string" && playerId.trim())
+    ? playerId.trim().slice(0, 40)
+    : nanoid(12);
+
+  let p = room.players.get(pid);
+  if (p) {
+    if (p.disconnectTimer) {
+      clearTimeout(p.disconnectTimer);
+      p.disconnectTimer = null;
+    }
+    p.name = safeName;
+    p.socketId = socket.id;
+    p.connected = true;
+  } else {
+    p = {
+      id: pid,
+      name: safeName,
+      score: 0,
+      socketId: socket.id,
+      connected: true,
+      disconnectTimer: null,
+    };
+    room.players.set(pid, p);
+  }
+  return p;
+}
+
 /* ===== Socket ===== */
 io.on("connection", (socket) => {
   /* Host mode */
@@ -475,7 +545,7 @@ io.on("connection", (socket) => {
   });
 
   /* Auto create (solo / auto2) */
-  socket.on("auto:create", ({ mode, name, seconds, count }) => {
+  socket.on("auto:create", ({ mode, name, seconds, count, playerId } = {}) => {
     const m = mode === "auto2" ? "auto2" : "solo";
     const room = createRoom({
       hostSocketId: null,
@@ -486,48 +556,67 @@ io.on("connection", (socket) => {
 
     rooms.set(room.code, room);
 
-    const safeName = (name || "Игрок").trim().slice(0, 24) || "Игрок";
-    room.players.set(socket.id, { name: safeName, score: 0 });
+    const p = upsertPlayer(room, socket, { name, playerId });
     socket.join(room.code);
 
     socket.emit("auto:created", {
       code: room.code,
       mode: room.mode,
+      playerId: p.id,
     });
 
     emitUpdates(room);
     maybeStartAutoGame(room);
   });
 
-  /* Player join into existing room */
-  socket.on("player:join", ({ code, name }) => {
+  /* Player join or reconnect into existing room */
+  socket.on("player:join", ({ code, name, playerId } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room) return socket.emit("error:msg", "Комната не найдена");
 
-    const safeName = (name || "Игрок").trim().slice(0, 24) || "Игрок";
-    room.players.set(socket.id, { name: safeName, score: 0 });
+    const p = upsertPlayer(room, socket, { name, playerId });
     socket.join(room.code);
+    socket.emit("player:session", { code: room.code, playerId: p.id });
 
     emitUpdates(room);
     maybeStartAutoGame(room);
   });
 
-  socket.on("host:set_time", ({ code, seconds }) => {
+  /* Restart solo/auto2 room with same players */
+  socket.on("auto:restart", ({ code } = {}) => {
+    const room = rooms.get((code || "").toUpperCase());
+    if (!room || !room.autoAdvance) return;
+
+    stopAuto(room);
+    stopTimer(room);
+
+    room.deck = buildDeck(room.questionCount);
+    room.currentIndex = -1;
+    room.phase = "lobby";
+    room.timeLeft = 0;
+    room.submissions.clear();
+    for (const p of room.players.values()) p.score = 0;
+
+    emitUpdates(room);
+    maybeStartAutoGame(room);
+  });
+
+  socket.on("host:set_time", ({ code, seconds } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
 
     room.questionDuration = clampInt(seconds, 10, 300, room.questionDuration);
-
     if (room.phase === "question") room.timeLeft = Math.min(room.timeLeft, room.questionDuration);
     emitUpdates(room);
   });
 
-  socket.on("host:set_qcount", ({ code, count }) => {
+  socket.on("host:set_qcount", ({ code, count } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
     if (room.phase !== "lobby") return;
 
     const c = clampInt(count, 10, 20, 10);
+    room.questionCount = c;
     room.deck = buildDeck(c);
     room.currentIndex = -1;
     room.submissions.clear();
@@ -535,7 +624,27 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:next", ({ code }) => {
+  socket.on("host:toggle_pause", ({ code } = {}) => {
+    const room = rooms.get((code || "").toUpperCase());
+    if (!room || room.hostSocketId !== socket.id) return;
+    if (room.phase !== "question") return;
+
+    room.paused = !room.paused;
+    emitUpdates(room);
+  });
+
+  socket.on("host:add_time", ({ code, delta = 15 } = {}) => {
+    const room = rooms.get((code || "").toUpperCase());
+    if (!room || room.hostSocketId !== socket.id) return;
+    if (room.phase !== "question") return;
+
+    const add = clampInt(delta, 1, 120, 15);
+    room.timeLeft = Math.min(300, (room.timeLeft || 0) + add);
+    room.questionDuration = Math.max(room.questionDuration, room.timeLeft);
+    emitUpdates(room);
+  });
+
+  socket.on("host:next", ({ code } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
     if (!(room.phase === "lobby" || room.phase === "results")) return;
@@ -558,7 +667,7 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:show_results", ({ code }) => {
+  socket.on("host:show_results", ({ code } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
     if (room.phase !== "question") return;
@@ -569,7 +678,7 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:finish", ({ code }) => {
+  socket.on("host:finish", ({ code } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
 
@@ -580,7 +689,7 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:reset", ({ code }) => {
+  socket.on("host:reset", ({ code } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
 
@@ -596,7 +705,7 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:manual_score", ({ code, sid, answerIndex, points }) => {
+  socket.on("host:manual_score", ({ code, sid, answerIndex, points } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
     if (room.phase !== "results") return;
@@ -638,7 +747,7 @@ io.on("connection", (socket) => {
     emitUpdates(room);
   });
 
-  socket.on("host:undo_score", ({ code, sid }) => {
+  socket.on("host:undo_score", ({ code, sid } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.hostSocketId !== socket.id) return;
     if (room.phase !== "results") return;
@@ -673,6 +782,7 @@ io.on("connection", (socket) => {
     for (const room of targets) {
       stopAuto(room);
       stopTimer(room);
+      clearPlayerDisconnectTimers(room);
       room.hostSocketId = null;
       rooms.delete(room.code);
       socket.to(room.code).emit("error:msg", "Ведущий покинул игру. Комната закрыта.");
@@ -682,23 +792,28 @@ io.on("connection", (socket) => {
     if (typeof ack === "function") ack({ ok: true });
   });
 
-  socket.on("player:answer", ({ code, text }) => {
+  socket.on("player:answer", ({ code, text } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
     if (!room || room.phase !== "question") return;
-    if (room.submissions.has(socket.id)) return;
+
+    const player = findPlayerBySocket(room, socket.id);
+    if (!player) return;
+    if (room.submissions.has(player.id)) return;
+
+    const clean = String(text || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (clean.length < 2) {
+      return socket.emit("error:msg", "Введите хотя бы 2 символа.");
+    }
 
     const qObj = getQuestion(room);
     if (!qObj) return;
 
-    const match = matchAnswer(qObj, text);
+    const match = matchAnswer(qObj, clean);
     const points = match ? Number(match.points) || 0 : 0;
 
-    const player = room.players.get(socket.id);
-    if (!player) return;
-
     player.score += points;
-    room.submissions.set(socket.id, {
-      text: (text || "").trim().slice(0, 60),
+    room.submissions.set(player.id, {
+      text: clean,
       points,
       autoPoints: points,
       autoMatchedIndex: match ? match.index : -1,
@@ -707,6 +822,11 @@ io.on("connection", (socket) => {
       matchedText: match ? match.answer.text : null,
       matchedBy: match ? match.matchedBy : null,
       manual: false,
+    });
+
+    socket.emit("player:answered", {
+      points,
+      matchedText: match ? match.answer.text : null,
     });
 
     if (allAnswered(room)) {
@@ -729,20 +849,58 @@ io.on("connection", (socket) => {
         hostLeft = true;
       }
 
-      const removed = room.players.delete(socket.id);
-      if (removed) {
-        room.submissions.delete(socket.id);
+      const player = findPlayerBySocket(room, socket.id);
+      if (player) {
+        player.connected = false;
+        player.socketId = null;
+        if (player.disconnectTimer) clearTimeout(player.disconnectTimer);
+
+        player.disconnectTimer = setTimeout(() => {
+          const cur = rooms.get(room.code);
+          if (!cur) return;
+          const target = cur.players.get(player.id);
+          if (!target || target.connected) return;
+
+          cur.players.delete(player.id);
+          cur.submissions.delete(player.id);
+
+          if (!cur.hostSocketId && getConnectedPlayerCount(cur) === 0) {
+            stopAuto(cur);
+            stopTimer(cur);
+            clearPlayerDisconnectTimers(cur);
+            rooms.delete(cur.code);
+            return;
+          }
+
+          if (cur.phase === "question" && allAnswered(cur)) {
+            stopTimer(cur);
+            cur.timeLeft = 0;
+            cur.phase = "results";
+            emitUpdates(cur);
+            maybeScheduleAutoNext(cur);
+            return;
+          }
+
+          if (cur.mode === "auto2" && getConnectedPlayerCount(cur) < cur.minPlayersToStart) {
+            stopAuto(cur);
+            stopTimer(cur);
+            cur.timeLeft = 0;
+            cur.phase = "lobby";
+            cur.submissions.clear();
+          }
+
+          emitUpdates(cur);
+        }, DISCONNECT_GRACE_MS);
       }
 
-      // Clean up empty rooms so no dangling rooms remain in memory
-      if (!room.hostSocketId && room.players.size === 0) {
+      if (!room.hostSocketId && getConnectedPlayerCount(room) === 0 && room.players.size === 0) {
         stopAuto(room);
         stopTimer(room);
         rooms.delete(room.code);
         continue;
       }
 
-      if (removed) {
+      if (player) {
         if (room.phase === "question" && allAnswered(room)) {
           stopTimer(room);
           room.timeLeft = 0;
@@ -751,18 +909,6 @@ io.on("connection", (socket) => {
           maybeScheduleAutoNext(room);
           continue;
         }
-
-        // если авто2 и игроков стало меньше минимума — вернёмся в lobby
-        if (room.mode === "auto2" && room.players.size < room.minPlayersToStart) {
-          stopAuto(room);
-          stopTimer(room);
-          room.timeLeft = 0;
-          room.phase = "lobby";
-          room.submissions.clear();
-          emitUpdates(room);
-          continue;
-        }
-
         emitUpdates(room);
       } else if (hostLeft) {
         stopAuto(room);
