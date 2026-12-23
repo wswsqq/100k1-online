@@ -35,11 +35,7 @@
       text-shadow: 0 2px 20px rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.9);
     }
 
-    h2 {
-      margin-top: 0;
-      color: #f2f4f7;
-      letter-spacing: 0.02em;
-    }
+    h2 { margin-top: 0; color: #f2f4f7; letter-spacing: 0.02em; }
 
     .card {
       background: rgba(15, 15, 18, 0.82);
@@ -56,7 +52,9 @@
     .muted { color: rgba(218, 222, 228, 0.78); }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 11px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
@@ -65,6 +63,12 @@
       font-weight: 600;
       font-size: 14px;
     }
+
+    .net-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e; display: inline-block;
+    }
+    .net-dot.offline { background: #ef4444; }
 
     table { width: 100%; border-collapse: collapse; }
     th, td {
@@ -108,19 +112,11 @@
       border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
-    button.primary:hover:not(:disabled) {
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
-    }
 
     button.secondary {
       background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
       color: #f0f2f5;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-    button.secondary:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.6);
-      background: linear-gradient(180deg, rgba(64, 67, 74, 0.92), rgba(28, 29, 34, 0.96));
     }
 
     button.danger {
@@ -128,311 +124,82 @@
       color: #ffffff;
       font-weight: 800;
       border: 1px solid rgba(255, 255, 255, 0.58);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-    button.danger:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7), 0 0 16px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      transform: none !important;
-      filter: grayscale(0.4) !important;
-      box-shadow: none !important;
-    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; filter: grayscale(0.4) !important; }
 
     .presetRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-    .presetBtn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
+    .presetBtn { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14px; }
     button.presetBtn.is-active {
       background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
       color: #0b0b0e;
       border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
-    .presetRow.is-locked { opacity: 1; filter: none; }
-    .presetRow.is-locked .presetBtn { cursor: not-allowed; }
 
     .timeBar {
-      width: 280px;
-      max-width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(8, 8, 10, 0.85);
-      overflow: hidden;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+      width: 220px; max-width: 100%; height: 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(8, 8, 10, 0.85); overflow: hidden;
     }
-    .timeBarFill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.28));
-      transition: width 0.35s linear, background-color 0.25s ease;
-    }
+    .timeBarFill { height: 100%; width: 100%; border-radius: 999px; transition: width 0.35s linear, background-color 0.25s ease; }
 
     .round-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(10, 10, 13, 0.82);
-      color: #f4f5f7;
-      font-weight: 900;
-      min-width: 54px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 10, 13, 0.82); color: #f4f5f7; font-weight: 900; min-width: 54px;
     }
 
-    #roomInfo { word-break: break-word; }
-    #roomInfo b { color: #ffffff; letter-spacing: 0.06em; }
-    .room-line {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .room-line { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .room-line + .room-line { margin-top: 6px; }
-    button.copy-btn {
-      padding: 5px 10px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    button.copy-btn.is-copied {
-      border-color: rgba(255, 255, 255, 0.8);
-      background: linear-gradient(135deg, #ffffff 0%, #cfd5de 55%, #9da4ae 100%);
-      color: #0b0b0e;
-    }
+    button.copy-btn { padding: 5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; }
 
-    #qInfo {
-      font-size: 22px;
-      line-height: 1.38;
-      font-weight: 700;
-      margin-top: 8px;
-      color: #f8f9fb;
-    }
-    #gameScreen .card:first-of-type { padding: 26px 22px; border-radius: 18px; }
-    #gameScreen .card:first-of-type h2 { font-size: 28px; margin: 0; letter-spacing: 0.02em; }
+    #qInfo { font-size: 22px; line-height: 1.38; font-weight: 700; margin-top: 8px; color: #f8f9fb; }
 
     .winner-hero { text-align: center; padding: 18px 12px; }
-    .cup {
-      font-size: 76px;
-      line-height: 1;
-      display: inline-block;
-      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 18px rgba(255, 255, 255, 0.22));
-      transform: translateY(10px) scale(0.9);
-      opacity: 0;
-    }
-    .winner-title { margin: 10px 0 0; font-size: 32px; font-weight: 900; color: #f8f9fb; letter-spacing: 0.04em; opacity: 0; transform: translateY(8px); }
-    .winner-name { margin: 6px 0 0; font-size: 24px; font-weight: 700; color: #ffffff; opacity: 0; transform: translateY(8px); }
-    .winner-score { margin: 8px 0 0; font-size: 18px; color: rgba(218, 222, 228, 0.85); opacity: 0; transform: translateY(8px); }
-    #winnerScreen.pop .cup { animation: popIn 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
-    #winnerScreen.pop .winner-title { animation: slideUp 0.6s 0.12s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
-    #winnerScreen.pop .winner-name { animation: slideUp 0.6s 0.22s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
-    #winnerScreen.pop .winner-score { animation: slideUp 0.6s 0.32s cubic-bezier(0.2, 0.9, 0.2, 1) forwards; }
-
+    .cup { font-size: 76px; line-height: 1; display: inline-block; }
+    .winner-title { margin: 10px 0 0; font-size: 32px; font-weight: 900; }
+    .winner-name { margin: 6px 0 0; font-size: 24px; font-weight: 700; }
+    .winner-score { margin: 8px 0 0; font-size: 18px; color: rgba(218, 222, 228, 0.85); }
     .podium { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-    .podium .p {
-      flex: 1;
-      min-width: 220px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      background: rgba(10, 10, 13, 0.76);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .podium .p:nth-child(1) {
-      border-color: rgba(255, 255, 255, 0.62);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(15, 15, 18, 0.86));
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-    .big { font-size: 22px; font-weight: 800; color: #f8f9fb; }
-    #winnerScreen.pop .podium .p { animation: rise 0.5s 0.25s ease-out both; }
-    #winnerScreen.pop .podium .p:nth-child(2) { animation-delay: 0.33s; }
-    #winnerScreen.pop .podium .p:nth-child(3) { animation-delay: 0.41s; }
-    @keyframes popIn { to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .podium .p { flex: 1; min-width: 220px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 14px; padding: 14px; background: rgba(10, 10, 13, 0.76); }
+    .big { font-size: 22px; font-weight: 800; }
 
-    /* volume stable */
     #volumeBox {
-      position: fixed;
-      top: 16px;
-      right: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      background: rgba(15, 15, 18, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      z-index: 1000;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      position: fixed; top: 16px; right: 20px; display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: rgba(15, 15, 18, 0.82); backdrop-filter: blur(10px);
+      border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); z-index: 1000;
     }
-    #volumeBox .vol-icon { width: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; filter: grayscale(1) contrast(1.2); }
-    #volumeBox input[type="range"] {
-      width: 160px;
-      height: 6px;
-      cursor: pointer;
-      accent-color: #e5e7eb;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    #volumeBox input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffffff 0%, #b8bec8 50%, #f0f2f5 100%);
-      border: 1px solid rgba(0, 0, 0, 0.55);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
-    }
-    #volumeBox input[type="range"]::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ffffff 0%, #b8bec8 50%, #f0f2f5 100%);
-      border: 1px solid rgba(0, 0, 0, 0.55);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
-    }
-    #volumeBox #volLabel { min-width: 48px; text-align: right; font-weight: 700; font-size: 15px; color: #f0f2f5; }
-    #volumeBox button.mute-btn {
-      width: 52px;
-      height: 38px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      font-size: 18px;
-      line-height: 1;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      user-select: none;
-      filter: grayscale(1) contrast(1.25);
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    #volumeBox button.mute-btn.is-on {
-      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      border-color: rgba(255, 255, 255, 0.85);
-      color: #0b0b0e;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 255, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-    #volumeBox button.mute-btn.is-off {
-      background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
-      border-color: rgba(255, 255, 255, 0.25);
-      box-shadow: none;
-    }
+    #volumeBox input[type="range"] { width: 150px; cursor: pointer; }
+    #volumeBox button.mute-btn { width: 48px; height: 36px; padding: 0; }
 
-    .topNav {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    .topNav { display: flex; align-items: center; justify-content: flex-start; gap: 10px; margin-bottom: 10px; }
+    .table-wrap { overflow-x: auto; }
+    .score-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select.ref-select { max-width: 220px; padding: 6px 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(8, 8, 10, 0.9); color: #f4f5f7; }
+    button.mini-btn { padding: 6px 10px; border-radius: 10px; font-size: 13px; }
 
-    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tag { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); }
+    .tag.ok { border-color: rgba(34, 197, 94, 0.65); color: #86efac; background: rgba(34, 197, 94, 0.14); }
+    .tag.wait { border-color: rgba(255, 255, 255, 0.22); color: rgba(218, 222, 228, 0.72); }
+    .tag.off { border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
+    .tag.manual { border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.2); }
 
-    .score-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    select.ref-select {
-      max-width: 220px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(8, 8, 10, 0.9);
-      color: #f4f5f7;
-      font-size: 13px;
-      font-weight: 600;
-      outline: none;
-      cursor: pointer;
-    }
-    select.ref-select:focus {
-      border-color: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14);
-    }
-
-    button.mini-btn {
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      color: #e4e6eb;
-      vertical-align: middle;
-    }
-    .tag.manual {
-      border-color: rgba(255, 255, 255, 0.65);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(160, 165, 175, 0.18));
-      color: #ffffff;
-    }
-
-    @media (max-width: 1560px) {
-      .wrap { padding-top: 78px; }
-    }
-
-    @media (max-width: 760px) {
-      .wrap { padding: 76px 14px 20px; }
-      #volumeBox { top: 10px; right: 10px; padding: 7px 10px; gap: 8px; }
-      #volumeBox input[type="range"] { width: 100px; }
-      .timeBar { width: 180px; }
-      select.ref-select { max-width: 170px; }
-    }
-
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #09090b; }
-    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.45); }
+    @media (max-width: 1560px) { .wrap { padding-top: 78px; } }
+    @media (max-width: 760px) { .wrap { padding: 76px 14px 20px; } #volumeBox input[type="range"] { width: 95px; } }
   </style>
 </head>
 
 <body>
   <div id="volumeBox">
-    <span class="vol-icon" id="volIcon">🔊</span>
+    <span id="volIcon">🔊</span>
     <input id="vol" type="range" min="0" max="100" value="80">
     <span id="volLabel">80%</span>
-    <button id="muteBtn" class="mute-btn is-on" type="button" aria-label="Mute">🔊</button>
+    <button id="muteBtn" class="mute-btn secondary" type="button">🔊</button>
   </div>
 
   <div class="wrap">
     <div class="topNav">
       <button id="homeBtn" class="secondary" type="button">← На главную</button>
+      <span class="badge"><span id="netDot" class="net-dot"></span><span id="netText">online</span></span>
     </div>
 
     <h1>Ведущий</h1>
@@ -442,6 +209,8 @@
         <button id="createRoom" class="primary">Создать комнату</button>
         <button id="nextBtn" class="primary" disabled>Начать опрос</button>
         <button id="resultsBtn" class="secondary" disabled>Показать результаты</button>
+        <button id="pauseBtn" class="secondary" disabled>⏸ Пауза</button>
+        <button id="add15Btn" class="secondary" disabled>+15с</button>
         <button id="finishBtn" class="danger hidden">Завершить игру</button>
         <span class="badge" id="countInfo">0/0 ответили</span>
       </div>
@@ -464,6 +233,7 @@
       </div>
 
       <div id="roomInfo" class="muted" style="margin-top:10px">—</div>
+      <div class="muted" style="margin-top:6px;font-size:13px;">Хоткеи: <b>Space</b> — пауза, <b>Alt+R</b> — результаты, <b>Alt+N</b> — следующий вопрос.</div>
     </div>
 
     <div id="gameScreen">
@@ -487,8 +257,8 @@
       </div>
 
       <div class="card">
-        <h2>Общий счёт</h2>
-        <table><thead><tr><th>Имя</th><th>Очки</th></tr></thead><tbody id="players"></tbody></table>
+        <h2>Общий счёт и статус</h2>
+        <table><thead><tr><th>Имя</th><th>Статус</th><th>Очки</th></tr></thead><tbody id="players"></tbody></table>
       </div>
     </div>
 
@@ -500,15 +270,9 @@
           <div class="winner-name" id="winnerName">—</div>
           <div class="winner-score" id="winnerScore">Очки: 0</div>
         </div>
-
         <div class="podium" id="podium"></div>
-
         <div class="row" style="margin-top:12px;">
           <button id="newGameBtn" class="primary">🔄 Новая игра</button>
-        </div>
-
-        <div class="muted" style="margin-top:10px;">
-          Новая игра сбросит очки и вернёт к началу. Игроки останутся подключены.
         </div>
       </div>
 
@@ -522,6 +286,15 @@
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
+    const netDot = document.getElementById("netDot");
+    const netText = document.getElementById("netText");
+    function setNet(ok){
+      netDot.classList.toggle("offline", !ok);
+      netText.textContent = ok ? "online" : "переподключение...";
+    }
+    socket.on("connect", () => setNet(true));
+    socket.on("disconnect", () => setNet(false));
+    socket.io.on("reconnect_attempt", () => setNet(false));
 
     const roomInfo = document.getElementById("roomInfo");
     const qInfo = document.getElementById("qInfo");
@@ -530,12 +303,13 @@
     const subsHint = document.getElementById("subsHint");
     const nextBtn = document.getElementById("nextBtn");
     const resultsBtn = document.getElementById("resultsBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const add15Btn = document.getElementById("add15Btn");
     const finishBtn = document.getElementById("finishBtn");
     const countInfo = document.getElementById("countInfo");
 
     const keyEl = document.getElementById("key");
     const keyHint = document.getElementById("keyHint");
-
     const gameScreen = document.getElementById("gameScreen");
     const winnerScreen = document.getElementById("winnerScreen");
     const podiumEl = document.getElementById("podium");
@@ -544,30 +318,28 @@
     const winnerNameEl = document.getElementById("winnerName");
     const winnerScoreEl = document.getElementById("winnerScore");
 
-    // sounds + volume (no click warmup so victory/drum sound never plays on room creation)
     const winAudio = new Audio("/sounds/win.mp3");
     const drumAudio = new Audio("/sounds/drum.mp3");
     winAudio.preload = "auto"; drumAudio.preload = "auto";
 
-    let finishSeqToken = 0;
-    let finishFallbackTimer = null;
-    let drumEndedHandler = null;
-    let currentPhase = "lobby";
-    let leavingHome = false;
-    let lastHostKey = [];
-    let lastHostSubs = [];
-    let currentPlayerCount = 0;
+    let finishSeqToken = 0, finishFallbackTimer = null, drumEndedHandler = null;
+    let currentPhase = "lobby", leavingHome = false, isPaused = false;
+    let lastHostKey = [], lastHostSubs = [], currentPlayerCount = 0;
     const selectedRefBySid = new Map();
+    let lastActionAt = 0;
+
+    function canAct(){
+      const now = Date.now();
+      if (now - lastActionAt < 250) return false;
+      lastActionAt = now;
+      return true;
+    }
 
     function cancelFinishSequence(){
       finishSeqToken++;
       if (finishFallbackTimer){ clearTimeout(finishFallbackTimer); finishFallbackTimer = null; }
-      if (drumEndedHandler){
-        drumAudio.removeEventListener("ended", drumEndedHandler);
-        drumEndedHandler = null;
-      }
+      if (drumEndedHandler){ drumAudio.removeEventListener("ended", drumEndedHandler); drumEndedHandler = null; }
     }
-
     function stopSounds(){
       cancelFinishSequence();
       try { winAudio.pause(); winAudio.currentTime = 0; } catch(e){}
@@ -585,15 +357,10 @@
       const v = Number(volEl.value);
       volLabel.textContent = `${v}%`;
       const vol01 = v / 100;
-      winAudio.volume = vol01;
-      drumAudio.volume = vol01;
-      winAudio.muted = muted;
-      drumAudio.muted = muted;
+      winAudio.volume = drumAudio.volume = vol01;
+      winAudio.muted = drumAudio.muted = muted;
       const icon = muted ? "🔇" : "🔊";
-      muteBtn.textContent = icon;
-      volIcon.textContent = icon;
-      muteBtn.classList.toggle("is-on", !muted);
-      muteBtn.classList.toggle("is-off", muted);
+      muteBtn.textContent = volIcon.textContent = icon;
     }
     applyVolume();
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
@@ -601,75 +368,44 @@
 
     async function copyText(text){
       if (!text) return false;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch(e){}
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch(e){}
       try {
         const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.focus();
-        ta.select();
+        ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+        document.body.appendChild(ta); ta.focus(); ta.select();
         const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        return ok;
-      } catch(e){
-        return false;
-      }
+        document.body.removeChild(ta); return ok;
+      } catch(e){ return false; }
     }
 
     function makeCopyButton(value, label){
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "secondary copy-btn";
-      btn.textContent = `📋 ${label}`;
-      btn.title = `Скопировать ${label.toLowerCase()}`;
+      btn.type = "button"; btn.className = "secondary copy-btn"; btn.textContent = `📋 ${label}`;
       let timer = null;
       btn.onclick = async () => {
         const ok = await copyText(value);
         if (timer) clearTimeout(timer);
         btn.textContent = ok ? "✓ Скопировано" : "Ошибка";
-        btn.classList.toggle("is-copied", ok);
-        timer = setTimeout(() => {
-          btn.textContent = `📋 ${label}`;
-          btn.classList.remove("is-copied");
-        }, 1600);
+        timer = setTimeout(() => { btn.textContent = `📋 ${label}`; }, 1600);
       };
       return btn;
     }
 
     function renderRoomInfo(code){
       roomInfo.innerHTML = "";
-      if (!code) {
-        roomInfo.textContent = "—";
-        return;
-      }
+      if (!code) { roomInfo.textContent = "—"; return; }
       const link = `${location.origin}/player.html?code=${code}`;
-
       const codeLine = document.createElement("div");
       codeLine.className = "room-line";
-      codeLine.append("Комната: ");
-      const b = document.createElement("b");
-      b.textContent = code;
-      codeLine.append(b, makeCopyButton(code, "Код"));
-
+      const b = document.createElement("b"); b.textContent = code;
+      codeLine.append("Комната: ", b, makeCopyButton(code, "Код"));
       const linkLine = document.createElement("div");
       linkLine.className = "room-line";
-      linkLine.append("Ссылка игрокам: ");
-      const span = document.createElement("span");
-      span.style.wordBreak = "break-all";
-      span.textContent = link;
-      linkLine.append(span, makeCopyButton(link, "Ссылка"));
-
+      const span = document.createElement("span"); span.style.wordBreak = "break-all"; span.textContent = link;
+      linkLine.append("Ссылка игрокам: ", span, makeCopyButton(link, "Ссылка"));
       roomInfo.append(codeLine, linkLine);
     }
 
-    // time presets
     const presetRowTime = document.getElementById("presetRowTime");
     const preset30 = document.getElementById("preset30");
     const preset65 = document.getElementById("preset65");
@@ -677,46 +413,24 @@
     const timeBarFill = document.getElementById("timeBarFill");
     const roundPill = document.getElementById("roundPill");
 
-    // count presets
     const presetRowCount = document.getElementById("presetRowCount");
     const q10 = document.getElementById("q10");
     const q15 = document.getElementById("q15");
     const q20 = document.getElementById("q20");
     const countPill = document.getElementById("countPill");
 
-    let roomCode = null;
-    let startedOnce = false;
-    let fixedSeconds = 65;
-    let selectedSeconds = 65;
-    let selectedCount = 10;
-
-    let timeLocked = false;
-    let countLocked = false;
-
-    let finishHandledFor = null;
-    let winPlayedFor = null;
+    let roomCode = null, startedOnce = false, fixedSeconds = 65, selectedSeconds = 65, selectedCount = 10;
+    let timeLocked = false, countLocked = false, finishHandledFor = null, winPlayedFor = null;
 
     homeBtn.onclick = () => {
       if (leavingHome) return;
-      leavingHome = true;
-      stopSounds();
+      leavingHome = true; stopSounds();
       let done = false;
-      const finishNav = () => {
-        if (done) return;
-        done = true;
-        roomCode = null;
-        try { socket.disconnect(); } catch(e){}
-        location.href = "/";
-      };
+      const finishNav = () => { if (done) return; done = true; roomCode = null; try { socket.disconnect(); } catch(e){} location.href = "/"; };
       if (socket && socket.connected && roomCode) {
         const timer = setTimeout(finishNav, 250);
-        socket.emit("host:leave", { code: roomCode }, () => {
-          clearTimeout(timer);
-          finishNav();
-        });
-      } else {
-        finishNav();
-      }
+        socket.emit("host:leave", { code: roomCode }, () => { clearTimeout(timer); finishNav(); });
+      } else finishNav();
     };
 
     function clamp01(x){ return Math.max(0, Math.min(1, x)); }
@@ -724,9 +438,7 @@
       const maxT = Math.max(1, fixedSeconds || 65);
       const ratio = clamp01((timeLeft ?? 0) / maxT);
       timeBarFill.style.width = `${Math.round(ratio * 100)}%`;
-      if (ratio > 0.66) timeBarFill.style.backgroundColor = "#22c55e";
-      else if (ratio > 0.33) timeBarFill.style.backgroundColor = "#f59e0b";
-      else timeBarFill.style.backgroundColor = "#ef4444";
+      timeBarFill.style.backgroundColor = ratio > 0.66 ? "#22c55e" : (ratio > 0.33 ? "#f59e0b" : "#ef4444");
     }
 
     function setTimePreset(sec){
@@ -737,11 +449,7 @@
       if (!startedOnce) roundPill.textContent = `${sec}с`;
       if (roomCode) socket.emit("host:set_time", { code: roomCode, seconds: sec });
     }
-    function lockTime(lock){
-      timeLocked = lock;
-      presetRowTime.classList.toggle("is-locked", lock);
-      preset30.disabled = lock; preset65.disabled = lock; preset90.disabled = lock;
-    }
+    function lockTime(lock){ timeLocked = lock; preset30.disabled = preset65.disabled = preset90.disabled = lock; }
 
     function setCountPreset(c){
       selectedCount = c;
@@ -751,272 +459,148 @@
       countPill.textContent = String(c);
       if (roomCode) socket.emit("host:set_qcount", { code: roomCode, count: c });
     }
-    function lockCount(lock){
-      countLocked = lock;
-      presetRowCount.classList.toggle("is-locked", lock);
-      q10.disabled = lock; q15.disabled = lock; q20.disabled = lock;
-    }
+    function lockCount(lock){ countLocked = lock; q10.disabled = q15.disabled = q20.disabled = lock; }
 
     preset30.onclick = () => { if (!timeLocked) setTimePreset(30); };
     preset65.onclick = () => { if (!timeLocked) setTimePreset(65); };
     preset90.onclick = () => { if (!timeLocked) setTimePreset(90); };
-
     q10.onclick = () => { if (!countLocked) setCountPreset(10); };
     q15.onclick = () => { if (!countLocked) setCountPreset(15); };
     q20.onclick = () => { if (!countLocked) setCountPreset(20); };
 
-    setTimePreset(65);
-    setCountPreset(10);
-    lockTime(false);
-    lockCount(false);
-    fixedSeconds = selectedSeconds;
-    updateTimeBar(0);
+    setTimePreset(65); setCountPreset(10); lockTime(false); lockCount(false);
+    fixedSeconds = selectedSeconds; updateTimeBar(0);
 
-    // buttons (stop sounds)
     document.getElementById("createRoom").onclick = () => {
-      currentPhase = "lobby";
-      stopSounds();
-      socket.emit("host:create");
+      if (!canAct()) return;
+      currentPhase = "lobby"; stopSounds(); socket.emit("host:create");
     };
     nextBtn.onclick = () => {
+      if (!canAct() || !roomCode) return;
       if (currentPhase === "lobby" && currentPlayerCount <= 0) return;
       socket.emit("host:next", { code: roomCode });
     };
-    resultsBtn.onclick = () => socket.emit("host:show_results", { code: roomCode });
-    finishBtn.onclick = () => socket.emit("host:finish", { code: roomCode });
+    resultsBtn.onclick = () => {
+      if (!canAct() || !roomCode || currentPhase !== "question") return;
+      socket.emit("host:show_results", { code: roomCode });
+    };
+    pauseBtn.onclick = () => {
+      if (!canAct() || !roomCode || currentPhase !== "question") return;
+      socket.emit("host:toggle_pause", { code: roomCode });
+    };
+    add15Btn.onclick = () => {
+      if (!canAct() || !roomCode || currentPhase !== "question") return;
+      socket.emit("host:add_time", { code: roomCode, delta: 15 });
+    };
+    finishBtn.onclick = () => {
+      if (!canAct() || !roomCode) return;
+      socket.emit("host:finish", { code: roomCode });
+    };
     newGameBtn.onclick = () => {
-      currentPhase = "lobby";
-      stopSounds();
-      selectedRefBySid.clear();
+      if (!canAct() || !roomCode) return;
+      currentPhase = "lobby"; stopSounds(); selectedRefBySid.clear();
       socket.emit("host:reset", { code: roomCode });
     };
 
-    function showGameScreen(){
-      winnerScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-    }
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      if (e.code === "Space" && currentPhase === "question" && !pauseBtn.disabled) {
+        e.preventDefault(); pauseBtn.click();
+      } else if (e.altKey && e.code === "KeyR" && !resultsBtn.disabled) {
+        e.preventDefault(); resultsBtn.click();
+      } else if (e.altKey && e.code === "KeyN" && !nextBtn.disabled) {
+        e.preventDefault(); nextBtn.click();
+      }
+    });
+
+    function showGameScreen(){ winnerScreen.classList.add("hidden"); gameScreen.classList.remove("hidden"); }
 
     function showWinnerScreen(state){
-      gameScreen.classList.add("hidden");
-      winnerScreen.classList.remove("hidden");
-      winnerScreen.classList.remove("pop");
-      void winnerScreen.offsetWidth;
-      winnerScreen.classList.add("pop");
-
+      gameScreen.classList.add("hidden"); winnerScreen.classList.remove("hidden");
       const players = state.players || [];
       const top = players[0];
       winnerNameEl.textContent = top ? `🥇 ${top.name}` : "—";
       winnerScoreEl.textContent = `Очки: ${top ? top.score : 0}`;
-
-      const top3 = players.slice(0,3);
       const medals = ["🥇","🥈","🥉"];
       podiumEl.innerHTML = "";
       for (let i=0;i<3;i++){
-        const p = top3[i];
-        const name = p ? p.name : "—";
-        const score = p ? p.score : 0;
-        const div = document.createElement("div");
-        div.className = "p";
-        div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div>
-                         <div style="margin-top:6px;">Игрок: <b></b></div>
-                         <div style="margin-top:4px;">Очки: <b>${score}</b></div>`;
-        div.querySelector("b").textContent = name;
+        const p = players[i];
+        const div = document.createElement("div"); div.className = "p";
+        div.innerHTML = `<div class="big">${medals[i]} ${i+1} место</div><div style="margin-top:6px;">Игрок: <b></b></div><div style="margin-top:4px;">Очки: <b>${p ? p.score : 0}</b></div>`;
+        div.querySelector("b").textContent = p ? p.name : "—";
         podiumEl.appendChild(div);
       }
-
       finalTableEl.innerHTML = "";
       players.forEach((p, idx) => {
         const tr = document.createElement("tr");
-        const tdIdx = document.createElement("td");
-        tdIdx.textContent = String(idx + 1);
-        const tdName = document.createElement("td");
-        tdName.textContent = p.name;
-        const tdScore = document.createElement("td");
-        tdScore.textContent = String(p.score);
-        tr.append(tdIdx, tdName, tdScore);
+        tr.innerHTML = `<td>${idx + 1}</td><td></td><td>${p.score}</td>`;
+        tr.children[1].textContent = p.name;
         finalTableEl.appendChild(tr);
       });
-
-      nextBtn.disabled = true;
-      resultsBtn.disabled = true;
-      finishBtn.classList.add("hidden");
-      finishBtn.disabled = true;
-
-      updateTimeBar(0);
-      roundPill.textContent = `${fixedSeconds}с`;
+      nextBtn.disabled = resultsBtn.disabled = pauseBtn.disabled = add15Btn.disabled = true;
+      finishBtn.classList.add("hidden"); finishBtn.disabled = true;
+      updateTimeBar(0); roundPill.textContent = `${fixedSeconds}с`;
     }
 
     function runFinishSequence(state){
       if (!state || state.phase !== "finished" || !roomCode) return;
       if (finishHandledFor === roomCode) { showWinnerScreen(state); return; }
       finishHandledFor = roomCode;
-
       const token = ++finishSeqToken;
-
       const afterDrum = () => {
         if (token !== finishSeqToken || currentPhase !== "finished") return;
         showWinnerScreen(state);
-
         if (winPlayedFor !== roomCode) {
           winPlayedFor = roomCode;
-          try {
-            applyVolume();
-            winAudio.currentTime = 0;
-            winAudio.play().catch(()=>{});
-          } catch(e){}
+          try { applyVolume(); winAudio.currentTime = 0; winAudio.play().catch(()=>{}); } catch(e){}
         }
       };
-
-      drumEndedHandler = () => {
-        drumEndedHandler = null;
-        afterDrum();
-      };
+      drumEndedHandler = () => { drumEndedHandler = null; afterDrum(); };
       drumAudio.addEventListener("ended", drumEndedHandler, { once:true });
-
-      const durMs =
-        Number.isFinite(drumAudio.duration) && drumAudio.duration > 0
-          ? Math.ceil(drumAudio.duration * 1000)
-          : 1400;
-
-      finishFallbackTimer = setTimeout(() => {
-        finishFallbackTimer = null;
-        if (drumEndedHandler){
-          drumAudio.removeEventListener("ended", drumEndedHandler);
-          drumEndedHandler = null;
-        }
-        afterDrum();
-      }, durMs + 200);
-
-      try {
-        applyVolume();
-        drumAudio.currentTime = 0;
-        const p = drumAudio.play();
-        if (p && typeof p.then === "function") {
-          p.catch(() => {
-            if (finishFallbackTimer) clearTimeout(finishFallbackTimer);
-            finishFallbackTimer = null;
-            if (drumEndedHandler){
-              drumAudio.removeEventListener("ended", drumEndedHandler);
-              drumEndedHandler = null;
-            }
-            afterDrum();
-          });
-        }
-      } catch (e) {
-        if (finishFallbackTimer) clearTimeout(finishFallbackTimer);
-        finishFallbackTimer = null;
-        if (drumEndedHandler){
-          drumAudio.removeEventListener("ended", drumEndedHandler);
-          drumEndedHandler = null;
-        }
-        afterDrum();
-      }
+      const durMs = Number.isFinite(drumAudio.duration) && drumAudio.duration > 0 ? Math.ceil(drumAudio.duration * 1000) : 1400;
+      finishFallbackTimer = setTimeout(() => { finishFallbackTimer = null; afterDrum(); }, durMs + 200);
+      try { applyVolume(); drumAudio.currentTime = 0; drumAudio.play().catch(afterDrum); } catch(e){ afterDrum(); }
     }
 
     function renderSubmissions(){
       subsEl.innerHTML = "";
       if (currentPhase !== "results") return;
-
       const subs = lastHostSubs || [];
-      if (!subs.length) {
-        subsHint.textContent = "Нет отправленных ответов.";
-        return;
-      }
+      if (!subs.length) { subsHint.textContent = "Нет отправленных ответов."; return; }
       subsHint.textContent = "";
-
       const refOptions = (lastHostKey || []).slice().sort((a, b) => b.points - a.points);
 
       subs.forEach(s => {
         const tr = document.createElement("tr");
-
-        const tdName = document.createElement("td");
-        tdName.textContent = s.name || "—";
-
-        const tdText = document.createElement("td");
-        const ansSpan = document.createElement("span");
-        ansSpan.textContent = s.text || "—";
-        tdText.appendChild(ansSpan);
+        const tdName = document.createElement("td"); tdName.textContent = s.name || "—";
+        const tdText = document.createElement("td"); tdText.textContent = s.text || "—";
         if (s.matchedText && s.matchedText.toLowerCase() !== (s.text || "").trim().toLowerCase()) {
-          const matchTag = document.createElement("span");
-          matchTag.className = "tag";
-          matchTag.textContent = `≈ ${s.matchedText}`;
-          tdText.appendChild(matchTag);
+          const t = document.createElement("span"); t.className = "tag"; t.textContent = `≈ ${s.matchedText}`; tdText.appendChild(t);
         }
-
-        const tdPts = document.createElement("td");
-        const ptsStrong = document.createElement("b");
-        ptsStrong.textContent = String(s.points ?? 0);
-        tdPts.appendChild(ptsStrong);
-        if (s.manual) {
-          const mTag = document.createElement("span");
-          mTag.className = "tag manual";
-          mTag.textContent = "вручную";
-          tdPts.appendChild(mTag);
-        }
+        const tdPts = document.createElement("td"); tdPts.innerHTML = `<b>${s.points ?? 0}</b>`;
+        if (s.manual) { const t = document.createElement("span"); t.className = "tag manual"; t.textContent = "вручную"; tdPts.appendChild(t); }
 
         const tdAct = document.createElement("td");
-        const wrap = document.createElement("div");
-        wrap.className = "score-controls";
-
-        const sel = document.createElement("select");
-        sel.className = "ref-select";
-
-        refOptions.forEach(item => {
-          const opt = document.createElement("option");
-          opt.value = String(item.index);
-          opt.textContent = `${item.points} — ${item.text}`;
-          sel.appendChild(opt);
-        });
-
-        const zeroOpt = document.createElement("option");
-        zeroOpt.value = "-1";
-        zeroOpt.textContent = "0 — Не засчитать";
-        sel.appendChild(zeroOpt);
-
-        if (s.sid && selectedRefBySid.has(s.sid)) {
-          sel.value = selectedRefBySid.get(s.sid);
-        } else if (Number.isInteger(s.matchedIndex) && s.matchedIndex >= 0) {
-          sel.value = String(s.matchedIndex);
-        } else if (refOptions.length) {
-          sel.value = String(refOptions[0].index);
-        } else {
-          sel.value = "-1";
-        }
-
-        sel.onchange = () => {
-          if (s.sid) selectedRefBySid.set(s.sid, sel.value);
-        };
+        const wrap = document.createElement("div"); wrap.className = "score-controls";
+        const sel = document.createElement("select"); sel.className = "ref-select";
+        refOptions.forEach(item => { const o = document.createElement("option"); o.value = String(item.index); o.textContent = `${item.points} — ${item.text}`; sel.appendChild(o); });
+        const z = document.createElement("option"); z.value = "-1"; z.textContent = "0 — Не засчитать"; sel.appendChild(z);
+        if (s.sid && selectedRefBySid.has(s.sid)) sel.value = selectedRefBySid.get(s.sid);
+        else if (Number.isInteger(s.matchedIndex) && s.matchedIndex >= 0) sel.value = String(s.matchedIndex);
+        else sel.value = refOptions.length ? String(refOptions[0].index) : "-1";
+        sel.onchange = () => { if (s.sid) selectedRefBySid.set(s.sid, sel.value); };
 
         const applyBtn = document.createElement("button");
-        applyBtn.type = "button";
-        applyBtn.className = "primary mini-btn";
-        applyBtn.textContent = s.manual ? "Изменить" : "Засчитать";
-        applyBtn.disabled = !roomCode || !s.sid;
-        applyBtn.onclick = () => {
-          const answerIndex = Number(sel.value);
-          selectedRefBySid.set(s.sid, sel.value);
-          socket.emit("host:manual_score", {
-            code: roomCode,
-            sid: s.sid,
-            answerIndex: Number.isInteger(answerIndex) ? answerIndex : -1,
-          });
-        };
-
+        applyBtn.type = "button"; applyBtn.className = "primary mini-btn"; applyBtn.textContent = s.manual ? "Изменить" : "Засчитать";
+        applyBtn.onclick = () => { selectedRefBySid.set(s.sid, sel.value); socket.emit("host:manual_score", { code: roomCode, sid: s.sid, answerIndex: Number(sel.value) }); };
         wrap.append(sel, applyBtn);
 
         if (s.manual) {
           const undoBtn = document.createElement("button");
-          undoBtn.type = "button";
-          undoBtn.className = "secondary mini-btn";
-          undoBtn.textContent = "Отменить";
-          undoBtn.disabled = !roomCode || !s.sid;
-          undoBtn.onclick = () => {
-            selectedRefBySid.delete(s.sid);
-            socket.emit("host:undo_score", { code: roomCode, sid: s.sid });
-          };
+          undoBtn.type = "button"; undoBtn.className = "secondary mini-btn"; undoBtn.textContent = "Отменить";
+          undoBtn.onclick = () => { selectedRefBySid.delete(s.sid); socket.emit("host:undo_score", { code: roomCode, sid: s.sid }); };
           wrap.appendChild(undoBtn);
         }
-
         tdAct.appendChild(wrap);
         tr.append(tdName, tdText, tdPts, tdAct);
         subsEl.appendChild(tr);
@@ -1024,168 +608,99 @@
     }
 
     socket.on("host:created", ({ code }) => {
-      currentPhase = "lobby";
-      currentPlayerCount = 0;
-      stopSounds();
-      selectedRefBySid.clear();
-      lastHostSubs = [];
-
-      roomCode = code;
-      renderRoomInfo(code);
-
-      startedOnce = false;
-      finishHandledFor = null;
-      winPlayedFor = null;
-
-      lockTime(false);
-      lockCount(false);
-
-      fixedSeconds = selectedSeconds;
-      roundPill.textContent = `${selectedSeconds}с`;
-      updateTimeBar(0);
-
-      nextBtn.disabled = true;
-      nextBtn.title = "Дождитесь подключения хотя бы одного игрока";
-      nextBtn.textContent = "Начать опрос";
-      resultsBtn.disabled = true;
-
-      finishBtn.classList.add("hidden");
-      finishBtn.disabled = true;
-
+      currentPhase = "lobby"; currentPlayerCount = 0; stopSounds(); selectedRefBySid.clear(); lastHostSubs = [];
+      roomCode = code; renderRoomInfo(code);
+      startedOnce = false; finishHandledFor = null; winPlayedFor = null;
+      lockTime(false); lockCount(false);
+      fixedSeconds = selectedSeconds; roundPill.textContent = `${selectedSeconds}с`; updateTimeBar(0);
+      nextBtn.disabled = true; nextBtn.textContent = "Начать опрос"; resultsBtn.disabled = pauseBtn.disabled = add15Btn.disabled = true;
+      finishBtn.classList.add("hidden"); finishBtn.disabled = true;
       socket.emit("host:set_time", { code: roomCode, seconds: selectedSeconds });
       socket.emit("host:set_qcount", { code: roomCode, count: selectedCount });
-
-      showGameScreen();
-      qInfo.textContent = "Ожидание игроков в лобби…";
+      showGameScreen(); qInfo.textContent = "Ожидание игроков в лобби…";
     });
 
     socket.on("room:update", (state) => {
-      if (!state) return;
-      if (roomCode && state.code && state.code !== roomCode) return;
-
+      if (!state || (roomCode && state.code && state.code !== roomCode)) return;
       currentPhase = state.phase || "lobby";
-      currentPlayerCount = Number(state.playerCount ?? (state.players ? state.players.length : 0));
+      isPaused = Boolean(state.paused);
+      currentPlayerCount = Number(state.playerCount ?? 0);
       countInfo.textContent = `${state.answeredCount}/${currentPlayerCount} ответили`;
 
       playersEl.innerHTML = "";
       (state.players || []).forEach(p => {
         const tr = document.createElement("tr");
-        const tdName = document.createElement("td");
-        tdName.textContent = p.name;
-        const tdScore = document.createElement("td");
-        tdScore.textContent = String(p.score);
-        tr.append(tdName, tdScore);
+        const tdName = document.createElement("td"); tdName.textContent = p.name;
+        const tdSt = document.createElement("td");
+        const tag = document.createElement("span");
+        if (!p.connected) { tag.className = "tag off"; tag.textContent = "офлайн"; }
+        else if (p.answered) { tag.className = "tag ok"; tag.textContent = "✓ ответил"; }
+        else { tag.className = "tag wait"; tag.textContent = "ждём"; }
+        tdSt.appendChild(tag);
+        const tdScore = document.createElement("td"); tdScore.textContent = String(p.score);
+        tr.append(tdName, tdSt, tdScore);
         playersEl.appendChild(tr);
       });
 
       const left = Number(state.timeLeft ?? 0);
-
       if (state.phase === "question") {
-        if (!startedOnce) {
-          startedOnce = true;
-          fixedSeconds = selectedSeconds;
-          lockTime(true);
-          lockCount(true);
-        }
+        if (!startedOnce) { startedOnce = true; fixedSeconds = selectedSeconds; lockTime(true); lockCount(true); }
         updateTimeBar(left);
-        roundPill.textContent = `${left}с`;
+        roundPill.textContent = isPaused ? `${left}с ⏸` : `${left}с`;
       } else {
         updateTimeBar(0);
         roundPill.textContent = `${fixedSeconds}с`;
       }
 
-      if (state.phase === "finished") {
-        runFinishSequence(state);
-        return;
-      } else {
-        showGameScreen();
-      }
+      if (state.phase === "finished") { runFinishSequence(state); return; }
+      showGameScreen();
+
+      pauseBtn.textContent = isPaused ? "▶ Продолжить" : "⏸ Пауза";
 
       if (state.phase === "lobby") {
-        stopSounds();
-        finishHandledFor = null;
-        winPlayedFor = null;
-        lastHostSubs = [];
-        selectedRefBySid.clear();
-
+        stopSounds(); finishHandledFor = null; winPlayedFor = null; lastHostSubs = []; selectedRefBySid.clear();
         const hasPlayers = Boolean(roomCode) && currentPlayerCount > 0;
-        nextBtn.disabled = !hasPlayers;
-        nextBtn.title = roomCode && !hasPlayers ? "Дождитесь подключения хотя бы одного игрока" : "";
-        nextBtn.textContent = "Начать опрос";
-        resultsBtn.disabled = true;
-
-        finishBtn.classList.add("hidden");
-        finishBtn.disabled = true;
-
-        qInfo.textContent = hasPlayers
-          ? `Игроков в лобби: ${currentPlayerCount}. Можно начинать опрос.`
-          : "Ожидание игроков в лобби…";
-        subsEl.innerHTML = "";
-        subsHint.textContent = "Пока нет результатов.";
+        nextBtn.disabled = !hasPlayers; nextBtn.textContent = "Начать опрос";
+        resultsBtn.disabled = pauseBtn.disabled = add15Btn.disabled = true;
+        finishBtn.classList.add("hidden"); finishBtn.disabled = true;
+        qInfo.textContent = hasPlayers ? `Игроков в лобби: ${currentPlayerCount}. Можно начинать опрос.` : "Ожидание игроков в лобби…";
+        subsEl.innerHTML = ""; subsHint.textContent = "Пока нет результатов.";
         return;
       }
 
-      nextBtn.title = "";
       qInfo.textContent = `Вопрос ${state.questionNumber}/${state.totalQuestions}: ${state.question}`;
 
       if (state.phase === "question") {
-        nextBtn.disabled = true;
-        resultsBtn.disabled = false;
-
-        finishBtn.classList.add("hidden");
-        finishBtn.disabled = true;
-
-        lastHostSubs = [];
-        selectedRefBySid.clear();
-        subsEl.innerHTML = "";
+        nextBtn.disabled = true; resultsBtn.disabled = pauseBtn.disabled = add15Btn.disabled = false;
+        finishBtn.classList.add("hidden"); finishBtn.disabled = true;
+        lastHostSubs = []; selectedRefBySid.clear(); subsEl.innerHTML = "";
         subsHint.textContent = "Результаты появятся после «Показать результаты» или когда выйдет время.";
         return;
       }
 
       if (state.phase === "results") {
-        resultsBtn.disabled = true;
-
+        resultsBtn.disabled = pauseBtn.disabled = add15Btn.disabled = true;
         const isLast = state.questionNumber >= state.totalQuestions && state.totalQuestions > 0;
-        if (isLast) {
-          nextBtn.disabled = true;
-          finishBtn.classList.remove("hidden");
-          finishBtn.disabled = false;
-        } else {
-          nextBtn.disabled = false;
-          nextBtn.textContent = "Следующий вопрос";
-          finishBtn.classList.add("hidden");
-          finishBtn.disabled = true;
-        }
+        if (isLast) { nextBtn.disabled = true; finishBtn.classList.remove("hidden"); finishBtn.disabled = false; }
+        else { nextBtn.disabled = false; nextBtn.textContent = "Следующий вопрос"; finishBtn.classList.add("hidden"); finishBtn.disabled = true; }
       }
     });
 
     socket.on("host:update", (state) => {
-      if (!state) return;
-      if (roomCode && state.code && state.code !== roomCode) return;
-
+      if (!state || (roomCode && state.code && state.code !== roomCode)) return;
       lastHostKey = Array.isArray(state.key) ? state.key : [];
       lastHostSubs = Array.isArray(state.submissions) ? state.submissions : [];
-
       keyEl.innerHTML = "";
       if (lastHostKey.length) {
         keyHint.textContent = "";
         lastHostKey.forEach(item => {
           const tr = document.createElement("tr");
-          const tdPts = document.createElement("td");
-          tdPts.textContent = String(item.points);
-          const tdTxt = document.createElement("td");
-          tdTxt.textContent = item.text;
-          tr.append(tdPts, tdTxt);
+          tr.innerHTML = `<td>${item.points}</td><td></td>`;
+          tr.children[1].textContent = item.text;
           keyEl.appendChild(tr);
         });
-      } else {
-        keyHint.textContent = "Эталон появится, когда начнется вопрос.";
-      }
-
-      if (state.phase === "results") {
-        currentPhase = "results";
-        renderSubmissions();
-      }
+      } else keyHint.textContent = "Эталон появится, когда начнется вопрос.";
+      if (state.phase === "results") { currentPhase = "results"; renderSubmissions(); }
     });
   </script>
 </body>
