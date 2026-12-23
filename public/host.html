@@ -449,10 +449,10 @@
       <div class="presetRow" id="presetRowTime">
         <span class="muted" style="font-weight:800;">⏱ Время:</span>
         <button id="preset30" class="presetBtn secondary" type="button">30с</button>
-        <button id="preset60" class="presetBtn secondary" type="button">60с</button>
+        <button id="preset65" class="presetBtn secondary" type="button">65с</button>
         <button id="preset90" class="presetBtn secondary" type="button">90с</button>
         <div class="timeBar"><div id="timeBarFill" class="timeBarFill"></div></div>
-        <span id="roundPill" class="round-pill">60с</span>
+        <span id="roundPill" class="round-pill">65с</span>
       </div>
 
       <div class="presetRow" id="presetRowCount">
@@ -672,7 +672,7 @@
     // time presets
     const presetRowTime = document.getElementById("presetRowTime");
     const preset30 = document.getElementById("preset30");
-    const preset60 = document.getElementById("preset60");
+    const preset65 = document.getElementById("preset65");
     const preset90 = document.getElementById("preset90");
     const timeBarFill = document.getElementById("timeBarFill");
     const roundPill = document.getElementById("roundPill");
@@ -686,8 +686,8 @@
 
     let roomCode = null;
     let startedOnce = false;
-    let fixedSeconds = 60;
-    let selectedSeconds = 60;
+    let fixedSeconds = 65;
+    let selectedSeconds = 65;
     let selectedCount = 10;
 
     let timeLocked = false;
@@ -721,7 +721,7 @@
 
     function clamp01(x){ return Math.max(0, Math.min(1, x)); }
     function updateTimeBar(timeLeft){
-      const maxT = Math.max(1, fixedSeconds || 60);
+      const maxT = Math.max(1, fixedSeconds || 65);
       const ratio = clamp01((timeLeft ?? 0) / maxT);
       timeBarFill.style.width = `${Math.round(ratio * 100)}%`;
       if (ratio > 0.66) timeBarFill.style.backgroundColor = "#22c55e";
@@ -732,7 +732,7 @@
     function setTimePreset(sec){
       selectedSeconds = sec;
       preset30.classList.toggle("is-active", sec === 30);
-      preset60.classList.toggle("is-active", sec === 60);
+      preset65.classList.toggle("is-active", sec === 65);
       preset90.classList.toggle("is-active", sec === 90);
       if (!startedOnce) roundPill.textContent = `${sec}с`;
       if (roomCode) socket.emit("host:set_time", { code: roomCode, seconds: sec });
@@ -740,7 +740,7 @@
     function lockTime(lock){
       timeLocked = lock;
       presetRowTime.classList.toggle("is-locked", lock);
-      preset30.disabled = lock; preset60.disabled = lock; preset90.disabled = lock;
+      preset30.disabled = lock; preset65.disabled = lock; preset90.disabled = lock;
     }
 
     function setCountPreset(c){
@@ -758,14 +758,14 @@
     }
 
     preset30.onclick = () => { if (!timeLocked) setTimePreset(30); };
-    preset60.onclick = () => { if (!timeLocked) setTimePreset(60); };
+    preset65.onclick = () => { if (!timeLocked) setTimePreset(65); };
     preset90.onclick = () => { if (!timeLocked) setTimePreset(90); };
 
     q10.onclick = () => { if (!countLocked) setCountPreset(10); };
     q15.onclick = () => { if (!countLocked) setCountPreset(15); };
     q20.onclick = () => { if (!countLocked) setCountPreset(20); };
 
-    setTimePreset(60);
+    setTimePreset(65);
     setCountPreset(10);
     lockTime(false);
     lockCount(false);
