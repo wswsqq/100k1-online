@@ -212,7 +212,7 @@
         <div class="pill">
           <span>⏱ Время на ответ:</span>
           <button class="presetBtn" id="t30">30с</button>
-          <button class="presetBtn is-active" id="t60">60с</button>
+          <button class="presetBtn is-active" id="t65">65с</button>
           <button class="presetBtn" id="t90">90с</button>
         </div>
 
@@ -256,26 +256,33 @@
   </div>
 
   <script>
-    let selectedTime = 60;
+    let selectedTime = 65;
     let selectedQ = 10;
 
     const setActive = (btns, activeId) => {
       btns.forEach(id => document.getElementById(id).classList.toggle("is-active", id === activeId));
     };
 
-    document.getElementById("t30").onclick = () => { selectedTime = 30; setActive(["t30","t60","t90"], "t30"); };
-    document.getElementById("t60").onclick = () => { selectedTime = 60; setActive(["t30","t60","t90"], "t60"); };
-    document.getElementById("t90").onclick = () => { selectedTime = 90; setActive(["t30","t60","t90"], "t90"); };
+    document.getElementById("t30").onclick = () => { selectedTime = 30; setActive(["t30","t65","t90"], "t30"); };
+    document.getElementById("t65").onclick = () => { selectedTime = 65; setActive(["t30","t65","t90"], "t65"); };
+    document.getElementById("t90").onclick = () => { selectedTime = 90; setActive(["t30","t65","t90"], "t90"); };
 
     document.getElementById("q10").onclick = () => { selectedQ = 10; setActive(["q10","q15","q20"], "q10"); };
     document.getElementById("q15").onclick = () => { selectedQ = 15; setActive(["q10","q15","q20"], "q15"); };
     document.getElementById("q20").onclick = () => { selectedQ = 20; setActive(["q10","q15","q20"], "q20"); };
 
-    document.getElementById("joinByCode").onclick = () => {
-      const code = (document.getElementById("codeInput").value || "").trim().toUpperCase();
+    const joinByCode = () => {
+      const raw = (document.getElementById("codeInput").value || "").trim();
+      const m = raw.match(/[?&]code=([A-Za-z0-9_-]+)/i);
+      const code = (m ? m[1] : raw).toUpperCase();
       if (!code) return alert("Введите код комнаты");
       location.href = `/player.html?code=${encodeURIComponent(code)}&mode=host`;
     };
+
+    document.getElementById("joinByCode").onclick = joinByCode;
+    document.getElementById("codeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") joinByCode();
+    });
 
     document.getElementById("goHost").onclick = () => location.href = "/host.html";
     document.getElementById("goSolo").onclick = () => location.href = `/player.html?mode=solo&time=${selectedTime}&q=${selectedQ}`;
