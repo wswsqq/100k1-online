@@ -247,8 +247,6 @@ function clampInt(v, min, max, def) {
 }
 
 function buildDeck(limit) {
-  // перечитаем вопросы при построении новой колоды (чтобы обновления файла подхватывались после рестарта/правки)
-  // Если хочешь подхватывать изменения без перезапуска — можно оставить так, оно будет читать файл каждый раз.
   const fresh = loadQuestions();
   if (fresh.length >= 10) QUESTIONS = fresh;
 
@@ -263,10 +261,10 @@ function buildDeck(limit) {
     - solo   (без ведущего, 1 игрок, авто-переходы)
     - auto2  (без ведущего, 2+ игроков, старт при >=2, авто-переходы)
 */
-function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, questionDuration = 60 } = {}) {
+function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, questionDuration = 65 } = {}) {
   const m = ["host", "solo", "auto2"].includes(mode) ? mode : "host";
   const qc = clampInt(questionCount, 10, 20, 10);
-  const dur = clampInt(questionDuration, 10, 300, 60);
+  const dur = clampInt(questionDuration, 10, 300, 65);
 
   const minPlayersToStart = m === "auto2" ? 2 : 1;
   const autoAdvance = m === "solo" || m === "auto2";
@@ -469,7 +467,7 @@ function maybeScheduleAutoNext(room) {
 io.on("connection", (socket) => {
   /* Host mode */
   socket.on("host:create", () => {
-    const room = createRoom({ hostSocketId: socket.id, mode: "host", questionCount: 10, questionDuration: 60 });
+    const room = createRoom({ hostSocketId: socket.id, mode: "host", questionCount: 10, questionDuration: 65 });
     rooms.set(room.code, room);
     socket.join(room.code);
     socket.emit("host:created", { code: room.code });
