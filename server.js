@@ -270,7 +270,7 @@ function createRoom({ hostSocketId = null, mode = "host", questionCount = 10, qu
     phase: "lobby", // lobby | question | results | finished
     currentIndex: -1,
 
-    players: new Map(),      // playerId -> { id, name, score, socketId, connected, disconnectTimer }
+    players: new Map(),      // playerId -> { id, name, score, socketId, connected, ready, disconnectTimer }
     submissions: new Map(),  // playerId -> { text, points, autoPoints, matchedIndex, matchedText, matchedBy, manual }
 
     timer: null,
@@ -303,6 +303,10 @@ function clearPlayerDisconnectTimers(room) {
       p.disconnectTimer = null;
     }
   }
+}
+
+function resetReady(room) {
+  for (const p of room.players.values()) p.ready = false;
 }
 
 function stopTimer(room) {
@@ -385,12 +389,23 @@ function getPublicState(room) {
   }
   submissions.sort((a, b) => (b.points - a.points) || a.name.localeCompare(b.name, "ru"));
 
+  let readyCount = 0;
+  let connectedCount = 0;
+  for (const p of room.players.values()) {
+    if (p.connected) {
+      connectedCount++;
+      if (p.ready) readyCount++;
+    }
+  }
+  const allReady = connectedCount >= room.minPlayersToStart && readyCount === connectedCount;
+
   const players = Array.from(room.players.values())
     .map((p) => ({
       id: p.id,
       name: p.name,
       score: p.score,
       connected: p.connected,
+      ready: Boolean(p.ready),
       answered: room.submissions.has(p.id),
     }))
     .sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name, "ru"));
@@ -412,7 +427,9 @@ function getPublicState(room) {
 
     answeredCount: room.submissions.size,
     playerCount: room.players.size,
-    connectedCount: getConnectedPlayerCount(room),
+    connectedCount,
+    readyCount,
+    allReady,
 
     timeLeft: room.timeLeft,
     questionDuration: room.questionDuration,
@@ -478,7 +495,14 @@ function startNextQuestion(room) {
 function maybeStartAutoGame(room) {
   if (!room.autoAdvance) return;
   if (room.phase !== "lobby") return;
-  if (getConnectedPlayerCount(room) < room.minPlayersToStart) return;
+
+  const connected = Array.from(room.players.values()).filter((p) => p.connected);
+  if (connected.length < room.minPlayersToStart) return;
+
+  if (room.mode === "auto2") {
+    const everyoneReady = connected.every((p) => p.ready);
+    if (!everyoneReady) return;
+  }
 
   startNextQuestion(room);
 }
@@ -526,6 +550,7 @@ function upsertPlayer(room, socket, { name, playerId }) {
       score: 0,
       socketId: socket.id,
       connected: true,
+      ready: false,
       disconnectTimer: null,
     };
     room.players.set(pid, p);
@@ -582,6 +607,19 @@ io.on("connection", (socket) => {
     maybeStartAutoGame(room);
   });
 
+  /* Ready toggle in auto2 lobby */
+  socket.on("player:set_ready", ({ code, ready } = {}) => {
+    const room = rooms.get((code || "").toUpperCase());
+    if (!room || room.phase !== "lobby") return;
+
+    const player = findPlayerBySocket(room, socket.id);
+    if (!player) return;
+
+    player.ready = Boolean(ready);
+    emitUpdates(room);
+    maybeStartAutoGame(room);
+  });
+
   /* Restart solo/auto2 room with same players */
   socket.on("auto:restart", ({ code } = {}) => {
     const room = rooms.get((code || "").toUpperCase());
@@ -595,6 +633,7 @@ io.on("connection", (socket) => {
     room.phase = "lobby";
     room.timeLeft = 0;
     room.submissions.clear();
+    resetReady(room);
     for (const p of room.players.values()) p.score = 0;
 
     emitUpdates(room);
@@ -700,6 +739,7 @@ io.on("connection", (socket) => {
     room.currentIndex = -1;
     room.phase = "lobby";
     room.submissions.clear();
+    resetReady(room);
     for (const p of room.players.values()) p.score = 0;
 
     emitUpdates(room);
@@ -887,6 +927,7 @@ io.on("connection", (socket) => {
             cur.timeLeft = 0;
             cur.phase = "lobby";
             cur.submissions.clear();
+            resetReady(cur);
           }
 
           emitUpdates(cur);
