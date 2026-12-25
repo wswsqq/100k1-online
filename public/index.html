@@ -48,143 +48,79 @@
       margin-bottom: 18px;
     }
 
-    .authGroup, .navGroup {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .authGroup, .navGroup { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .profileChip {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 12px 6px 6px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 12px 6px 6px; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(12, 12, 16, 0.88);
-      color: #f4f5f7;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+      background: rgba(12, 12, 16, 0.88); color: #f4f5f7;
+      font-weight: 700; font-size: 14px; cursor: pointer;
     }
     .profileChip:hover { border-color: rgba(255, 255, 255, 0.55); }
 
     .miniAvatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #1f222a;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      overflow: hidden;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #1f222a; border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid; place-items: center; font-size: 13px; overflow: hidden;
     }
     .miniAvatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .goldPill { color: #ffd978; font-weight: 800; }
-
     .hero { text-align: center; margin-bottom: 18px; }
     h1 {
-      margin: 0;
-      font-size: 48px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      color: #f8f9fb;
+      margin: 0; font-size: 48px; font-weight: 900; letter-spacing: 0.08em; color: #f8f9fb;
       text-shadow: 0 2px 24px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.9);
     }
-    .sub {
-      color: rgba(218, 222, 228, 0.8);
-      margin: 6px 0 0;
-      font-size: 15px;
-    }
+    .sub { color: rgba(218, 222, 228, 0.8); margin: 6px 0 0; font-size: 15px; }
 
     .gameBox {
       background: rgba(9, 9, 12, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 16px; padding: 16px;
     }
 
     .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      background: rgba(14, 14, 18, 0.85);
-      color: #e8eaee;
-      font-weight: 600;
-      font-size: 14px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 999px;
+      background: rgba(14, 14, 18, 0.85); color: #e8eaee; font-weight: 600; font-size: 14px;
     }
 
     .presetBtn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
-      color: #e8eaee;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
+      color: #e8eaee; font-weight: 800; font-size: 13px; cursor: pointer;
     }
     .presetBtn.is-active {
       background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      color: #0b0b0e;
-      border-color: rgba(255, 255, 255, 0.9);
+      color: #0b0b0e; border-color: rgba(255, 255, 255, 0.9);
     }
 
     input {
-      flex: 1;
-      min-width: 200px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(8, 8, 10, 0.9);
-      color: #fff;
-      font-size: 15px;
-      outline: none;
+      flex: 1; min-width: 200px; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(8, 8, 10, 0.9);
+      color: #fff; font-size: 15px; outline: none;
     }
     input:focus { border-color: rgba(255, 255, 255, 0.72); }
 
     button {
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 10px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.8);
       background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      color: #0b0b0e;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
+      color: #0b0b0e; font-size: 14px; font-weight: 800; cursor: pointer;
       transition: transform 0.14s ease, filter 0.14s ease;
     }
     button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-
     button.secondary {
       background: linear-gradient(180deg, rgba(46, 48, 54, 0.9), rgba(20, 20, 24, 0.96));
-      color: #f0f2f5;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #f0f2f5; border: 1px solid rgba(255, 255, 255, 0.26);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 16px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
     .modeCard {
-      display: flex;
-      flex-direction: column;
-      padding: 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(13, 13, 17, 0.82);
+      display: flex; flex-direction: column; padding: 18px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(13, 13, 17, 0.82);
     }
     .modeCard h2 { margin: 8px 0 6px; font-size: 20px; }
     .modeCard p { margin: 0 0 14px; color: rgba(218, 222, 228, 0.78); font-size: 14px; line-height: 1.45; flex: 1; }
@@ -192,91 +128,46 @@
     .muted { color: rgba(218, 222, 228, 0.72); font-size: 13px; }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 9999;
     }
     .modal-backdrop.hidden { display: none; }
 
     .modal {
-      width: 100%;
-      max-width: 720px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: rgba(18, 19, 23, 0.98);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88);
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      background: rgba(18, 19, 23, 0.98); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px; padding: 20px; box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88);
     }
-
     .modal.dcModal { max-width: 860px; padding: 0; overflow: hidden; }
     .dcLayout { display: grid; grid-template-columns: 270px 1fr; min-height: 520px; }
     .dcSidebar {
-      background: rgba(13, 14, 17, 0.96);
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      background: rgba(13, 14, 17, 0.96); border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px; display: flex; flex-direction: column; gap: 16px;
     }
     .dcSectionTitle { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(218, 222, 228, 0.55); margin-bottom: 8px; font-weight: 700; }
 
-    .avatarChoices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .avChoice {
-      aspect-ratio: 1;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: #1b1d24;
-      color: #fff;
-      font-size: 20px;
-      padding: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+    .dcAvatarTrigger {
+      width: 86px; height: 86px; border-radius: 50%; padding: 0;
+      background: #1b1d24; border: 2px solid rgba(255, 255, 255, 0.28);
+      display: grid; place-items: center; font-size: 36px; overflow: hidden; position: relative;
     }
-    .avChoice.is-active { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+    .dcAvatarTrigger img { width: 100%; height: 100%; object-fit: cover; }
 
     .colorRow { display: flex; gap: 8px; flex-wrap: wrap; }
-    .swatch {
-      width: 28px; height: 28px; border-radius: 8px; padding: 0;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-    }
+    .swatch { width: 28px; height: 28px; border-radius: 8px; padding: 0; border: 2px solid rgba(255, 255, 255, 0.25); }
     .swatch.is-active { border-color: #fff; transform: scale(1.08); }
 
-    .dcPreviewPane {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      background: rgba(22, 23, 28, 0.92);
-    }
+    .dcPreviewPane { padding: 20px; display: flex; flex-direction: column; gap: 16px; background: rgba(22, 23, 28, 0.92); }
     .dcTopBar { display: flex; justify-content: space-between; align-items: center; }
 
-    .dcCard {
-      border-radius: 16px;
-      overflow: hidden;
-      background: #111216;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      max-width: 440px;
-    }
+    .dcCard { border-radius: 16px; overflow: hidden; background: #111216; border: 1px solid rgba(255, 255, 255, 0.16); max-width: 440px; }
     .dcBanner { height: 96px; background: linear-gradient(135deg, #2b2f3a, #14161c); }
     .dcCardBody { padding: 0 18px 18px; position: relative; }
     .dcAvatarWrap {
-      width: 84px; height: 84px; border-radius: 50%;
-      margin-top: -42px;
-      background: #1b1d24;
-      border: 4px solid #111216;
-      display: grid; place-items: center;
-      font-size: 38px;
-      position: relative;
-      overflow: hidden;
+      width: 84px; height: 84px; border-radius: 50%; margin-top: -42px;
+      background: #1b1d24; border: 4px solid #111216;
+      display: grid; place-items: center; font-size: 38px; position: relative; overflow: hidden;
     }
     .dcAvatarWrap img { width: 100%; height: 100%; object-fit: cover; }
     .dcAvatarWrap.frame-cyber { box-shadow: 0 0 0 3px #5ce1e6, 0 0 18px rgba(92, 225, 230, 0.55); }
@@ -289,21 +180,40 @@
 
     .slotList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .slotBox {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(12, 13, 17, 0.8);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 13px;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 13, 17, 0.8); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px;
+    }
+
+    /* Модалка "Выберите изображение" как в Discord */
+    .pickerGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .pickerTile {
+      min-height: 140px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(34, 36, 44, 0.9); color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center;
+    }
+    .recentRow { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .recentAv {
+      width: 50px; height: 50px; border-radius: 50%; padding: 0; overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.24); background: #1b1d24; color: #fff;
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .recentAv.is-active { border-color: #fff; }
+    .recentAv img { width: 100%; height: 100%; object-fit: cover; }
+
+    .gifGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .gifBtn { padding: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, 0.2); }
+    .gifBtn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .perkBanner {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 12px; background: linear-gradient(90deg, rgba(64, 52, 118, 0.6), rgba(32, 34, 46, 0.9));
+      border: 1px solid rgba(167, 152, 255, 0.35);
     }
 
     .shopGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .itemCard {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 12px;
-      background: rgba(11, 12, 15, 0.86);
-      display: flex; flex-direction: column; gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 12px;
+      background: rgba(11, 12, 15, 0.86); display: flex; flex-direction: column; gap: 8px;
     }
     .msgErr { color: #ff8c8c; font-size: 13px; min-height: 18px; }
     .msgOk { color: #9effb2; font-size: 13px; min-height: 18px; }
@@ -312,7 +222,7 @@
     @media (max-width: 760px) {
       .dcLayout { grid-template-columns: 1fr; }
       .dcSidebar { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-      .shopGrid, .slotList { grid-template-columns: 1fr; }
+      .shopGrid, .slotList, .pickerGrid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -329,7 +239,6 @@
           </button>
           <button id="logoutBtn" class="secondary" type="button" style="display:none;">Выйти</button>
         </div>
-
         <div class="navGroup">
           <button id="openShopBtn" class="secondary" type="button">🛒 Магазин</button>
           <button id="howToBtn" class="secondary" type="button">❓ Как играть</button>
@@ -413,9 +322,9 @@
       <div class="dcLayout">
         <aside class="dcSidebar">
           <div>
-            <div class="dcSectionTitle">Аватар (бесплатно)</div>
-            <div id="avatarChoices" class="avatarChoices"></div>
-            <input id="avatarUrlInput" type="url" placeholder="Или ссылка на картинку..." style="margin-top:8px;min-width:0;width:100%;padding:8px 10px;font-size:13px;" />
+            <div class="dcSectionTitle">Аватар и украшение</div>
+            <button id="openPickerBtn" type="button" class="dcAvatarTrigger">😎</button>
+            <div class="muted" style="margin-top:6px;">Нажми, чтобы загрузить фото или GIF</div>
           </div>
 
           <div>
@@ -424,7 +333,7 @@
           </div>
 
           <div class="muted" style="margin-top:auto;">
-            Рамки, эффекты, шрифты и стили ника покупаются за золото в магазине.
+            Рамки, эффекты и стили ника покупаются за золото в магазине.
           </div>
         </aside>
 
@@ -459,6 +368,52 @@
     </div>
   </div>
 
+  <!-- Модалка "Выберите изображение" как в Discord -->
+  <div id="pickerModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:540px;">
+      <div class="dcTopBar" style="margin-bottom:14px;">
+        <h2 style="margin:0;font-size:20px;">Выберите изображение</h2>
+        <button id="closePickerTop" class="secondary" type="button">✕</button>
+      </div>
+
+      <input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none;" />
+
+      <div class="pickerGrid">
+        <button id="uploadFileTile" type="button" class="pickerTile">
+          <span style="font-size:30px;">🖼️</span>
+          <span>Загрузить изображение</span>
+          <span class="muted">PNG, JPG, WEBP, GIF до 5 МБ</span>
+        </button>
+        <button id="toggleGifTile" type="button" class="pickerTile">
+          <span class="pill" style="padding:4px 10px;">GIF</span>
+          <span>Выбрать GIF</span>
+          <span class="muted">Пресеты или ссылка</span>
+        </button>
+      </div>
+
+      <div id="gifPanel" style="display:none;margin-bottom:14px;">
+        <div id="gifPresets" class="gifGrid"></div>
+        <div class="row">
+          <input id="avatarUrlInput" type="url" placeholder="Вставь ссылку на картинку или .gif..." style="min-width:0;padding:9px 12px;font-size:13px;" />
+          <button id="applyUrlBtn" type="button">Применить</button>
+        </div>
+      </div>
+
+      <div class="dcSectionTitle">Недавние аватары</div>
+      <div id="recentAvatars" class="recentRow"></div>
+
+      <div id="pickerMsg" class="msgOk" style="margin-bottom:10px;"></div>
+
+      <div class="perkBanner">
+        <div>
+          <b>Выделите профиль в лобби</b>
+          <div class="muted">Рамки, эффекты и стили ника за золото</div>
+        </div>
+        <button id="pickerToShopBtn" type="button">В магазин</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Магазин -->
   <div id="shopModal" class="modal-backdrop hidden">
     <div class="modal">
@@ -489,7 +444,12 @@
   </div>
 
   <script>
-    const PRESET_AVATARS = ["😎", "🦊", "👾", "⚡", "👑", "🔥", "🎭", "🧊"];
+    const RECENT_DEFAULTS = ["😎", "🦊", "👾", "⚡", "👑", "🔥"];
+    const GIF_PRESETS = [
+      { label: "Neon", url: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2Q3YzV0Z2F5d3F4cXJ5bG5vM2l6bXJ3eG9tZ3R6c3l2eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" },
+      { label: "Spark", url: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnN5eXJ5b3Z0d2F5eXJ5b3Z0d2F5eXJ5b3Z0d2F5eXJ5b3Z0d2EmZXA9djF9/26BRv0ThflsHCqDrG/giphy.gif" },
+      { label: "Retro", url: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2V4b3Z0d2F5eXJ5b3Z0d2F5eXJ5b3Z0d2F5eXJ5b3Z0d2F5eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3o7abKhOpu0NwenH3O/giphy.gif" },
+    ];
     const BANNERS = [
       "linear-gradient(135deg, #2b2f3a, #14161c)",
       "linear-gradient(135deg, #4b2c5e, #181426)",
@@ -513,11 +473,23 @@
     let prefs = loadPrefs();
 
     function loadPrefs() {
-      try { return Object.assign({ avatar: "😎", banner: BANNERS[0] }, JSON.parse(localStorage.getItem(LOCAL_PREFS_KEY) || "{}")); }
-      catch { return { avatar: "😎", banner: BANNERS[0] }; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(LOCAL_PREFS_KEY) || "{}");
+        return {
+          avatar: parsed.avatar || "😎",
+          banner: parsed.banner || BANNERS[0],
+          recent: Array.isArray(parsed.recent) && parsed.recent.length ? parsed.recent.slice(0, 6) : [...RECENT_DEFAULTS],
+        };
+      } catch {
+        return { avatar: "😎", banner: BANNERS[0], recent: [...RECENT_DEFAULTS] };
+      }
     }
     function savePrefs() {
       try { localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+    function pushRecent(val) {
+      prefs.recent = [val, ...prefs.recent.filter(x => x !== val)].slice(0, 6);
+      savePrefs();
     }
 
     function renderAvatarInto(el, avatarVal) {
@@ -554,19 +526,23 @@
         const data = await res.json();
         currentUser = data.user;
         currentInventory = data.inventory || [];
-        if (currentUser.avatar_url) { prefs.avatar = currentUser.avatar_url; savePrefs(); }
+        if (currentUser.avatar_url) {
+          prefs.avatar = currentUser.avatar_url;
+          pushRecent(currentUser.avatar_url);
+        }
         renderTopBar();
       } catch { currentUser = null; renderTopBar(); }
     }
 
-    async function saveAvatarToDb(avatarVal) {
+    async function saveAvatarUrl(avatarVal) {
       prefs.avatar = avatarVal;
-      savePrefs();
+      pushRecent(avatarVal);
       renderTopBar();
       renderDiscordProfile();
+      renderPicker();
 
       if (!currentUser) return;
-      const msg = document.getElementById("profileMsg");
+      const msg = document.getElementById("pickerMsg");
       try {
         const res = await fetch("/api/profile/avatar", {
           method: "POST",
@@ -582,33 +558,58 @@
           renderTopBar();
         } else {
           msg.className = "msgErr";
-          msg.textContent = data.error || "Не удалось сохранить аватар";
+          msg.textContent = data.error || "Ошибка сохранения";
         }
       } catch {
         msg.className = "msgErr";
-        msg.textContent = "Ошибка сети при сохранении аватара";
+        msg.textContent = "Ошибка сети";
+      }
+    }
+
+    async function uploadAvatarFile(file) {
+      const msg = document.getElementById("pickerMsg");
+      if (!currentUser) {
+        msg.className = "msgErr";
+        msg.textContent = "Сначала войди в аккаунт, чтобы загрузить файл с ПК";
+        return;
+      }
+      msg.className = "msgOk";
+      msg.textContent = "Загружаем в хранилище...";
+
+      const fd = new FormData();
+      fd.append("file", file);
+
+      try {
+        const res = await fetch("/api/profile/avatar-upload", {
+          method: "POST",
+          credentials: "include",
+          body: fd,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.className = "msgErr";
+          msg.textContent = data.error || "Ошибка загрузки";
+          return;
+        }
+        currentUser = data.user;
+        prefs.avatar = data.avatarUrl;
+        pushRecent(data.avatarUrl);
+        msg.className = "msgOk";
+        msg.textContent = "Файл загружен и сохранён!";
+        renderTopBar();
+        renderDiscordProfile();
+        renderPicker();
+      } catch {
+        msg.className = "msgErr";
+        msg.textContent = "Ошибка сети при загрузке файла";
       }
     }
 
     function renderDiscordProfile() {
       const eq = currentUser?.equipped || {};
-      const avChoices = document.getElementById("avatarChoices");
-      avChoices.innerHTML = "";
-      for (const em of PRESET_AVATARS) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "avChoice" + (prefs.avatar === em ? " is-active" : "");
-        btn.textContent = em;
-        btn.onclick = () => saveAvatarToDb(em);
-        avChoices.appendChild(btn);
-      }
+      const activeAv = currentUser?.avatar_url || prefs.avatar;
 
-      const urlInput = document.getElementById("avatarUrlInput");
-      urlInput.value = /^https?:\/\//i.test(prefs.avatar) ? prefs.avatar : "";
-      urlInput.onchange = () => {
-        const v = urlInput.value.trim();
-        if (v) saveAvatarToDb(v);
-      };
+      renderAvatarInto(document.getElementById("openPickerBtn"), activeAv);
 
       const colorsEl = document.getElementById("bannerColors");
       colorsEl.innerHTML = "";
@@ -627,7 +628,7 @@
       if (eq.avatar_frame) wrap.classList.add("frame-cyber");
       if (eq.avatar_effect === "fx-hearts") wrap.classList.add("fx-hearts");
       if (eq.avatar_effect === "fx-wings") wrap.classList.add("fx-wings");
-      renderAvatarInto(wrap, prefs.avatar);
+      renderAvatarInto(wrap, activeAv);
 
       const nameEl = document.getElementById("dcName");
       nameEl.className = "dcName";
@@ -663,6 +664,32 @@
       }
     }
 
+    function renderPicker() {
+      const activeAv = currentUser?.avatar_url || prefs.avatar;
+      const gifGrid = document.getElementById("gifPresets");
+      gifGrid.innerHTML = "";
+      for (const g of GIF_PRESETS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gifBtn";
+        btn.title = g.label;
+        btn.innerHTML = `<img src="${g.url}" alt="${g.label}" />`;
+        btn.onclick = () => saveAvatarUrl(g.url);
+        gifGrid.appendChild(btn);
+      }
+
+      const recentEl = document.getElementById("recentAvatars");
+      recentEl.innerHTML = "";
+      for (const item of prefs.recent.slice(0, 6)) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "recentAv" + (activeAv === item ? " is-active" : "");
+        renderAvatarInto(btn, item);
+        btn.onclick = () => saveAvatarUrl(item);
+        recentEl.appendChild(btn);
+      }
+    }
+
     window.__equip = async (category, itemId) => {
       const msg = document.getElementById("profileMsg");
       msg.textContent = "";
@@ -681,6 +708,7 @@
 
     const authModal = document.getElementById("authModal");
     const profileModal = document.getElementById("profileModal");
+    const pickerModal = document.getElementById("pickerModal");
     const shopModal = document.getElementById("shopModal");
     const rulesModal = document.getElementById("rulesModal");
 
@@ -693,12 +721,43 @@
       profileModal.classList.remove("hidden");
     };
     document.getElementById("closeProfileTop").onclick = () => profileModal.classList.add("hidden");
+
+    document.getElementById("openPickerBtn").onclick = () => {
+      document.getElementById("pickerMsg").textContent = "";
+      renderPicker();
+      pickerModal.classList.remove("hidden");
+    };
+    document.getElementById("closePickerTop").onclick = () => pickerModal.classList.add("hidden");
+
+    const fileInput = document.getElementById("avatarFileInput");
+    document.getElementById("uploadFileTile").onclick = () => fileInput.click();
+    fileInput.onchange = () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (f) uploadAvatarFile(f);
+      fileInput.value = "";
+    };
+
+    document.getElementById("toggleGifTile").onclick = () => {
+      const p = document.getElementById("gifPanel");
+      p.style.display = p.style.display === "none" ? "block" : "none";
+    };
+    document.getElementById("applyUrlBtn").onclick = () => {
+      const v = document.getElementById("avatarUrlInput").value.trim();
+      if (v) saveAvatarUrl(v);
+    };
+
+    document.getElementById("pickerToShopBtn").onclick = () => {
+      pickerModal.classList.add("hidden");
+      profileModal.classList.add("hidden");
+      openShop();
+    };
+
     document.getElementById("closeShopTop").onclick = () => shopModal.classList.add("hidden");
     document.getElementById("howToBtn").onclick = () => rulesModal.classList.remove("hidden");
     document.getElementById("closeRulesTop").onclick = () => rulesModal.classList.add("hidden");
     document.getElementById("closeRulesBtn").onclick = () => { rulesModal.classList.add("hidden"); try { localStorage.setItem(RULES_KEY, "1"); } catch {} };
 
-    [authModal, profileModal, shopModal, rulesModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }));
+    [authModal, profileModal, pickerModal, shopModal, rulesModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }));
 
     function setAuthTab(mode) {
       authMode = mode;
