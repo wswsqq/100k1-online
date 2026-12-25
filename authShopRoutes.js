@@ -124,6 +124,39 @@ router.get("/profile/me", requireAuth, async (req, res) => {
   }
 });
 
+// Обновить аватар (эмодзи или ссылка на картинку)
+router.post("/profile/avatar", requireAuth, async (req, res) => {
+  try {
+    const raw = String(req.body?.avatarUrl || "").trim();
+    if (!raw) {
+      return res.status(400).json({ error: "Пустой аватар" });
+    }
+
+    const isSafeUrl = /^https?:\/\/[^\s"'<>]+$/i.test(raw) || raw.startsWith("/");
+    const isShortEmoji = [...raw].length <= 8 && !/[<>]/.test(raw);
+    if (!isSafeUrl && !isShortEmoji) {
+      return res.status(400).json({ error: "Некорректный формат аватара" });
+    }
+
+    const r = await query(
+      `update users
+       set avatar_url = $1
+       where id = $2
+       returning id, username, gold, avatar_url, equipped`,
+      [raw.slice(0, 300), req.session.userId]
+    );
+
+    if (!r.rows.length) {
+      return res.status(404).json({ error: "Аккаунт не найден" });
+    }
+
+    return res.json({ ok: true, user: r.rows[0] });
+  } catch (e) {
+    console.error("avatar update error:", e);
+    return res.status(500).json({ error: "Ошибка сохранения аватара" });
+  }
+});
+
 // Витрина магазина
 router.get("/shop", async (req, res) => {
   try {
