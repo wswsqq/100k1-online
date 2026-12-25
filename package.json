@@ -10,7 +10,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-"dependencies": {
+  "dependencies": {
     "bcryptjs": "^2.4.3",
     "express": "^5.2.1",
     "express-session": "^1.18.1",
@@ -18,3 +18,4 @@
     "pg": "^8.13.1",
     "socket.io": "^4.8.3"
   }
+}
