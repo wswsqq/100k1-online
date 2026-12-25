@@ -290,6 +290,15 @@
     const chosenTime = Math.max(10, Math.min(300, Number(params.get("time") || 65) || 65));
     const chosenQ = Math.max(10, Math.min(20, Number(params.get("q") || 10) || 10));
 
+    function syncCodeToUrl(code){
+      if (!code) return;
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set("code", code);
+        history.replaceState(null, "", u.toString());
+      } catch(e){}
+    }
+
     const SESSION_KEY = "100k1_player_session";
     const NICK_KEY = "100k1_saved_nick";
 
@@ -298,6 +307,9 @@
     }
     function saveSession(data){
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch(e){}
+    }
+    function clearSession(){
+      try { sessionStorage.removeItem(SESSION_KEY); } catch(e){}
     }
     function getSavedNick(){
       try { return (localStorage.getItem(NICK_KEY) || "").trim(); } catch(e){ return ""; }
@@ -372,17 +384,40 @@
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
     muteBtn.addEventListener("click", () => { muted = !muted; applyVolume(); });
 
-    function playTick(){
+    /* Мягкий глухой «часовой» щелчок вместо резкого пиканья бомбы */
+    let sharedAudioCtx = null;
+    function playTick(secLeft){
       if (muted || Number(volEl.value) === 0) return;
       try {
-        const ac = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ac.createOscillator();
-        const g = ac.createGain();
-        o.type = "sine"; o.frequency.value = 880;
-        g.gain.value = Math.min(0.08, (Number(volEl.value) / 100) * 0.08);
-        o.connect(g); g.connect(ac.destination);
-        o.start(); o.stop(ac.currentTime + 0.06);
-        setTimeout(() => ac.close().catch(()=>{}), 150);
+        if (!sharedAudioCtx) {
+          sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+
+        const now = sharedAudioCtx.currentTime;
+        const osc = sharedAudioCtx.createOscillator();
+        const filter = sharedAudioCtx.createBiquadFilter();
+        const gain = sharedAudioCtx.createGain();
+
+        /* Чередуем «тик» и «так» мягким низким тоном */
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(secLeft % 2 === 0 ? 440 : 370, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(750, now);
+
+        const peak = Math.min(0.11, (Number(volEl.value) / 100) * 0.11);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.045);
       } catch(e){}
     }
 
@@ -398,10 +433,10 @@
       netDot.classList.remove("offline");
       netText.textContent = "online";
       const sess = loadSession();
-      /* Если обновили F5 в этой же комнате — возвращаем в игру автоматически */
+      /* Если обновили F5 в этой же комнате (включая создателя solo/auto2) — возвращаем в игру автоматически */
       if (!joined && roomCode && sess && sess.code === roomCode && sess.playerId) {
         if (sess.name && !nameEl.value.trim()) nameEl.value = sess.name;
-        enterRoom({ joinExistingCode: roomCode, isAutoReconnect: true });
+        enterRoom({ joinExistingCode: roomCode });
         return;
       }
       if (joined && roomCode && sess && sess.code === roomCode && sess.playerId) {
@@ -442,7 +477,12 @@
       return (m ? m[1] : val).replace(/[^A-Za-z0-9_-]/g, "").toUpperCase();
     }
 
-    const goHome = () => { stopSounds(); try { socket.disconnect(); } catch(e){} location.href = "/"; };
+    const goHome = () => {
+      stopSounds();
+      clearSession();
+      try { socket.disconnect(); } catch(e){}
+      location.href = "/";
+    };
     document.getElementById("homeBtn").onclick = goHome;
     winnerHomeBtn.onclick = goHome;
 
@@ -482,7 +522,7 @@
       timeBarFill.style.backgroundColor = ratio > 0.66 ? "#22c55e" : (ratio > 0.33 ? "#f59e0b" : "#ef4444");
       roundPill.textContent = paused ? `${t}с ⏸` : `${t}с`;
       if (!paused && currentPhase === "question" && t > 0 && t <= 10 && t !== lastTickSec) {
-        lastTickSec = t; playTick();
+        lastTickSec = t; playTick(t);
       }
     }
 
@@ -505,15 +545,18 @@
     });
 
     socket.on("player:session", ({ code, playerId: pid }) => {
+      roomCode = (code || "").toUpperCase();
       playerId = pid;
+      syncCodeToUrl(roomCode);
       const nick = (nameEl.value || "").trim() || getSavedNick() || "Игрок";
       setSavedNick(nick);
-      saveSession({ code, playerId: pid, name: nick });
+      saveSession({ code: roomCode, playerId: pid, name: nick });
     });
 
     socket.on("auto:created", ({ code, playerId: pid }) => {
       roomCode = (code || "").toUpperCase();
       playerId = pid;
+      syncCodeToUrl(roomCode);
       const nick = (nameEl.value || "").trim() || getSavedNick() || "Игрок";
       setSavedNick(nick);
       saveSession({ code: roomCode, playerId: pid, name: nick });
@@ -559,7 +602,9 @@
       const pid = sameRoomSess ? sameRoomSess.playerId : null;
 
       if (joinExistingCode) {
-        roomCode = joinExistingCode; syncRoomShareUI();
+        roomCode = joinExistingCode;
+        syncCodeToUrl(roomCode);
+        syncRoomShareUI();
         socket.emit("player:join", { code: roomCode, name, playerId: pid });
         return;
       }
@@ -569,6 +614,7 @@
         return;
       }
       if (!roomCode) return alert("Нет кода комнаты.");
+      syncCodeToUrl(roomCode);
       syncRoomShareUI();
       socket.emit("player:join", { code: roomCode, name, playerId: pid });
     }
@@ -611,7 +657,10 @@
 
     socket.on("room:update", (state) => {
       if (!state || (roomCode && state.code && state.code !== roomCode)) return;
-      if (state.code && !roomCode) roomCode = String(state.code).toUpperCase();
+      if (state.code && !roomCode) {
+        roomCode = String(state.code).toUpperCase();
+        syncCodeToUrl(roomCode);
+      }
       currentPhase = state.phase || "lobby";
       syncRoomShareUI();
 
