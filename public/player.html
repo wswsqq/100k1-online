@@ -96,8 +96,33 @@
     #volumeBox { position: fixed; top: 16px; right: 20px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(15, 15, 18, 0.82); border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.25); z-index: 1000; }
     #volumeBox input[type="range"] { width: 140px; }
     #volumeBox button.mute-btn { width: 48px; height: 36px; padding: 0; }
-    .topNav { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .topNav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .tag-ok { color: #86efac; font-weight: 700; }
+
+    /* Модалка правил */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 9997;
+    }
+    .modal {
+      max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto;
+      background: rgba(16, 16, 20, 0.96); border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .modal-head h2 { margin: 0; font-size: 24px; }
+    .rule-step {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04); margin-bottom: 10px; line-height: 1.45;
+    }
+    .rule-example {
+      padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(255, 255, 255, 0.3);
+      background: rgba(10, 10, 13, 0.85); margin: 12px 0 16px; font-size: 14px; line-height: 1.5;
+    }
+    @media (max-width: 1180px) { .wrap { padding-top: 76px; } }
   </style>
 </head>
 
@@ -115,6 +140,7 @@
   <div class="wrap">
     <div class="topNav">
       <button id="homeBtn" class="secondary" type="button">← На главную</button>
+      <button id="howToBtn" class="secondary" type="button">❓ Как играть</button>
       <span class="badge"><span id="netDot" class="net-dot"></span><span id="netText">online</span></span>
     </div>
 
@@ -197,6 +223,37 @@
     </div>
   </div>
 
+  <!-- Модалка с правилами -->
+  <div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>📖 Как играть в «100 к 1»</h2>
+        <button id="closeRulesTop" class="secondary" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+
+      <div class="rule-step">
+        <b>1. Суть игры:</b> нужно угадать <b>самый популярный ответ</b> среди людей, а не просто «правильный» факт.
+      </div>
+      <div class="rule-step">
+        <b>2. Очки за ответ:</b> на каждый вопрос есть <b>5 популярных вариантов</b>. Чем выше твой ответ в списке, тем больше очков (от 5 до 40+). Если ответ не попал в топ-5 — 0 очков.
+      </div>
+      <div class="rule-step">
+        <b>3. Ход раунда:</b> впиши свой вариант и нажми <b>«Отправить»</b> до окончания таймера. После раунда увидишь все 5 правильных ответов.
+      </div>
+
+      <div class="rule-example">
+        <b>Пример вопроса:</b> «Что чаще всего мешает работать в офисе?»<br>
+        • <b>Шум</b> — 40 очков<br>
+        • <b>Жара</b> — 25 очков<br>
+        • <b>Коллеги</b> — 15 очков<br>
+        • <b>Очередь к кулеру</b> — 10 очков<br>
+        • <b>Совещания</b> — 5 очков
+      </div>
+
+      <button id="closeRulesBtn" style="width:100%;">Понятно, к игре!</button>
+    </div>
+  </div>
+
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const socket = io();
@@ -212,6 +269,21 @@
       toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2200);
     }
 
+    /* Правила: автопоказ новичку + кнопка */
+    const RULES_SEEN_KEY = "100k1_rules_seen_v1";
+    const rulesModal = document.getElementById("rulesModal");
+    function openRules(){ rulesModal.classList.remove("hidden"); }
+    function closeRules(){
+      rulesModal.classList.add("hidden");
+      try { localStorage.setItem(RULES_SEEN_KEY, "1"); } catch(e){}
+    }
+    document.getElementById("howToBtn").onclick = openRules;
+    document.getElementById("closeRulesTop").onclick = closeRules;
+    document.getElementById("closeRulesBtn").onclick = closeRules;
+    rulesModal.addEventListener("click", (e) => { if (e.target === rulesModal) closeRules(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRules(); });
+    try { if (!localStorage.getItem(RULES_SEEN_KEY)) openRules(); } catch(e){}
+
     const params = new URLSearchParams(location.search);
     const mode = (params.get("mode") || "host").toLowerCase();
     let roomCode = (params.get("code") || "").toUpperCase();
@@ -219,11 +291,19 @@
     const chosenQ = Math.max(10, Math.min(20, Number(params.get("q") || 10) || 10));
 
     const SESSION_KEY = "100k1_player_session";
+    const NICK_KEY = "100k1_saved_nick";
+
     function loadSession(){
       try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch(e){ return null; }
     }
     function saveSession(data){
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(data)); } catch(e){}
+    }
+    function getSavedNick(){
+      try { return (localStorage.getItem(NICK_KEY) || "").trim(); } catch(e){ return ""; }
+    }
+    function setSavedNick(nick){
+      try { if (nick && nick !== "Игрок") localStorage.setItem(NICK_KEY, nick); } catch(e){}
     }
 
     const joinCard = document.getElementById("joinCard");
@@ -236,6 +316,11 @@
     const auto2CodeBox = document.getElementById("auto2CodeBox");
     const joinCodeInput = document.getElementById("joinCodeInput");
     const joinByCodeBtn = document.getElementById("joinByCodeBtn");
+
+    /* Подставляем прошлый ник из сессии или localStorage */
+    const initSess = loadSession();
+    const rememberedNick = (initSess && initSess.name) || getSavedNick();
+    if (rememberedNick) nameEl.value = rememberedNick;
 
     const gameScreen = document.getElementById("gameScreen");
     const winnerScreen = document.getElementById("winnerScreen");
@@ -313,8 +398,15 @@
       netDot.classList.remove("offline");
       netText.textContent = "online";
       const sess = loadSession();
+      /* Если обновили F5 в этой же комнате — возвращаем в игру автоматически */
+      if (!joined && roomCode && sess && sess.code === roomCode && sess.playerId) {
+        if (sess.name && !nameEl.value.trim()) nameEl.value = sess.name;
+        enterRoom({ joinExistingCode: roomCode, isAutoReconnect: true });
+        return;
+      }
       if (joined && roomCode && sess && sess.code === roomCode && sess.playerId) {
-        socket.emit("player:join", { code: roomCode, name: sess.name || nameEl.value, playerId: sess.playerId });
+        const nick = (nameEl.value || "").trim() || sess.name || getSavedNick() || "Игрок";
+        socket.emit("player:join", { code: roomCode, name: nick, playerId: sess.playerId });
       }
     });
     socket.on("disconnect", () => { netDot.classList.add("offline"); netText.textContent = "переподключение..."; });
@@ -414,13 +506,17 @@
 
     socket.on("player:session", ({ code, playerId: pid }) => {
       playerId = pid;
-      saveSession({ code, playerId: pid, name: (nameEl.value || "").trim() || "Игрок" });
+      const nick = (nameEl.value || "").trim() || getSavedNick() || "Игрок";
+      setSavedNick(nick);
+      saveSession({ code, playerId: pid, name: nick });
     });
 
     socket.on("auto:created", ({ code, playerId: pid }) => {
       roomCode = (code || "").toUpperCase();
       playerId = pid;
-      saveSession({ code: roomCode, playerId: pid, name: (nameEl.value || "").trim() || "Игрок" });
+      const nick = (nameEl.value || "").trim() || getSavedNick() || "Игрок";
+      setSavedNick(nick);
+      saveSession({ code: roomCode, playerId: pid, name: nick });
       syncRoomShareUI();
     });
 
@@ -446,15 +542,21 @@
 
     function enterRoom({ joinExistingCode } = {}){
       stopSounds();
-      const name = (nameEl.value || "").trim() || "Игрок";
+      const targetCode = joinExistingCode || roomCode;
+      const sess = loadSession();
+      const sameRoomSess = (sess && sess.code === targetCode) ? sess : null;
+
+      const name = (nameEl.value || "").trim() || (sameRoomSess && sameRoomSess.name) || getSavedNick() || "Игрок";
+      nameEl.value = name;
+      setSavedNick(name);
+
       playerTitle.textContent = `Игрок: ${name}`;
       joinBtn.disabled = joinByCodeBtn.disabled = true;
       statusBadge.textContent = "Вы в игре ✅";
       joined = true; joinCard.classList.add("hidden");
       winnerScreen.classList.add("hidden"); gameScreen.classList.remove("hidden");
 
-      const sess = loadSession();
-      const pid = (sess && sess.code === (joinExistingCode || roomCode)) ? sess.playerId : null;
+      const pid = sameRoomSess ? sameRoomSess.playerId : null;
 
       if (joinExistingCode) {
         roomCode = joinExistingCode; syncRoomShareUI();
@@ -478,6 +580,7 @@
       enterRoom({ joinExistingCode: code });
     };
     joinCodeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") joinByCodeBtn.click(); });
+    nameEl.addEventListener("keydown", (e) => { if (e.key === "Enter") joinBtn.click(); });
 
     function showWinner(state){
       gameScreen.classList.add("hidden"); winnerScreen.classList.remove("hidden");
