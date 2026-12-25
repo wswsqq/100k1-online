@@ -80,7 +80,9 @@
       display: grid;
       place-items: center;
       font-size: 13px;
+      overflow: hidden;
     }
+    .miniAvatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .goldPill { color: #ffd978; font-weight: 800; }
 
@@ -189,7 +191,6 @@
     .modeCard button { width: 100%; }
     .muted { color: rgba(218, 222, 228, 0.72); font-size: 13px; }
 
-    /* Модалки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -215,7 +216,6 @@
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88);
     }
 
-    /* Discord-style профиль */
     .modal.dcModal { max-width: 860px; padding: 0; overflow: hidden; }
     .dcLayout { display: grid; grid-template-columns: 270px 1fr; min-height: 520px; }
     .dcSidebar {
@@ -241,7 +241,6 @@
       place-items: center;
       overflow: hidden;
     }
-    .avChoice img { width: 100%; height: 100%; object-fit: cover; }
     .avChoice.is-active { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 
     .colorRow { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -425,7 +424,7 @@
           </div>
 
           <div class="muted" style="margin-top:auto;">
-            Рамки, эффекты, шрифты и стили ника покупаются за золото в магазине[cite: 12, 14].
+            Рамки, эффекты, шрифты и стили ника покупаются за золото в магазине.
           </div>
         </aside>
 
@@ -560,6 +559,37 @@
       } catch { currentUser = null; renderTopBar(); }
     }
 
+    async function saveAvatarToDb(avatarVal) {
+      prefs.avatar = avatarVal;
+      savePrefs();
+      renderTopBar();
+      renderDiscordProfile();
+
+      if (!currentUser) return;
+      const msg = document.getElementById("profileMsg");
+      try {
+        const res = await fetch("/api/profile/avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ avatarUrl: avatarVal }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          currentUser = data.user;
+          msg.className = "msgOk";
+          msg.textContent = "Аватар сохранён в аккаунте";
+          renderTopBar();
+        } else {
+          msg.className = "msgErr";
+          msg.textContent = data.error || "Не удалось сохранить аватар";
+        }
+      } catch {
+        msg.className = "msgErr";
+        msg.textContent = "Ошибка сети при сохранении аватара";
+      }
+    }
+
     function renderDiscordProfile() {
       const eq = currentUser?.equipped || {};
       const avChoices = document.getElementById("avatarChoices");
@@ -569,7 +599,7 @@
         btn.type = "button";
         btn.className = "avChoice" + (prefs.avatar === em ? " is-active" : "");
         btn.textContent = em;
-        btn.onclick = () => { prefs.avatar = em; savePrefs(); renderTopBar(); renderDiscordProfile(); };
+        btn.onclick = () => saveAvatarToDb(em);
         avChoices.appendChild(btn);
       }
 
@@ -577,7 +607,7 @@
       urlInput.value = /^https?:\/\//i.test(prefs.avatar) ? prefs.avatar : "";
       urlInput.onchange = () => {
         const v = urlInput.value.trim();
-        if (v) { prefs.avatar = v; savePrefs(); renderTopBar(); renderDiscordProfile(); }
+        if (v) saveAvatarToDb(v);
       };
 
       const colorsEl = document.getElementById("bannerColors");
@@ -649,7 +679,6 @@
       renderDiscordProfile();
     };
 
-    // Модалки
     const authModal = document.getElementById("authModal");
     const profileModal = document.getElementById("profileModal");
     const shopModal = document.getElementById("shopModal");
@@ -657,7 +686,12 @@
 
     document.getElementById("openAuthBtn").onclick = () => authModal.classList.remove("hidden");
     document.getElementById("closeAuthTop").onclick = () => authModal.classList.add("hidden");
-    document.getElementById("profileChip").onclick = async () => { await fetchProfile(); renderDiscordProfile(); profileModal.classList.remove("hidden"); };
+    document.getElementById("profileChip").onclick = async () => {
+      document.getElementById("profileMsg").textContent = "";
+      await fetchProfile();
+      renderDiscordProfile();
+      profileModal.classList.remove("hidden");
+    };
     document.getElementById("closeProfileTop").onclick = () => profileModal.classList.add("hidden");
     document.getElementById("closeShopTop").onclick = () => shopModal.classList.add("hidden");
     document.getElementById("howToBtn").onclick = () => rulesModal.classList.remove("hidden");
@@ -734,7 +768,6 @@
     }
     document.getElementById("openShopBtn").onclick = openShop;
 
-    // Настройки игры
     let selectedTime = 65, selectedQ = 10;
     const setActive = (ids, activeId) => ids.forEach(id => document.getElementById(id).classList.toggle("is-active", id === activeId));
     document.getElementById("t30").onclick = () => { selectedTime = 30; setActive(["t30","t65","t90"], "t30"); };
