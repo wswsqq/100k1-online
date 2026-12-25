@@ -56,6 +56,10 @@
       background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
       color: #f0f2f5; border: 1px solid rgba(255, 255, 255, 0.25);
     }
+    button.ready-active {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #06120a; border-color: rgba(134, 239, 172, 0.9);
+    }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
     button.copy-btn { padding: 6px 11px; border-radius: 999px; font-size: 13px; }
 
@@ -98,8 +102,8 @@
     #volumeBox button.mute-btn { width: 48px; height: 36px; padding: 0; }
     .topNav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .tag-ok { color: #86efac; font-weight: 700; }
+    .tag-wait { color: rgba(218, 222, 228, 0.7); font-size: 13px; }
 
-    /* Модалка правил */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -170,6 +174,8 @@
         <div class="row">
           <span class="badge" id="qBadge">Вопрос: —</span>
           <span class="badge" id="ansCounter">Ответили: 0/0</span>
+          <span class="badge hidden" id="readyBadge">Готовы: 0/0</span>
+          <button id="readyBtn" class="secondary hidden" type="button">Готов</button>
           <span class="badge hidden" id="roomBadgeInGame">Комната: —</span>
           <button id="copyCodeInGameBtn" class="secondary copy-btn hidden" type="button">📋 Код</button>
           <button id="copyLinkInGameBtn" class="secondary copy-btn hidden" type="button">📋 Ссылка</button>
@@ -269,7 +275,6 @@
       toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2200);
     }
 
-    /* Правила: автопоказ новичку + кнопка */
     const RULES_SEEN_KEY = "100k1_rules_seen_v1";
     const rulesModal = document.getElementById("rulesModal");
     function openRules(){ rulesModal.classList.remove("hidden"); }
@@ -329,7 +334,6 @@
     const joinCodeInput = document.getElementById("joinCodeInput");
     const joinByCodeBtn = document.getElementById("joinByCodeBtn");
 
-    /* Подставляем прошлый ник из сессии или localStorage */
     const initSess = loadSession();
     const rememberedNick = (initSess && initSess.name) || getSavedNick();
     if (rememberedNick) nameEl.value = rememberedNick;
@@ -338,6 +342,8 @@
     const winnerScreen = document.getElementById("winnerScreen");
     const qBadge = document.getElementById("qBadge");
     const ansCounter = document.getElementById("ansCounter");
+    const readyBadge = document.getElementById("readyBadge");
+    const readyBtn = document.getElementById("readyBtn");
     const questionText = document.getElementById("questionText");
     const answerEl = document.getElementById("answer");
     const sendBtn = document.getElementById("sendBtn");
@@ -359,7 +365,7 @@
     const copyLinkInGameBtn = document.getElementById("copyLinkInGameBtn");
 
     let joined = false, answeredThisQuestion = false, finishHandledFor = null, currentPhase = "lobby";
-    let playerId = null, lastQuestionNum = 0, lastTickSec = null;
+    let playerId = null, lastQuestionNum = 0, lastTickSec = null, myReady = false;
 
     const winAudio = new Audio("/sounds/win.mp3");
     const drumAudio = new Audio("/sounds/drum.mp3");
@@ -384,7 +390,6 @@
     volEl.addEventListener("input", () => { muted = false; applyVolume(); });
     muteBtn.addEventListener("click", () => { muted = !muted; applyVolume(); });
 
-    /* Мягкий глухой «часовой» щелчок вместо резкого пиканья бомбы */
     let sharedAudioCtx = null;
     function playTick(secLeft){
       if (muted || Number(volEl.value) === 0) return;
@@ -399,7 +404,6 @@
         const filter = sharedAudioCtx.createBiquadFilter();
         const gain = sharedAudioCtx.createGain();
 
-        /* Чередуем «тик» и «так» мягким низким тоном */
         osc.type = "triangle";
         osc.frequency.setValueAtTime(secLeft % 2 === 0 ? 440 : 370, now);
         osc.frequency.exponentialRampToValueAtTime(160, now + 0.032);
@@ -433,7 +437,6 @@
       netDot.classList.remove("offline");
       netText.textContent = "online";
       const sess = loadSession();
-      /* Если обновили F5 в этой же комнате (включая создателя solo/auto2) — возвращаем в игру автоматически */
       if (!joined && roomCode && sess && sess.code === roomCode && sess.playerId) {
         if (sess.name && !nameEl.value.trim()) nameEl.value = sess.name;
         enterRoom({ joinExistingCode: roomCode });
@@ -486,9 +489,15 @@
     document.getElementById("homeBtn").onclick = goHome;
     winnerHomeBtn.onclick = goHome;
 
+    readyBtn.onclick = () => {
+      if (!joined || !roomCode || currentPhase !== "lobby") return;
+      myReady = !myReady;
+      socket.emit("player:set_ready", { code: roomCode, ready: myReady });
+    };
+
     replayAutoBtn.onclick = () => {
       if (!roomCode) return;
-      stopSounds(); finishHandledFor = null;
+      stopSounds(); finishHandledFor = null; myReady = false;
       socket.emit("auto:restart", { code: roomCode });
     };
 
@@ -665,11 +674,44 @@
       syncRoomShareUI();
 
       ansCounter.textContent = `Ответили: ${state.answeredCount ?? 0}/${state.playerCount ?? 0}`;
+
+      const isAuto2Lobby = state.mode === "auto2" && state.phase === "lobby";
+      readyBadge.classList.toggle("hidden", !isAuto2Lobby);
+      readyBtn.classList.toggle("hidden", !isAuto2Lobby);
+
+      const me = (state.players || []).find((p) => p.id === playerId);
+      if (me) myReady = Boolean(me.ready);
+
+      if (isAuto2Lobby) {
+        const minP = state.minPlayersToStart || 2;
+        readyBadge.textContent = `Готовы: ${state.readyCount ?? 0}/${state.connectedCount ?? state.playerCount ?? 0} (мин. ${minP})`;
+        readyBtn.textContent = myReady ? "✓ Готов (отменить)" : "Готов";
+        readyBtn.classList.toggle("ready-active", myReady);
+        readyBtn.classList.toggle("secondary", !myReady);
+      }
+
       playersEl.innerHTML = "";
       (state.players || []).forEach(p => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td></td><td>${p.score}</td>`;
-        tr.children[0].textContent = `${p.name}${p.answered ? " ✓" : ""}${!p.connected ? " (офлайн)" : ""}`;
+        const tdName = document.createElement("td");
+        tdName.textContent = p.name;
+        if (isAuto2Lobby) {
+          const sp = document.createElement("span");
+          sp.className = p.ready ? "tag-ok" : "tag-wait";
+          sp.textContent = p.ready ? " ✓ готов" : " ждёт";
+          tdName.appendChild(sp);
+        } else {
+          if (p.answered) tdName.textContent += " ✓";
+        }
+        if (!p.connected) {
+          const off = document.createElement("span");
+          off.className = "tag-wait";
+          off.textContent = " (офлайн)";
+          tdName.appendChild(off);
+        }
+        const tdScore = document.createElement("td");
+        tdScore.textContent = String(p.score);
+        tr.append(tdName, tdScore);
         playersEl.appendChild(tr);
       });
 
@@ -680,15 +722,24 @@
         winnerScreen.classList.add("hidden"); gameScreen.classList.remove("hidden");
         resultsKeyCard.classList.add("hidden");
         qBadge.textContent = "Вопрос: —";
-        questionText.textContent = (state.mode === "auto2" && state.playerCount < (state.minPlayersToStart || 2))
-          ? `Ждём игроков... Нужно минимум ${state.minPlayersToStart || 2}. Сейчас: ${state.playerCount}`
-          : "Ожидание начала опроса…";
-        answeredThisQuestion = false; setAnswerEnabled(false); sendHint.textContent = "Ждите начала вопроса…";
+        if (state.mode === "auto2") {
+          const minP = state.minPlayersToStart || 2;
+          const curP = state.connectedCount ?? state.playerCount ?? 0;
+          questionText.textContent = curP < minP
+            ? `Ждём игроков... Нужно минимум ${minP}. Сейчас: ${curP}`
+            : `Ждём готовности всех игроков (${state.readyCount ?? 0}/${curP}) — нажмите «Готов».`;
+          sendHint.textContent = "Когда все нажмут «Готов», игра начнётся автоматически.";
+        } else {
+          questionText.textContent = "Ожидание начала опроса…";
+          sendHint.textContent = "Ждите начала вопроса…";
+        }
+        answeredThisQuestion = false; setAnswerEnabled(false);
         updateTimeUI(0, dur, false);
         return;
       }
 
       if (state.phase === "question") {
+        myReady = false;
         winnerScreen.classList.add("hidden"); gameScreen.classList.remove("hidden");
         resultsKeyCard.classList.add("hidden");
         qBadge.textContent = `Вопрос ${state.questionNumber}/${state.totalQuestions}`;
