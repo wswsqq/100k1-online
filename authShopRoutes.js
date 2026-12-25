@@ -1,8 +1,22 @@
 const express = require("express");
+const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
+const multer = require("multer");
 const { pool, query } = require("./db");
 
 const router = express.Router();
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // до 5 МБ (включая GIF)
+});
+
+const MIME_TO_EXT = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+};
 
 function requireAuth(req, res, next) {
   if (!req.session || !req.session.userId) {
@@ -124,13 +138,11 @@ router.get("/profile/me", requireAuth, async (req, res) => {
   }
 });
 
-// Обновить аватар (эмодзи или ссылка на картинку)
+// Обновить аватар по ссылке или эмодзи
 router.post("/profile/avatar", requireAuth, async (req, res) => {
   try {
     const raw = String(req.body?.avatarUrl || "").trim();
-    if (!raw) {
-      return res.status(400).json({ error: "Пустой аватар" });
-    }
+    if (!raw) return res.status(400).json({ error: "Пустой аватар" });
 
     const isSafeUrl = /^https?:\/\/[^\s"'<>]+$/i.test(raw) || raw.startsWith("/");
     const isShortEmoji = [...raw].length <= 8 && !/[<>]/.test(raw);
@@ -143,17 +155,69 @@ router.post("/profile/avatar", requireAuth, async (req, res) => {
        set avatar_url = $1
        where id = $2
        returning id, username, gold, avatar_url, equipped`,
-      [raw.slice(0, 300), req.session.userId]
+      [raw.slice(0, 500), req.session.userId]
     );
 
-    if (!r.rows.length) {
-      return res.status(404).json({ error: "Аккаунт не найден" });
-    }
-
+    if (!r.rows.length) return res.status(404).json({ error: "Аккаунт не найден" });
     return res.json({ ok: true, user: r.rows[0] });
   } catch (e) {
     console.error("avatar update error:", e);
     return res.status(500).json({ error: "Ошибка сохранения аватара" });
+  }
+});
+
+// Загрузка фото или GIF с ПК в Supabase Storage
+router.post("/profile/avatar-upload", requireAuth, upload.single("file"), async (req, res) => {
+  try {
+    const file = req.file;
+    if (!file) return res.status(400).json({ error: "Файл не выбран" });
+
+    const ext = MIME_TO_EXT[file.mimetype];
+    if (!ext) {
+      return res.status(400).json({ error: "Поддерживаются только PNG, JPG, WEBP и GIF" });
+    }
+
+    const supabaseUrl = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || "";
+    if (!supabaseUrl || !serviceKey) {
+      return res.status(500).json({ error: "Не настроены SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY на Render" });
+    }
+
+    const bucket = "avatars";
+    const fileName = `${req.session.userId}/${Date.now()}-${crypto.randomBytes(4).toString("hex")}.${ext}`;
+
+    const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/${bucket}/${fileName}`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${serviceKey}`,
+        apikey: serviceKey,
+        "Content-Type": file.mimetype,
+        "x-upsert": "true",
+      },
+      body: file.buffer,
+    });
+
+    if (!uploadRes.ok) {
+      const errText = await uploadRes.text();
+      console.error("storage upload error:", errText);
+      return res.status(502).json({ error: "Не удалось загрузить файл в Supabase Storage" });
+    }
+
+    const publicUrl = `${supabaseUrl}/storage/v1/object/public/${bucket}/${fileName}`;
+
+    const r = await query(
+      `update users
+       set avatar_url = $1
+       where id = $2
+       returning id, username, gold, avatar_url, equipped`,
+      [publicUrl, req.session.userId]
+    );
+
+    if (!r.rows.length) return res.status(404).json({ error: "Аккаунт не найден" });
+    return res.json({ ok: true, avatarUrl: publicUrl, user: r.rows[0] });
+  } catch (e) {
+    console.error("avatar-upload error:", e);
+    return res.status(500).json({ error: "Ошибка загрузки аватара" });
   }
 });
 
@@ -231,7 +295,7 @@ router.post("/shop/buy/:itemId", requireAuth, async (req, res) => {
   }
 });
 
-// Надеть / снять предмет (category: name_font | name_style | avatar_frame | avatar_effect)
+// Надеть / снять предмет
 router.post("/profile/equip", requireAuth, async (req, res) => {
   try {
     const category = String(req.body?.category || "");
