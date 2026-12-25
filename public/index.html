@@ -28,65 +28,82 @@
     .wrap { max-width: 980px; width: 100%; padding: 20px; }
 
     .card {
-      background: rgba(15, 15, 18, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 18px;
-      padding: 24px 22px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      position: relative;
+      background: rgba(15, 15, 18, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .topBar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
     }
 
-    .authGroup {
+    .authGroup, .navGroup {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .userBadge {
+    .profileChip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      background: rgba(10, 10, 13, 0.82);
-      font-size: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(12, 12, 16, 0.88);
+      color: #f4f5f7;
       font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .profileChip:hover { border-color: rgba(255, 255, 255, 0.55); }
+
+    .miniAvatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1f222a;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
     }
 
-    .goldPill {
-      color: #ffd978;
-      font-weight: 800;
-    }
+    .goldPill { color: #ffd978; font-weight: 800; }
 
+    .hero { text-align: center; margin-bottom: 18px; }
     h1 {
       margin: 0;
-      text-align: center;
       font-size: 48px;
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #f8f9fb;
-      text-shadow: 0 2px 24px rgba(255, 255, 255, 0.28), 0 4px 16px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 24px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(0, 0, 0, 0.9);
+    }
+    .sub {
+      color: rgba(218, 222, 228, 0.8);
+      margin: 6px 0 0;
+      font-size: 15px;
     }
 
-    .sub {
-      color: rgba(218, 222, 228, 0.82);
-      text-align: center;
-      margin: 8px 0 22px;
-      font-size: 16px;
-      letter-spacing: 0.02em;
+    .gameBox {
+      background: rgba(9, 9, 12, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 16px;
     }
 
     .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -96,132 +113,88 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      background: rgba(10, 10, 13, 0.76);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(14, 14, 18, 0.85);
       color: #e8eaee;
       font-weight: 600;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      font-size: 14px;
     }
 
     .presetBtn {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
       color: #e8eaee;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-
-    .presetBtn:hover {
-      border-color: rgba(255, 255, 255, 0.6);
-      transform: translateY(-1px);
-    }
-
     .presetBtn.is-active {
       background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
       color: #0b0b0e;
       border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     input {
       flex: 1;
-      min-width: 220px;
-      padding: 12px 14px;
+      min-width: 200px;
+      padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(8, 8, 10, 0.86);
-      color: #ffffff;
-      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(8, 8, 10, 0.9);
+      color: #fff;
+      font-size: 15px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    input::placeholder { color: rgba(200, 205, 214, 0.5); }
-
-    input:focus {
-      border-color: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
-    }
+    input:focus { border-color: rgba(255, 255, 255, 0.72); }
 
     button {
-      padding: 11px 16px;
+      padding: 10px 15px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.8);
       background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
       color: #0b0b0e;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
-
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
-    }
-
-    button:active:not(:disabled) { transform: translateY(0); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     button.secondary {
-      background: linear-gradient(180deg, rgba(46, 48, 54, 0.88), rgba(20, 20, 24, 0.94));
+      background: linear-gradient(180deg, rgba(46, 48, 54, 0.9), rgba(20, 20, 24, 0.96));
       color: #f0f2f5;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    button.secondary:hover:not(:disabled) {
-      border-color: rgba(255, 255, 255, 0.62);
-      background: linear-gradient(180deg, rgba(64, 67, 74, 0.92), rgba(28, 29, 34, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.26);
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
-
     .modeCard {
       display: flex;
       flex-direction: column;
-      padding: 20px;
+      padding: 18px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(10, 10, 13, 0.74);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(13, 13, 17, 0.82);
     }
-
-    .modeCard:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.58);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    }
-
-    .modeCard h2 { margin: 8px 0 8px; font-size: 21px; color: #f8f9fb; letter-spacing: 0.01em; }
-    .modeCard p { margin: 0 0 16px; color: rgba(218, 222, 228, 0.8); line-height: 1.45; flex: 1; }
+    .modeCard h2 { margin: 8px 0 6px; font-size: 20px; }
+    .modeCard p { margin: 0 0 14px; color: rgba(218, 222, 228, 0.78); font-size: 14px; line-height: 1.45; flex: 1; }
     .modeCard button { width: 100%; }
+    .muted { color: rgba(218, 222, 228, 0.72); font-size: 13px; }
 
-    .muted { color: rgba(218, 222, 228, 0.75); }
-
-    /* Модальные окна */
+    /* Модалки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -231,81 +204,116 @@
     .modal-backdrop.hidden { display: none; }
 
     .modal {
-      max-width: 680px;
       width: 100%;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
-      background: rgba(16, 16, 20, 0.96);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(18, 19, 23, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      padding: 20px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.88);
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .modal-head h2 { margin: 0; font-size: 22px; }
-
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tabBtn.is-active {
-      background: linear-gradient(135deg, #ffffff 0%, #c8cdd4 30%, #f0f2f5 55%, #8f96a0 100%);
-      color: #0b0b0e;
-      border-color: rgba(255, 255, 255, 0.9);
-    }
-
-    .formCol { display: flex; flex-direction: column; gap: 10px; }
-    .msgErr { color: #ff8c8c; font-size: 14px; min-height: 18px; }
-    .msgOk { color: #9effb2; font-size: 14px; min-height: 18px; }
-
-    .shopGrid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .itemCard {
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px;
-      padding: 12px;
-      background: rgba(10, 10, 13, 0.82);
+    /* Discord-style профиль */
+    .modal.dcModal { max-width: 860px; padding: 0; overflow: hidden; }
+    .dcLayout { display: grid; grid-template-columns: 270px 1fr; min-height: 520px; }
+    .dcSidebar {
+      background: rgba(13, 14, 17, 0.96);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 16px;
     }
-    .itemMeta { font-size: 12px; color: rgba(218, 222, 228, 0.65); }
-    .itemTitle { font-weight: 800; font-size: 16px; }
-    .equipRow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .dcSectionTitle { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(218, 222, 228, 0.55); margin-bottom: 8px; font-weight: 700; }
 
-    .rule-step {
-      padding: 12px 14px;
+    .avatarChoices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .avChoice {
+      aspect-ratio: 1;
       border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #1b1d24;
+      color: #fff;
+      font-size: 20px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .avChoice img { width: 100%; height: 100%; object-fit: cover; }
+    .avChoice.is-active { border-color: #fff; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
+
+    .colorRow { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 28px; height: 28px; border-radius: 8px; padding: 0;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .swatch.is-active { border-color: #fff; transform: scale(1.08); }
+
+    .dcPreviewPane {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: rgba(22, 23, 28, 0.92);
+    }
+    .dcTopBar { display: flex; justify-content: space-between; align-items: center; }
+
+    .dcCard {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #111216;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-      margin-bottom: 10px;
-      line-height: 1.45;
+      max-width: 440px;
     }
-    .rule-example {
-      padding: 12px 14px;
+    .dcBanner { height: 96px; background: linear-gradient(135deg, #2b2f3a, #14161c); }
+    .dcCardBody { padding: 0 18px 18px; position: relative; }
+    .dcAvatarWrap {
+      width: 84px; height: 84px; border-radius: 50%;
+      margin-top: -42px;
+      background: #1b1d24;
+      border: 4px solid #111216;
+      display: grid; place-items: center;
+      font-size: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+    .dcAvatarWrap img { width: 100%; height: 100%; object-fit: cover; }
+    .dcAvatarWrap.frame-cyber { box-shadow: 0 0 0 3px #5ce1e6, 0 0 18px rgba(92, 225, 230, 0.55); }
+    .dcAvatarWrap.fx-hearts::after { content: "♥"; position: absolute; right: 2px; top: 0; font-size: 16px; color: #ff6b9d; }
+    .dcAvatarWrap.fx-wings::after { content: "✦"; position: absolute; left: 2px; top: 0; font-size: 16px; color: #ffd978; }
+
+    .dcName { margin-top: 10px; font-size: 22px; font-weight: 800; }
+    .dcName.style-neon { color: #ff77e9; text-shadow: 0 0 12px rgba(255, 119, 233, 0.65); }
+    .dcName.style-gold { background: linear-gradient(90deg, #fff0b3, #ffd978, #d49b27); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .slotList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .slotBox {
+      padding: 10px 12px;
       border-radius: 12px;
-      border: 1px dashed rgba(255, 255, 255, 0.3);
-      background: rgba(10, 10, 13, 0.85);
-      margin: 12px 0 16px;
-      font-size: 14px;
-      line-height: 1.5;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 13, 17, 0.8);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px;
     }
+
+    .shopGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .itemCard {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(11, 12, 15, 0.86);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .msgErr { color: #ff8c8c; font-size: 13px; min-height: 18px; }
+    .msgOk { color: #9effb2; font-size: 13px; min-height: 18px; }
 
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) { .shopGrid { grid-template-columns: 1fr; } }
-    @media (max-width: 560px) {
-      h1 { font-size: 38px; }
-      .card { padding: 18px 14px; }
-      .pill { font-size: 13px; gap: 6px; padding: 7px 10px; flex-wrap: nowrap; }
-      .pill span { white-space: nowrap; }
-      .presetBtn { padding: 6px 10px; font-size: 13px; }
+    @media (max-width: 760px) {
+      .dcLayout { grid-template-columns: 1fr; }
+      .dcSidebar { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+      .shopGrid, .slotList { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -313,96 +321,151 @@
   <div class="wrap">
     <div class="card">
       <div class="topBar">
-        <div class="authGroup" id="authBar">
-          <button id="openAuthBtn" class="secondary" type="button" style="padding:8px 14px;font-size:14px;">🔐 Войти / Регистрация</button>
-          <span id="userPill" class="userBadge" style="display:none;">
-            <span id="userNameText"></span>
-            <span class="goldPill">🪙 <span id="userGoldText">0</span></span>
-          </span>
-          <button id="openShopBtn" class="secondary" type="button" style="padding:8px 14px;font-size:14px;">🛒 Магазин</button>
-          <button id="openProfileBtn" class="secondary" type="button" style="padding:8px 14px;font-size:14px;display:none;">👤 Профиль</button>
-          <button id="logoutBtn" class="secondary" type="button" style="padding:8px 12px;font-size:13px;display:none;">Выйти</button>
+        <div class="authGroup">
+          <button id="openAuthBtn" class="secondary" type="button">🔐 Войти / Регистрация</button>
+          <button id="profileChip" class="profileChip" type="button" style="display:none;">
+            <span id="chipAvatar" class="miniAvatar">😎</span>
+            <span id="chipName">Игрок</span>
+            <span class="goldPill">🪙 <span id="chipGold">0</span></span>
+          </button>
+          <button id="logoutBtn" class="secondary" type="button" style="display:none;">Выйти</button>
         </div>
 
-        <button id="howToBtn" class="secondary" type="button" style="padding:8px 14px;font-size:14px;">❓ Как играть</button>
-      </div>
-
-      <h1>100 к 1</h1>
-      <div class="sub">Выберите режим игры и начните за минуту.</div>
-
-      <div class="row" style="justify-content:space-between">
-        <div class="pill">
-          <span>⏱ Время на ответ:</span>
-          <button class="presetBtn" id="t30">30с</button>
-          <button class="presetBtn is-active" id="t65">65с</button>
-          <button class="presetBtn" id="t90">90с</button>
-        </div>
-
-        <div class="pill">
-          <span>📦 Вопросов:</span>
-          <button class="presetBtn is-active" id="q10">10</button>
-          <button class="presetBtn" id="q15">15</button>
-          <button class="presetBtn" id="q20">20</button>
+        <div class="navGroup">
+          <button id="openShopBtn" class="secondary" type="button">🛒 Магазин</button>
+          <button id="howToBtn" class="secondary" type="button">❓ Как играть</button>
         </div>
       </div>
 
-      <div class="row" style="margin-top:12px">
-        <input id="codeInput" type="text" placeholder="Код комнаты (например ABC123)" maxlength="12" />
-        <button id="joinByCode" class="secondary">Войти по коду</button>
-        <span class="muted">Если есть код/ссылка от ведущего — заходи так.</span>
+      <div class="hero">
+        <h1>100 к 1</h1>
+        <p class="sub">Выберите режим игры и начните за минуту.</p>
       </div>
 
-      <div class="grid">
-        <div class="modeCard">
-          <div style="font-size:28px">🎤</div>
-          <h2>С ведущим</h2>
-          <p>Один человек управляет игрой: запускает вопросы, показывает результаты, завершает игру.</p>
-          <button id="goHost">Режим ведущего</button>
+      <div class="gameBox">
+        <div class="row" style="justify-content:space-between">
+          <div class="pill">
+            <span>⏱ Время:</span>
+            <button class="presetBtn" id="t30">30с</button>
+            <button class="presetBtn is-active" id="t65">65с</button>
+            <button class="presetBtn" id="t90">90с</button>
+          </div>
+          <div class="pill">
+            <span>📦 Вопросов:</span>
+            <button class="presetBtn is-active" id="q10">10</button>
+            <button class="presetBtn" id="q15">15</button>
+            <button class="presetBtn" id="q20">20</button>
+          </div>
         </div>
 
-        <div class="modeCard">
-          <div style="font-size:28px">🤖</div>
-          <h2>Без ведущего</h2>
-          <p>Соло-игра. Игра создаётся автоматически и начнётся сразу после входа.</p>
-          <button id="goSolo">Играть без ведущего</button>
+        <div class="row" style="margin-top:12px">
+          <input id="codeInput" type="text" placeholder="Код комнаты (например ABC123)" maxlength="12" />
+          <button id="joinByCode" class="secondary">Войти по коду</button>
+          <span class="muted">Если есть код/ссылка от ведущего — заходи так.</span>
         </div>
 
-        <div class="modeCard">
-          <div style="font-size:28px">👥</div>
-          <h2>Без ведущего (2+)</h2>
-          <p>Игра начнётся автоматически, когда подключатся минимум 2 игрока. Максимум без лимита.</p>
-          <button id="goAuto2">Играть 2+ игрока</button>
+        <div class="grid">
+          <div class="modeCard">
+            <div style="font-size:26px">🎤</div>
+            <h2>С ведущим</h2>
+            <p>Один человек управляет игрой: запускает вопросы, показывает результаты, завершает игру.</p>
+            <button id="goHost">Режим ведущего</button>
+          </div>
+          <div class="modeCard">
+            <div style="font-size:26px">🤖</div>
+            <h2>Без ведущего</h2>
+            <p>Соло-игра. Игра создаётся автоматически и начнётся сразу после входа.</p>
+            <button id="goSolo">Играть без ведущего</button>
+          </div>
+          <div class="modeCard">
+            <div style="font-size:26px">👥</div>
+            <h2>Без ведущего (2+)</h2>
+            <p>Игра начнётся автоматически, когда подключатся минимум 2 игрока. Максимум без лимита.</p>
+            <button id="goAuto2">Играть 2+ игрока</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Модалка входа / регистрации -->
-  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal" style="max-width:440px;">
-      <div class="modal-head">
-        <h2>🔐 Аккаунт</h2>
-        <button id="closeAuthTop" class="secondary" type="button" style="padding:6px 12px;">✕</button>
+  <!-- Auth -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:430px;">
+      <div class="dcTopBar" style="margin-bottom:12px;">
+        <h2 style="margin:0;">🔐 Аккаунт</h2>
+        <button id="closeAuthTop" class="secondary" type="button">✕</button>
       </div>
-      <div class="tabs">
-        <button id="tabLogin" class="presetBtn tabBtn is-active" type="button">Вход</button>
-        <button id="tabRegister" class="presetBtn tabBtn" type="button">Регистрация (+100 🪙)</button>
+      <div class="row" style="margin-bottom:12px;">
+        <button id="tabLogin" class="presetBtn is-active" type="button">Вход</button>
+        <button id="tabRegister" class="presetBtn" type="button">Регистрация (+100 🪙)</button>
       </div>
-      <form id="authForm" class="formCol">
-        <input id="authUsername" type="text" placeholder="Ник (3–20 символов)" autocomplete="username" required />
-        <input id="authPassword" type="password" placeholder="Пароль (от 6 символов)" autocomplete="current-password" required />
+      <form id="authForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="authUsername" type="text" placeholder="Ник (3–20 символов)" required />
+        <input id="authPassword" type="password" placeholder="Пароль (от 6 символов)" required />
         <div id="authErr" class="msgErr"></div>
         <button id="authSubmit" type="submit">Войти</button>
       </form>
     </div>
   </div>
 
-  <!-- Модалка магазина -->
-  <div id="shopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <!-- Discord-style Профиль -->
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal dcModal">
+      <div class="dcLayout">
+        <aside class="dcSidebar">
+          <div>
+            <div class="dcSectionTitle">Аватар (бесплатно)</div>
+            <div id="avatarChoices" class="avatarChoices"></div>
+            <input id="avatarUrlInput" type="url" placeholder="Или ссылка на картинку..." style="margin-top:8px;min-width:0;width:100%;padding:8px 10px;font-size:13px;" />
+          </div>
+
+          <div>
+            <div class="dcSectionTitle">Цвет баннера</div>
+            <div id="bannerColors" class="colorRow"></div>
+          </div>
+
+          <div class="muted" style="margin-top:auto;">
+            Рамки, эффекты, шрифты и стили ника покупаются за золото в магазине[cite: 12, 14].
+          </div>
+        </aside>
+
+        <section class="dcPreviewPane">
+          <div class="dcTopBar">
+            <h2 style="margin:0;font-size:20px;">Профиль</h2>
+            <button id="closeProfileTop" class="secondary" type="button">✕</button>
+          </div>
+
+          <div class="dcCard">
+            <div id="dcBanner" class="dcBanner"></div>
+            <div class="dcCardBody">
+              <div id="dcAvatarWrap" class="dcAvatarWrap">😎</div>
+              <div id="dcName" class="dcName">Игрок</div>
+              <div class="muted" style="margin-top:4px;">Баланс: <span class="goldPill">🪙 <span id="dcGold">0</span></span></div>
+            </div>
+          </div>
+
+          <div id="profileMsg" class="msgOk"></div>
+
+          <div>
+            <div class="dcSectionTitle">Надетые украшения</div>
+            <div id="equippedSlots" class="slotList"></div>
+          </div>
+
+          <div>
+            <div class="dcSectionTitle">Инвентарь</div>
+            <div id="inventoryGrid" class="shopGrid"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Магазин -->
+  <div id="shopModal" class="modal-backdrop hidden">
     <div class="modal">
-      <div class="modal-head">
-        <h2>🛒 Магазин косметики</h2>
-        <button id="closeShopTop" class="secondary" type="button" style="padding:6px 12px;">✕</button>
+      <div class="dcTopBar" style="margin-bottom:12px;">
+        <h2 style="margin:0;">🛒 Магазин косметики</h2>
+        <button id="closeShopTop" class="secondary" type="button">✕</button>
       </div>
       <div class="row" style="justify-content:space-between;margin-bottom:12px;">
         <span class="muted">Баланс: <b class="goldPill">🪙 <span id="shopGold">—</span></b></span>
@@ -412,62 +475,29 @@
     </div>
   </div>
 
-  <!-- Модалка профиля -->
-  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>👤 Профиль и кастомизация</h2>
-        <button id="closeProfileTop" class="secondary" type="button" style="padding:6px 12px;">✕</button>
+  <!-- Правила -->
+  <div id="rulesModal" class="modal-backdrop hidden">
+    <div class="modal" style="max-width:580px;">
+      <div class="dcTopBar" style="margin-bottom:12px;">
+        <h2 style="margin:0;">📖 Как играть</h2>
+        <button id="closeRulesTop" class="secondary" type="button">✕</button>
       </div>
-      <div id="profileSummary" class="rule-step"></div>
-      <div id="profileMsg" class="msgOk"></div>
-      <h3 style="margin:12px 0 8px;">Инвентарь</h3>
-      <div id="inventoryGrid" class="shopGrid"></div>
-    </div>
-  </div>
-
-  <!-- Модалка с правилами -->
-  <div id="rulesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal" style="max-width:620px;">
-      <div class="modal-head">
-        <h2>📖 Как играть в «100 к 1»</h2>
-        <button id="closeRulesTop" class="secondary" type="button" style="padding:6px 12px;">✕</button>
-      </div>
-
-      <div class="rule-step">
-        <b>1. Суть игры:</b> нужно угадать не «единственно верный» ответ, а <b>самый популярный ответ</b>, который чаще всего дают обычные люди.
-      </div>
-      <div class="rule-step">
-        <b>2. Очки за ответ:</b> на каждый вопрос есть <b>5 популярных вариантов</b>. Чем популярнее твой ответ, тем больше очков (от 5 до 40+). Если ответ не попал в топ-5 — 0 очков.
-      </div>
-      <div class="rule-step">
-        <b>3. Ход раунда:</b> введи один ответ в поле и нажми <b>«Отправить»</b> до конца таймера. Когда все ответят или выйдет время, откроется таблица правильных ответов.
-      </div>
-
-      <div class="rule-example">
-        <b>Пример вопроса:</b> «Что чаще всего мешает работать в офисе?»<br>
-        • <b>Шум</b> — 40 очков (самый частый ответ)<br>
-        • <b>Жара</b> — 25 очков<br>
-        • <b>Коллеги</b> — 15 очков<br>
-        • <b>Очередь к кулеру</b> — 10 очков<br>
-        • <b>Совещания</b> — 5 очков
-      </div>
-
+      <p class="muted" style="line-height:1.55;">
+        Угадывай самые популярные ответы из топ-5 на каждый вопрос. Чем чаще вариант встречается у людей, тем больше очков.
+      </p>
       <button id="closeRulesBtn" style="width:100%;">Понятно, к игре!</button>
     </div>
   </div>
 
   <script>
-    const RULES_SEEN_KEY = "100k1_rules_seen_v1";
-    const rulesModal = document.getElementById("rulesModal");
-    const authModal = document.getElementById("authModal");
-    const shopModal = document.getElementById("shopModal");
-    const profileModal = document.getElementById("profileModal");
-
-    let currentUser = null;
-    let currentInventory = [];
-    let authMode = "login";
-
+    const PRESET_AVATARS = ["😎", "🦊", "👾", "⚡", "👑", "🔥", "🎭", "🧊"];
+    const BANNERS = [
+      "linear-gradient(135deg, #2b2f3a, #14161c)",
+      "linear-gradient(135deg, #4b2c5e, #181426)",
+      "linear-gradient(135deg, #1d4e56, #111b22)",
+      "linear-gradient(135deg, #6e4f1d, #1e1810)",
+      "linear-gradient(135deg, #692338, #1c1016)",
+    ];
     const CATEGORIES = {
       name_font: "Шрифт ника",
       name_style: "Стиль ника",
@@ -475,45 +505,45 @@
       avatar_effect: "Эффект аватара",
     };
 
-    function openRules(){ rulesModal.classList.remove("hidden"); }
-    function closeRules(){
-      rulesModal.classList.add("hidden");
-      try { localStorage.setItem(RULES_SEEN_KEY, "1"); } catch(e){}
+    const RULES_KEY = "100k1_rules_seen_v1";
+    const LOCAL_PREFS_KEY = "100k1_dc_prefs_v1";
+
+    let currentUser = null;
+    let currentInventory = [];
+    let authMode = "login";
+    let prefs = loadPrefs();
+
+    function loadPrefs() {
+      try { return Object.assign({ avatar: "😎", banner: BANNERS[0] }, JSON.parse(localStorage.getItem(LOCAL_PREFS_KEY) || "{}")); }
+      catch { return { avatar: "😎", banner: BANNERS[0] }; }
+    }
+    function savePrefs() {
+      try { localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(prefs)); } catch {}
     }
 
-    document.getElementById("howToBtn").onclick = openRules;
-    document.getElementById("closeRulesTop").onclick = closeRules;
-    document.getElementById("closeRulesBtn").onclick = closeRules;
-    rulesModal.addEventListener("click", (e) => { if (e.target === rulesModal) closeRules(); });
-
-    function closeAllModals() {
-      [rulesModal, authModal, shopModal, profileModal].forEach(m => m.classList.add("hidden"));
+    function renderAvatarInto(el, avatarVal) {
+      const val = avatarVal || "😎";
+      if (/^https?:\/\//i.test(val) || val.startsWith("/")) {
+        el.innerHTML = `<img src="${val}" alt="avatar" />`;
+      } else {
+        el.textContent = val;
+      }
     }
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllModals(); });
 
-    [authModal, shopModal, profileModal].forEach(m => {
-      m.addEventListener("click", (e) => { if (e.target === m) m.classList.add("hidden"); });
-    });
-
-    function renderAuthBar() {
+    function renderTopBar() {
       const openAuthBtn = document.getElementById("openAuthBtn");
-      const userPill = document.getElementById("userPill");
-      const userNameText = document.getElementById("userNameText");
-      const userGoldText = document.getElementById("userGoldText");
-      const openProfileBtn = document.getElementById("openProfileBtn");
+      const chip = document.getElementById("profileChip");
       const logoutBtn = document.getElementById("logoutBtn");
-
       if (currentUser) {
         openAuthBtn.style.display = "none";
-        userPill.style.display = "inline-flex";
-        userNameText.textContent = currentUser.username;
-        userGoldText.textContent = currentUser.gold ?? 0;
-        openProfileBtn.style.display = "inline-block";
+        chip.style.display = "inline-flex";
         logoutBtn.style.display = "inline-block";
+        document.getElementById("chipName").textContent = currentUser.username;
+        document.getElementById("chipGold").textContent = currentUser.gold ?? 0;
+        renderAvatarInto(document.getElementById("chipAvatar"), currentUser.avatar_url || prefs.avatar);
       } else {
         openAuthBtn.style.display = "inline-block";
-        userPill.style.display = "none";
-        openProfileBtn.style.display = "none";
+        chip.style.display = "none";
         logoutBtn.style.display = "none";
       }
     }
@@ -521,143 +551,90 @@
     async function fetchProfile() {
       try {
         const res = await fetch("/api/profile/me", { credentials: "include" });
-        if (!res.ok) {
-          currentUser = null;
-          currentInventory = [];
-          renderAuthBar();
-          return;
-        }
+        if (!res.ok) { currentUser = null; currentInventory = []; renderTopBar(); return; }
         const data = await res.json();
         currentUser = data.user;
         currentInventory = data.inventory || [];
-        renderAuthBar();
-      } catch (e) {
-        currentUser = null;
-        renderAuthBar();
-      }
+        if (currentUser.avatar_url) { prefs.avatar = currentUser.avatar_url; savePrefs(); }
+        renderTopBar();
+      } catch { currentUser = null; renderTopBar(); }
     }
 
-    function setAuthMode(mode) {
-      authMode = mode;
-      document.getElementById("tabLogin").classList.toggle("is-active", mode === "login");
-      document.getElementById("tabRegister").classList.toggle("is-active", mode === "register");
-      document.getElementById("authSubmit").textContent = mode === "login" ? "Войти" : "Создать аккаунт";
-      document.getElementById("authPassword").autocomplete = mode === "login" ? "current-password" : "new-password";
-      document.getElementById("authErr").textContent = "";
-    }
-
-    document.getElementById("openAuthBtn").onclick = () => {
-      setAuthMode("login");
-      authModal.classList.remove("hidden");
-    };
-    document.getElementById("closeAuthTop").onclick = () => authModal.classList.add("hidden");
-    document.getElementById("tabLogin").onclick = () => setAuthMode("login");
-    document.getElementById("tabRegister").onclick = () => setAuthMode("register");
-
-    document.getElementById("authForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const errEl = document.getElementById("authErr");
-      const btn = document.getElementById("authSubmit");
-      errEl.textContent = "";
-      btn.disabled = true;
-
-      try {
-        const username = document.getElementById("authUsername").value.trim();
-        const password = document.getElementById("authPassword").value;
-        const url = authMode === "login" ? "/api/auth/login" : "/api/auth/register";
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify({ username, password }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          errEl.textContent = data.error || "Ошибка авторизации";
-          return;
-        }
-        await fetchProfile();
-        authModal.classList.add("hidden");
-        document.getElementById("authForm").reset();
-      } catch (err) {
-        errEl.textContent = "Сеть недоступна";
-      } finally {
-        btn.disabled = false;
+    function renderDiscordProfile() {
+      const eq = currentUser?.equipped || {};
+      const avChoices = document.getElementById("avatarChoices");
+      avChoices.innerHTML = "";
+      for (const em of PRESET_AVATARS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avChoice" + (prefs.avatar === em ? " is-active" : "");
+        btn.textContent = em;
+        btn.onclick = () => { prefs.avatar = em; savePrefs(); renderTopBar(); renderDiscordProfile(); };
+        avChoices.appendChild(btn);
       }
-    };
 
-    document.getElementById("logoutBtn").onclick = async () => {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-      currentUser = null;
-      currentInventory = [];
-      renderAuthBar();
-    };
+      const urlInput = document.getElementById("avatarUrlInput");
+      urlInput.value = /^https?:\/\//i.test(prefs.avatar) ? prefs.avatar : "";
+      urlInput.onchange = () => {
+        const v = urlInput.value.trim();
+        if (v) { prefs.avatar = v; savePrefs(); renderTopBar(); renderDiscordProfile(); }
+      };
 
-    async function openShop() {
-      document.getElementById("shopMsg").textContent = "";
-      document.getElementById("shopGold").textContent = currentUser ? currentUser.gold : "—";
-      const grid = document.getElementById("shopGrid");
-      grid.innerHTML = "<div class='muted'>Загрузка витрины...</div>";
-      shopModal.classList.remove("hidden");
+      const colorsEl = document.getElementById("bannerColors");
+      colorsEl.innerHTML = "";
+      for (const bg of BANNERS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "swatch" + (prefs.banner === bg ? " is-active" : "");
+        b.style.background = bg;
+        b.onclick = () => { prefs.banner = bg; savePrefs(); renderDiscordProfile(); };
+        colorsEl.appendChild(b);
+      }
 
-      try {
-        const res = await fetch("/api/shop", { credentials: "include" });
-        const data = await res.json();
-        const items = data.items || [];
-        const ownedIds = new Set(currentInventory.map(i => i.id));
+      document.getElementById("dcBanner").style.background = prefs.banner;
+      const wrap = document.getElementById("dcAvatarWrap");
+      wrap.className = "dcAvatarWrap";
+      if (eq.avatar_frame) wrap.classList.add("frame-cyber");
+      if (eq.avatar_effect === "fx-hearts") wrap.classList.add("fx-hearts");
+      if (eq.avatar_effect === "fx-wings") wrap.classList.add("fx-wings");
+      renderAvatarInto(wrap, prefs.avatar);
 
-        if (!items.length) {
-          grid.innerHTML = "<div class='muted'>Магазин пока пуст.</div>";
-          return;
-        }
+      const nameEl = document.getElementById("dcName");
+      nameEl.className = "dcName";
+      if (eq.name_style === "style-neon") nameEl.classList.add("style-neon");
+      if (eq.name_style === "style-gold") nameEl.classList.add("style-gold");
+      nameEl.textContent = currentUser?.username || "Игрок";
+      document.getElementById("dcGold").textContent = currentUser?.gold ?? 0;
 
-        grid.innerHTML = "";
-        for (const item of items) {
-          const owned = ownedIds.has(item.id);
+      const slotsEl = document.getElementById("equippedSlots");
+      slotsEl.innerHTML = Object.entries(CATEGORIES).map(([cat, label]) => {
+        const active = eq[cat];
+        return `<div class="slotBox"><span>${label}: <b>${active ? "надето" : "пусто"}</b></span>${active ? `<button type="button" class="secondary" style="padding:4px 8px;font-size:12px;" onclick="window.__equip('${cat}', null)">Снять</button>` : ""}</div>`;
+      }).join("");
+
+      const invEl = document.getElementById("inventoryGrid");
+      if (!currentInventory.length) {
+        invEl.innerHTML = `<div class="muted">Инвентарь пуст — купи косметику в магазине.</div>`;
+      } else {
+        invEl.innerHTML = "";
+        for (const item of currentInventory) {
+          const isEq = eq[item.category] === item.id;
           const card = document.createElement("div");
           card.className = "itemCard";
-          card.innerHTML = `
-            <div class="itemMeta">${CATEGORIES[item.category] || item.category}</div>
-            <div class="itemTitle">${item.title}</div>
-            <div class="goldPill">🪙 ${item.price_gold}</div>
-          `;
+          card.innerHTML = `<div class="muted">${CATEGORIES[item.category] || item.category}</div><b>${item.title}</b>`;
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.textContent = owned ? "Куплено" : "Купить";
-          btn.disabled = owned || !currentUser;
-          if (!currentUser && !owned) btn.title = "Войдите в аккаунт для покупки";
-          btn.onclick = async () => {
-            btn.disabled = true;
-            const r = await fetch(`/api/shop/buy/${encodeURIComponent(item.id)}`, {
-              method: "POST",
-              credentials: "include",
-            });
-            const d = await r.json();
-            if (!r.ok) {
-              document.getElementById("shopMsg").className = "msgErr";
-              document.getElementById("shopMsg").textContent = d.error || "Ошибка покупки";
-              btn.disabled = false;
-              return;
-            }
-            document.getElementById("shopMsg").className = "msgOk";
-            document.getElementById("shopMsg").textContent = `Куплено: ${item.title}`;
-            await fetchProfile();
-            openShop();
-          };
+          btn.className = isEq ? "secondary" : "";
+          btn.textContent = isEq ? "Снять" : "Надеть";
+          btn.onclick = () => window.__equip(item.category, isEq ? null : item.id);
           card.appendChild(btn);
-          grid.appendChild(card);
+          invEl.appendChild(card);
         }
-      } catch (e) {
-        grid.innerHTML = "<div class='msgErr'>Не удалось загрузить магазин.</div>";
       }
     }
 
-    document.getElementById("openShopBtn").onclick = openShop;
-    document.getElementById("closeShopTop").onclick = () => shopModal.classList.add("hidden");
-
-    async function equipItem(category, itemId) {
+    window.__equip = async (category, itemId) => {
       const msg = document.getElementById("profileMsg");
-      msg.className = "msgOk";
       msg.textContent = "";
       const res = await fetch("/api/profile/equip", {
         method: "POST",
@@ -666,77 +643,103 @@
         body: JSON.stringify({ category, itemId }),
       });
       const data = await res.json();
-      if (!res.ok) {
-        msg.className = "msgErr";
-        msg.textContent = data.error || "Ошибка экипировки";
-        return;
-      }
+      if (!res.ok) { msg.className = "msgErr"; msg.textContent = data.error || "Ошибка"; return; }
+      msg.className = "msgOk"; msg.textContent = "Обновлено";
       await fetchProfile();
-      openProfile();
-      document.getElementById("profileMsg").textContent = "Сохранено!";
-    }
-
-    async function openProfile() {
-      if (!currentUser) {
-        document.getElementById("openAuthBtn").click();
-        return;
-      }
-      await fetchProfile();
-      const equipped = currentUser.equipped || {};
-      document.getElementById("profileSummary").innerHTML = `
-        <b>${currentUser.username}</b> · Баланс: <span class="goldPill">🪙 ${currentUser.gold}</span>
-        <div class="equipRow">
-          ${Object.entries(CATEGORIES).map(([cat, label]) => {
-            const curId = equipped[cat];
-            return `<button type="button" class="secondary" style="padding:5px 10px;font-size:12px;" ${curId ? `onclick="window.__unequip('${cat}')"` : "disabled"}>${label}: ${curId ? "снять ✕" : "не надето"}</button>`;
-          }).join("")}
-        </div>
-      `;
-
-      const invGrid = document.getElementById("inventoryGrid");
-      if (!currentInventory.length) {
-        invGrid.innerHTML = "<div class='muted'>Инвентарь пуст — загляни в магазин.</div>";
-      } else {
-        invGrid.innerHTML = "";
-        for (const item of currentInventory) {
-          const isEquipped = equipped[item.category] === item.id;
-          const card = document.createElement("div");
-          card.className = "itemCard";
-          card.innerHTML = `
-            <div class="itemMeta">${CATEGORIES[item.category] || item.category}</div>
-            <div class="itemTitle">${item.title}</div>
-          `;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = isEquipped ? "secondary" : "";
-          btn.textContent = isEquipped ? "Снять" : "Надеть";
-          btn.onclick = () => equipItem(item.category, isEquipped ? null : item.id);
-          card.appendChild(btn);
-          invGrid.appendChild(card);
-        }
-      }
-      profileModal.classList.remove("hidden");
-    }
-
-    window.__unequip = (cat) => equipItem(cat, null);
-    document.getElementById("openProfileBtn").onclick = openProfile;
-    document.getElementById("closeProfileTop").onclick = () => profileModal.classList.add("hidden");
-
-    try {
-      if (!localStorage.getItem(RULES_SEEN_KEY)) openRules();
-    } catch(e){}
-
-    let selectedTime = 65;
-    let selectedQ = 10;
-
-    const setActive = (btns, activeId) => {
-      btns.forEach(id => document.getElementById(id).classList.toggle("is-active", id === activeId));
+      renderDiscordProfile();
     };
 
+    // Модалки
+    const authModal = document.getElementById("authModal");
+    const profileModal = document.getElementById("profileModal");
+    const shopModal = document.getElementById("shopModal");
+    const rulesModal = document.getElementById("rulesModal");
+
+    document.getElementById("openAuthBtn").onclick = () => authModal.classList.remove("hidden");
+    document.getElementById("closeAuthTop").onclick = () => authModal.classList.add("hidden");
+    document.getElementById("profileChip").onclick = async () => { await fetchProfile(); renderDiscordProfile(); profileModal.classList.remove("hidden"); };
+    document.getElementById("closeProfileTop").onclick = () => profileModal.classList.add("hidden");
+    document.getElementById("closeShopTop").onclick = () => shopModal.classList.add("hidden");
+    document.getElementById("howToBtn").onclick = () => rulesModal.classList.remove("hidden");
+    document.getElementById("closeRulesTop").onclick = () => rulesModal.classList.add("hidden");
+    document.getElementById("closeRulesBtn").onclick = () => { rulesModal.classList.add("hidden"); try { localStorage.setItem(RULES_KEY, "1"); } catch {} };
+
+    [authModal, profileModal, shopModal, rulesModal].forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.add("hidden"); }));
+
+    function setAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("is-active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("is-active", mode === "register");
+      document.getElementById("authSubmit").textContent = mode === "login" ? "Войти" : "Создать аккаунт";
+      document.getElementById("authErr").textContent = "";
+    }
+    document.getElementById("tabLogin").onclick = () => setAuthTab("login");
+    document.getElementById("tabRegister").onclick = () => setAuthTab("register");
+
+    document.getElementById("authForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("authErr");
+      errEl.textContent = "";
+      const res = await fetch(authMode === "login" ? "/api/auth/login" : "/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({
+          username: document.getElementById("authUsername").value.trim(),
+          password: document.getElementById("authPassword").value,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) { errEl.textContent = data.error || "Ошибка"; return; }
+      authModal.classList.add("hidden");
+      document.getElementById("authForm").reset();
+      await fetchProfile();
+    };
+
+    document.getElementById("logoutBtn").onclick = async () => {
+      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+      currentUser = null; currentInventory = []; renderTopBar();
+    };
+
+    async function openShop() {
+      document.getElementById("shopMsg").textContent = "";
+      document.getElementById("shopGold").textContent = currentUser ? currentUser.gold : "—";
+      const grid = document.getElementById("shopGrid");
+      grid.innerHTML = "<div class='muted'>Загрузка...</div>";
+      shopModal.classList.remove("hidden");
+      const res = await fetch("/api/shop", { credentials: "include" });
+      const data = await res.json();
+      const owned = new Set(currentInventory.map(i => i.id));
+      grid.innerHTML = "";
+      for (const item of (data.items || [])) {
+        const card = document.createElement("div");
+        card.className = "itemCard";
+        card.innerHTML = `<div class="muted">${CATEGORIES[item.category] || item.category}</div><b>${item.title}</b><div class="goldPill">🪙 ${item.price_gold}</div>`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = owned.has(item.id) ? "Куплено" : "Купить";
+        btn.disabled = owned.has(item.id) || !currentUser;
+        btn.onclick = async () => {
+          const r = await fetch(`/api/shop/buy/${encodeURIComponent(item.id)}`, { method: "POST", credentials: "include" });
+          const d = await r.json();
+          const m = document.getElementById("shopMsg");
+          if (!r.ok) { m.className = "msgErr"; m.textContent = d.error || "Ошибка"; return; }
+          m.className = "msgOk"; m.textContent = `Куплено: ${item.title}`;
+          await fetchProfile();
+          openShop();
+        };
+        card.appendChild(btn);
+        grid.appendChild(card);
+      }
+    }
+    document.getElementById("openShopBtn").onclick = openShop;
+
+    // Настройки игры
+    let selectedTime = 65, selectedQ = 10;
+    const setActive = (ids, activeId) => ids.forEach(id => document.getElementById(id).classList.toggle("is-active", id === activeId));
     document.getElementById("t30").onclick = () => { selectedTime = 30; setActive(["t30","t65","t90"], "t30"); };
     document.getElementById("t65").onclick = () => { selectedTime = 65; setActive(["t30","t65","t90"], "t65"); };
     document.getElementById("t90").onclick = () => { selectedTime = 90; setActive(["t30","t65","t90"], "t90"); };
-
     document.getElementById("q10").onclick = () => { selectedQ = 10; setActive(["q10","q15","q20"], "q10"); };
     document.getElementById("q15").onclick = () => { selectedQ = 15; setActive(["q10","q15","q20"], "q15"); };
     document.getElementById("q20").onclick = () => { selectedQ = 20; setActive(["q10","q15","q20"], "q20"); };
@@ -748,16 +751,14 @@
       if (!code) return alert("Введите код комнаты");
       location.href = `/player.html?code=${encodeURIComponent(code)}&mode=host`;
     };
-
     document.getElementById("joinByCode").onclick = joinByCode;
-    document.getElementById("codeInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") joinByCode();
-    });
-
+    document.getElementById("codeInput").addEventListener("keydown", e => { if (e.key === "Enter") joinByCode(); });
     document.getElementById("goHost").onclick = () => location.href = "/host.html";
     document.getElementById("goSolo").onclick = () => location.href = `/player.html?mode=solo&time=${selectedTime}&q=${selectedQ}`;
     document.getElementById("goAuto2").onclick = () => location.href = `/player.html?mode=auto2&time=${selectedTime}&q=${selectedQ}`;
 
+    try { if (!localStorage.getItem(RULES_KEY)) rulesModal.classList.remove("hidden"); } catch {}
+    renderTopBar();
     fetchProfile();
   </script>
 </body>
